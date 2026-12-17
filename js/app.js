@@ -120,14 +120,28 @@
     const brandPrimary = document.getElementById("brand-primary");
     const brandSecondary = document.getElementById("brand-secondary");
     if (brandPrimary) brandPrimary.textContent = cfg.siteBrand.institutionShort;
-    if (brandSecondary) brandSecondary.textContent = cfg.siteBrand.portalLabel;
+    if (brandSecondary) {
+      const hasSub = Boolean(cfg.siteBrand.portalLabel && cfg.siteBrand.portalLabel.trim());
+      brandSecondary.textContent = hasSub ? cfg.siteBrand.portalLabel : "";
+      brandSecondary.hidden = !hasSub;
+    }
 
     // Optional custom logo (gracefully falls back to built-in geometric OCW bars if file not present)
-    const emblem = document.getElementById("brand-emblem");
-    if (emblem && cfg.siteBrand.logoPath) {
+    const headerEmblem = document.getElementById("brand-emblem");
+    const footerEmblem = document.getElementById("footer-emblem");
+    if (cfg.siteBrand.logoPath) {
       const testImg = new Image();
       testImg.onload = function () {
-        emblem.innerHTML = `<img src="${esc(cfg.siteBrand.logoPath)}" alt="${esc(cfg.siteBrand.institutionFull)} logo">`;
+        const imgMarkup = `<img src="${esc(cfg.siteBrand.logoPath)}" alt="${esc(cfg.siteBrand.institutionFull)} logo">`;
+        if (headerEmblem) {
+          headerEmblem.classList.add("has-logo");
+          headerEmblem.innerHTML = imgMarkup;
+        }
+        if (footerEmblem) {
+          footerEmblem.classList.add("has-logo");
+          footerEmblem.style.border = "1px solid #d4d8dd";
+          footerEmblem.innerHTML = imgMarkup;
+        }
       };
       testImg.src = cfg.siteBrand.logoPath;
     }

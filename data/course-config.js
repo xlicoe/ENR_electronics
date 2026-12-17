@@ -17,13 +17,12 @@ window.COURSE_CONFIG = {
   // 1. Course & Institutional Identity
   // --------------------------------------------------------------------------
   siteBrand: {
-    institutionShort: "COE PHYSICS",
-    portalLabel: "OPEN COURSEWARE",
+    institutionShort: "COE ENGINEERING PHYSICS",
+    portalLabel: "",
     institutionFull: "Coe College",
     department: "Department of Physics",
-    // Optional custom logo image path (e.g., "source/BW_COE.jpeg").
-    // If missing or left empty, a crisp built-in SVG emblem is rendered.
-    logoPath: "source/BW_COE.jpeg",
+    // Custom institutional logo path. If missing or empty, falls back to geometric bars.
+    logoPath: "assets/images/BW_COE.jpeg",
     copyrightYear: "2026–2027",
     analyticsId: "" // Optional GA4 ID (e.g., "G-2N1TLY46RK")
   },
