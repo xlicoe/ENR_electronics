@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Optional Google Analytics (uncomment and set your Measurement ID if desired)
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2N1TLY46RK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2N1TLY46RK');
+  </script>
+  -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHY 245: Basic Electronics &amp; Laboratory | Coe College</title>
+  <meta name="description" content="Undergraduate Basic Electronics and Laboratory courseware based on Curtis A. Meyer's Basic Electronics &amp; Lab Manual, featuring interactive lab modules, component datasheets, and MIT OpenCourseWare UX.">
+
+  <link rel="stylesheet" href="css/ocw-theme.css">
+</head>
+<body>
+  <a href="#course-main-panel" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       1. GLOBAL TOP HEADER (MIT OCW Black Utility Bar)
+       ======================================================================== -->
+  <header class="ocw-top-header">
+    <div class="ocw-top-header-inner">
+      <a href="#/" class="ocw-brand-lockup" aria-label="Course Home">
+        <span class="ocw-brand-emblem" id="brand-emblem" aria-hidden="true">
+          <span class="ocw-brand-bars">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </span>
+        <span class="ocw-brand-text">
+          <span class="ocw-brand-primary" id="brand-primary">COE PHYSICS</span>
+          <span class="ocw-brand-secondary" id="brand-secondary">OPEN COURSEWARE</span>
+        </span>
+      </a>
+
+      <div class="ocw-header-actions">
+        <button type="button" class="ocw-search-trigger" data-open-search aria-label="Search course materials (Ctrl+K or /)">
+          <span class="ocw-search-trigger-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="ocw-search-trigger-text">Search this course...</span>
+          </span>
+          <span class="ocw-kbd">⌘K</span>
+        </button>
+
+        <nav class="ocw-header-links" aria-label="Quick navigation">
+          <a href="#/syllabus" class="ocw-header-link">Syllabus</a>
+          <a href="#/calendar" class="ocw-header-link">Calendar</a>
+          <a href="#/labs" class="ocw-header-link">Labs</a>
+          <a href="#/resources" class="ocw-header-link">Datasheets</a>
+          <a href="https://coewinmoodle.coe.edu/" id="header-moodle-link" target="_blank" rel="noopener" class="ocw-header-link">Moodle ↗</a>
+        </nav>
+
+        <a href="#/download" class="ocw-header-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Course</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. COURSE BANNER (Signature MIT OCW #126f9a Teal-Blue Banner)
+       ======================================================================== -->
+  <section class="ocw-course-banner" aria-label="Course banner">
+    <!-- Quiet precision oscilloscope & schematic watermark -->
+    <svg class="ocw-banner-watermark" viewBox="0 0 520 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#ffffff" stroke-width="1">
+        <line x1="0" y1="30" x2="520" y2="30" stroke-dasharray="3 6" opacity="0.45"/>
+        <line x1="0" y1="75" x2="520" y2="75" stroke-dasharray="4 4" opacity="0.6"/>
+        <line x1="0" y1="120" x2="520" y2="120" stroke-dasharray="3 6" opacity="0.45"/>
+        <line x1="130" y1="0" x2="130" y2="150" stroke-dasharray="3 6" opacity="0.35"/>
+        <line x1="260" y1="0" x2="260" y2="150" stroke-dasharray="3 6" opacity="0.35"/>
+        <line x1="390" y1="0" x2="390" y2="150" stroke-dasharray="3 6" opacity="0.35"/>
+      </g>
+      <path d="M10 75 Q 55 15, 100 75 T 190 75 T 280 75 T 370 75 T 460 75 T 520 75" stroke="#ffffff" stroke-width="2.5" fill="none"/>
+      <path d="M10 75 Q 75 30, 140 75 T 270 75 T 400 75 T 520 75" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4" fill="none" opacity="0.75"/>
+      <!-- Subtle op-amp triangle symbol -->
+      <polygon points="360,35 360,115 435,75" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.55"/>
+    </svg>
+
+    <div class="ocw-course-banner-inner">
+      <div>
+        <div class="ocw-course-meta-line" id="banner-meta">
+          <span>PHY 245 &amp; 245L</span>
+          <span class="ocw-meta-sep">|</span>
+          <span>Spring 2027</span>
+          <span class="ocw-meta-sep">|</span>
+          <span>Undergraduate</span>
+        </div>
+        <h1 class="ocw-course-title">
+          <a href="#/" id="banner-title-link">Basic Electronics &amp; Laboratory</a>
+        </h1>
+        <div class="ocw-banner-sub" id="banner-subtitle">
+          Department of Physics, Coe College • Based on Curtis A. Meyer's Basic Electronics &amp; Lab Manual
+        </div>
+      </div>
+
+      <div class="ocw-banner-quick-actions">
+        <a href="#/labs" class="ocw-banner-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+          Interactive Lab Manual
+        </a>
+        <a href="https://coewinmoodle.coe.edu/" id="banner-moodle-btn" target="_blank" rel="noopener" class="ocw-banner-btn">
+          Submission Portal ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. MOBILE UTILITY BAR (MIT OCW Menu & Course Info Pills)
+       ======================================================================== -->
+  <div class="ocw-mobile-controls">
+    <button type="button" id="mobile-menu-btn" class="ocw-pill-btn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </button>
+    <button type="button" id="mobile-info-btn" class="ocw-pill-btn">
+      <span>Course Info</span>
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       4. MAIN 3-COLUMN MIT OCW COURSE LAYOUT
+       ======================================================================== -->
+  <div class="ocw-main-wrapper">
+    <div class="ocw-grid">
+      <!-- Left Column: Persistent Course Navigation -->
+      <aside class="ocw-left-sidebar" aria-label="Course navigation">
+        <div class="ocw-card">
+          <h2 class="ocw-nav-heading">Browse Course Material</h2>
+          <nav id="desktop-course-nav" aria-label="Course sections"></nav>
+        </div>
+      </aside>
+
+      <!-- Center Column: Main Dynamic Content Panel -->
+      <main class="ocw-card" id="course-main-card">
+        <div class="ocw-card-body" id="course-main-panel">
+          <noscript>
+            <p><strong>JavaScript is required</strong> to load the interactive courseware views. Please enable JavaScript in your browser.</p>
+          </noscript>
+        </div>
+      </main>
+
+      <!-- Right Column: Course Image (Home) or Course Info Panel (Inner) -->
+      <aside class="ocw-right-sidebar" id="right-sidebar" aria-label="Course information"></aside>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       5. FOOTER (MIT OCW Clean Institutional Footer)
+       ======================================================================== -->
+  <footer class="ocw-footer">
+    <div class="ocw-footer-inner">
+      <div class="ocw-footer-brand">
+        <div class="ocw-brand-emblem" style="border: 1px solid #d4d8dd; border-left: 4px solid var(--ocw-red);" aria-hidden="true">
+          <span class="ocw-brand-bars">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </div>
+        <div>
+          <div style="font-weight: 700; color: #1f2328;">Open Physics Courseware — Basic Electronics &amp; Laboratory</div>
+          <div id="footer-copy">© 2026–2027 Department of Physics, Coe College.</div>
+        </div>
+      </div>
+
+      <div class="ocw-footer-links">
+        <a href="#/syllabus">Syllabus &amp; AI Policy</a>
+        <a href="#/calendar">16-Week Calendar</a>
+        <a href="#/labs">Lab Manual (11 Labs)</a>
+        <a href="#/resources">IC Datasheets</a>
+        <a href="#/download">Download Course</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       6. FULL-SITE INSTANT SEARCH MODAL (⌘K / "/")
+       ======================================================================== -->
+  <div id="search-modal-backdrop" class="ocw-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+    <div class="ocw-search-modal">
+      <div class="ocw-search-modal-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a31f34" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <label id="search-modal-label" for="search-modal-input" class="sr-only">Search all course materials</label>
+        <input type="search" id="search-modal-input" class="ocw-search-modal-input" placeholder="Search labs, topics, datasheets (e.g., Bode, TL082, 2N3904, AI Policy)..." autocomplete="off">
+        <button type="button" id="search-modal-close" class="ocw-search-close">ESC</button>
+      </div>
+
+      <div id="search-modal-filters" class="ocw-search-filters" role="tablist" aria-label="Search category filter">
+        <button type="button" class="ocw-filter-tab active" data-search-cat="all">All</button>
+        <button type="button" class="ocw-filter-tab" data-search-cat="Labs">Labs</button>
+        <button type="button" class="ocw-filter-tab" data-search-cat="Schedule">Schedule</button>
+        <button type="button" class="ocw-filter-tab" data-search-cat="Files">Files</button>
+        <button type="button" class="ocw-filter-tab" data-search-cat="Datasheets">Datasheets</button>
+        <button type="button" class="ocw-filter-tab" data-search-cat="Policies">Policies</button>
+      </div>
+
+      <div id="search-modal-results" class="ocw-search-results"></div>
+
+      <div class="ocw-search-footer">
+        <span id="search-result-count">Ready</span>
+        <span>Use ↑ ↓ to navigate • Enter to open • Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       7. MOBILE OFF-CANVAS DRAWERS (Menu & Course Info)
+       ======================================================================== -->
+  <div id="drawer-backdrop" class="ocw-drawer-backdrop" hidden></div>
+
+  <aside id="mobile-nav-drawer" class="ocw-drawer ocw-drawer-left" hidden aria-label="Mobile course navigation">
+    <div class="ocw-drawer-header">
+      <h3>Browse Course Material</h3>
+      <button type="button" class="ocw-drawer-close" data-close-drawer aria-label="Close navigation">✕</button>
+    </div>
+    <nav id="mobile-course-nav-body"></nav>
+  </aside>
+
+  <aside id="mobile-info-drawer" class="ocw-drawer ocw-drawer-right" hidden aria-label="Mobile course info">
+    <div class="ocw-drawer-header">
+      <h3>Course Info</h3>
+      <button type="button" class="ocw-drawer-close" data-close-drawer aria-label="Close course info">✕</button>
+    </div>
+    <div id="mobile-info-drawer-body" style="padding: 0.75rem;"></div>
+  </aside>
+
+  <!-- Classic script tags (no ES-module CORS block when opening index.html locally via file://) -->
+  <script src="data/course-config.js"></script>
+  <script src="data/labs-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/renderers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

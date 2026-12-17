@@ -1,0 +1,2134 @@
+/* ============================================================================
+ * MIT OPENCOURSEWARE (course_v2) INSPIRED UX THEME
+ * Pure CSS — Zero build step, offline-capable, accessible, print-ready.
+ * Design tokens aligned with MIT OCW course_v2 design system.
+ * ============================================================================ */
+
+:root {
+  /* Authentic MIT OCW Color Tokens */
+  --ocw-black: #000000;
+  --ocw-white: #ffffff;
+  --ocw-blue: #126f9a;
+  --ocw-blue-dark: #0e587b;
+  --ocw-link: #115f83;
+  --ocw-link-hover: #355b6b;
+  --ocw-red: #a31f34;
+  --ocw-burgundy: #851124;
+  --ocw-red-soft: #fdf2f4;
+  --ocw-file-blue: #0851bb;
+  --ocw-video-gray: #494949;
+  --ocw-success: #2e7d32;
+  --ocw-success-soft: #edf7ee;
+  --ocw-warn-bg: #fff8e6;
+  --ocw-warn-border: #e6b84c;
+
+  /* Neutrals */
+  --ocw-bg: #f5f5f5;
+  --ocw-surface-alt: #f8f9fa;
+  --ocw-surface-hover: #fefbf5;
+  --ocw-border: #e5e5e5;
+  --ocw-border-strong: #d4d8dd;
+  --ocw-text: #1f2328;
+  --ocw-text-secondary: #464646;
+  --ocw-text-muted: #5f666d;
+
+  /* Layout & Typography */
+  --ocw-max-width: 1447px;
+  --ocw-header-height: 72px;
+  --ocw-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.16);
+  --ocw-font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --ocw-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: clip;
+  font-family: var(--ocw-font-sans);
+  color: var(--ocw-text);
+  background-color: var(--ocw-bg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ocw-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ocw-link-hover);
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+code {
+  font-family: var(--ocw-font-mono);
+  font-size: 0.9em;
+  background: #f1f3f5;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+  color: #1d2d3a;
+}
+
+h1, h2, h3, h4, h5 {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--ocw-text);
+}
+
+/* Focus Accessibility */
+:focus-visible {
+  outline: 2px solid var(--ocw-blue);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ocw-red);
+  color: var(--ocw-white);
+  padding: 0.65rem 1.2rem;
+  z-index: 2000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ============================================================================
+ * 1. GLOBAL TOP HEADER (#desktop-header — Signature MIT OCW Black Bar)
+ * ============================================================================ */
+.ocw-top-header {
+  background-color: var(--ocw-black);
+  color: var(--ocw-white);
+  min-height: var(--ocw-header-height);
+  border-bottom: 1px solid #1e1e1e;
+  position: relative;
+  z-index: 100;
+}
+
+.ocw-top-header-inner {
+  max-width: var(--ocw-max-width);
+  margin: 0 auto;
+  padding: 0.75rem 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ocw-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--ocw-white);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ocw-brand-lockup:hover {
+  color: var(--ocw-white);
+  text-decoration: none;
+  opacity: 0.94;
+}
+
+.ocw-brand-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: var(--ocw-white);
+  border-left: 4px solid var(--ocw-red);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ocw-brand-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ocw-brand-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.ocw-brand-bars span {
+  display: block;
+  width: 4px;
+  background: var(--ocw-black);
+}
+
+.ocw-brand-bars span:nth-child(1) { height: 22px; }
+.ocw-brand-bars span:nth-child(2) { height: 15px; }
+.ocw-brand-bars span:nth-child(3) { height: 22px; background: var(--ocw-red); }
+.ocw-brand-bars span:nth-child(4) { height: 11px; }
+
+.ocw-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.ocw-brand-primary {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ocw-white);
+}
+
+.ocw-brand-secondary {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #cfd6dc;
+  margin-top: 2px;
+}
+
+.ocw-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: nowrap;
+}
+
+.ocw-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #171717;
+  border: 1px solid #3c3c3c;
+  color: #e2e6ea;
+  padding: 0.45rem 0.85rem;
+  border-radius: 3px;
+  font-size: 0.86rem;
+  min-width: 220px;
+  justify-content: space-between;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ocw-search-trigger:hover {
+  border-color: #888;
+  background: #222222;
+  color: var(--ocw-white);
+}
+
+.ocw-search-trigger-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ocw-kbd {
+  font-family: var(--ocw-font-mono);
+  font-size: 0.72rem;
+  padding: 0.1rem 0.38rem;
+  border: 1px solid #555;
+  border-radius: 3px;
+  color: #bbb;
+  background: #0d0d0d;
+}
+
+.ocw-header-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ocw-header-link {
+  color: var(--ocw-white);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.35rem 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.ocw-header-link:hover {
+  color: var(--ocw-white);
+  text-decoration: none;
+  border-bottom-color: var(--ocw-blue);
+}
+
+.ocw-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--ocw-red);
+  color: var(--ocw-white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.48rem 0.9rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.ocw-header-cta:hover {
+  background: var(--ocw-burgundy);
+  color: var(--ocw-white);
+  text-decoration: none;
+}
+
+/* ============================================================================
+ * 2. COURSE BANNER (#course-banner — Iconic MIT OCW #126f9a Blue)
+ * ============================================================================ */
+.ocw-course-banner {
+  background-color: var(--ocw-blue);
+  color: var(--ocw-white);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ocw-blue-dark);
+}
+
+/* Subtle precision schematic wave watermark — quiet & architectural */
+.ocw-banner-watermark {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 520px;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.ocw-course-banner-inner {
+  max-width: var(--ocw-max-width);
+  margin: 0 auto;
+  padding: 1.55rem 2.25rem 1.7rem;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ocw-course-meta-line {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ocw-meta-sep {
+  opacity: 0.55;
+}
+
+.ocw-course-title {
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 1.18;
+  font-weight: 400;
+  color: var(--ocw-white);
+}
+
+.ocw-course-title a {
+  color: var(--ocw-white);
+  text-decoration: none;
+}
+
+.ocw-course-title a:hover {
+  color: var(--ocw-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ocw-banner-sub {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ocw-banner-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.ocw-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ocw-white);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ocw-banner-btn:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: var(--ocw-white);
+  color: var(--ocw-white);
+  text-decoration: none;
+}
+
+/* ============================================================================
+ * 3. MOBILE UTILITY BAR (MIT OCW Pill Toggle Buttons)
+ * ============================================================================ */
+.ocw-mobile-controls {
+  display: none;
+  width: 100%;
+  max-width: var(--ocw-max-width);
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ocw-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--ocw-link);
+  color: var(--ocw-link);
+  background: var(--ocw-white);
+  border-radius: 16px;
+  padding: 0.32rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.ocw-pill-btn:hover {
+  background: #edf5f9;
+}
+
+/* ============================================================================
+ * 4. 3-COLUMN MAIN COURSE LAYOUT (#course-main-content)
+ * ============================================================================ */
+.ocw-main-wrapper {
+  flex: 1;
+  width: 100%;
+  max-width: var(--ocw-max-width);
+  margin: 0 auto;
+  padding: 1.5rem 2.25rem 3.5rem;
+}
+
+.ocw-grid {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr) 304px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Architectural Sharp OCW Card */
+.ocw-card {
+  background: var(--ocw-white);
+  border-radius: 0;
+  box-shadow: var(--ocw-card-shadow);
+  border: 0;
+}
+
+.ocw-card-body {
+  padding: 1.5rem 1.75rem;
+}
+
+.ocw-card-body-compact {
+  padding: 1.15rem 1.25rem;
+}
+
+/* ============================================================================
+ * 5. LEFT SIDEBAR COURSE NAVIGATION (.course-nav)
+ * ============================================================================ */
+.ocw-left-sidebar {
+  position: sticky;
+  top: 1.25rem;
+}
+
+.ocw-nav-heading {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ocw-text-muted);
+  padding: 0.9rem 1.15rem 0.5rem;
+  margin: 0;
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.course-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+}
+
+.course-nav-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.course-nav-item:last-child {
+  border-bottom: 0;
+}
+
+.course-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.course-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 0.62rem 1.15rem;
+  color: var(--ocw-text);
+  font-size: 0.94rem;
+  font-weight: 400;
+  border-left: 3px solid transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.course-nav-link:hover {
+  background-color: #f6f8fa;
+  color: var(--ocw-link);
+  text-decoration: none;
+}
+
+.course-nav-link.active {
+  font-weight: 600;
+  color: var(--ocw-red);
+  border-left-color: var(--ocw-red);
+  background-color: var(--ocw-red-soft);
+}
+
+.course-nav-toggle {
+  background: transparent;
+  border: 0;
+  padding: 0.55rem 0.8rem;
+  color: var(--ocw-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-nav-toggle:hover {
+  color: var(--ocw-text);
+}
+
+.course-nav-toggle svg {
+  transition: transform 0.18s ease;
+}
+
+.course-nav-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.course-nav-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0.15rem 0 0.45rem;
+  background: #fafafa;
+  border-top: 1px solid #efefef;
+}
+
+.course-nav-sublist[hidden] {
+  display: none;
+}
+
+.course-nav-sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.42rem 1rem 0.42rem 1.75rem;
+  font-size: 0.84rem;
+  color: var(--ocw-text-secondary);
+  border-left: 3px solid transparent;
+}
+
+.course-nav-sublink:hover {
+  background: #f0f4f7;
+  color: var(--ocw-link);
+  text-decoration: none;
+}
+
+.course-nav-sublink.active {
+  font-weight: 600;
+  color: var(--ocw-red);
+  border-left-color: var(--ocw-red);
+  background: var(--ocw-red-soft);
+}
+
+.nav-lab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d0d5db;
+  flex-shrink: 0;
+}
+
+.nav-lab-dot.in-progress {
+  background: var(--ocw-blue);
+}
+
+.nav-lab-dot.done {
+  background: var(--ocw-success);
+}
+
+/* ============================================================================
+ * 6. CENTER MAIN CONTENT AREA & TYPOGRAPHY
+ * ============================================================================ */
+.ocw-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--ocw-text-muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.ocw-breadcrumbs a {
+  color: var(--ocw-link);
+}
+
+.ocw-page-title {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 0.45rem;
+  color: var(--ocw-black);
+}
+
+.ocw-page-lead {
+  font-size: 0.96rem;
+  color: var(--ocw-text-secondary);
+  margin: 0 0 1.4rem;
+}
+
+.ocw-section {
+  margin-bottom: 1.85rem;
+}
+
+.ocw-section:last-child {
+  margin-bottom: 0;
+}
+
+.ocw-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ocw-black);
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--ocw-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ocw-section-title-accent {
+  border-bottom-color: var(--ocw-red);
+}
+
+.ocw-info-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ocw-text-muted);
+  margin: 0 0 0.35rem;
+}
+
+/* Course Info 2-Column Grid (MIT OCW Home Page signature) */
+.ocw-course-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.ocw-meta-block {
+  margin-bottom: 1.15rem;
+}
+
+.ocw-meta-block:last-child {
+  margin-bottom: 0;
+}
+
+.ocw-meta-value {
+  font-size: 0.94rem;
+  color: var(--ocw-text);
+}
+
+.ocw-meta-sub {
+  font-size: 0.84rem;
+  color: var(--ocw-text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Expandable Topics Tree (MIT OCW signature) */
+.ocw-topic-tree,
+.ocw-topic-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ocw-topic-tree ul {
+  padding-left: 1.15rem;
+  border-left: 1px solid var(--ocw-border);
+  margin-left: 0.45rem;
+}
+
+.ocw-topic-node {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0;
+  font-size: 0.9rem;
+}
+
+.ocw-topic-toggle {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ocw-text-muted);
+}
+
+.ocw-topic-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+.ocw-topic-leaf {
+  padding: 0.18rem 0 0.18rem 0.6rem;
+  font-size: 0.88rem;
+  color: var(--ocw-text-secondary);
+}
+
+/* Learning Resource Types Chips */
+.ocw-lrt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 0.65rem;
+}
+
+.ocw-lrt-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ocw-border);
+  background: var(--ocw-surface-alt);
+  color: var(--ocw-text);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ocw-lrt-item:hover {
+  border-color: var(--ocw-blue);
+  background: #eff6fa;
+  color: var(--ocw-link);
+  text-decoration: none;
+}
+
+.ocw-lrt-item svg {
+  color: var(--ocw-blue);
+  flex-shrink: 0;
+}
+
+/* Inline Toggle Button ("Show more / Show less") */
+.ocw-text-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ocw-link);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ocw-text-btn:hover {
+  color: var(--ocw-red);
+}
+
+/* Phase Overview Cards on Home */
+.phase-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.phase-glance-card {
+  border: 1px solid var(--ocw-border);
+  border-top: 3px solid var(--ocw-blue);
+  padding: 0.95rem 1.05rem;
+  background: var(--ocw-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.phase-glance-card:hover {
+  border-top-color: var(--ocw-red);
+  background: var(--ocw-surface-hover);
+}
+
+.phase-glance-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ocw-blue);
+}
+
+.phase-glance-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ocw-text);
+  margin: 0;
+}
+
+.phase-glance-desc {
+  font-size: 0.84rem;
+  color: var(--ocw-text-muted);
+  margin: 0;
+}
+
+/* ============================================================================
+ * 7. RIGHT SIDEBAR (Course Image Card / Course Info Panel)
+ * ============================================================================ */
+.ocw-right-sidebar {
+  position: sticky;
+  top: 1.25rem;
+}
+
+.ocw-hero-figure {
+  margin: 0;
+}
+
+.ocw-hero-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--ocw-border);
+  background: #e9ecef;
+}
+
+.ocw-hero-caption {
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ocw-text-secondary);
+  margin-top: 0.7rem;
+}
+
+.ocw-divider {
+  border: 0;
+  border-top: 1px solid var(--ocw-border);
+  margin: 1rem 0;
+}
+
+/* Signature MIT OCW Buttons */
+.ocw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+}
+
+.ocw-btn:hover {
+  text-decoration: none;
+}
+
+.ocw-btn-block {
+  width: 100%;
+}
+
+.ocw-btn-outline-blue {
+  background: var(--ocw-white);
+  color: var(--ocw-blue);
+  border-color: var(--ocw-blue);
+}
+
+.ocw-btn-outline-blue:hover {
+  background: var(--ocw-blue);
+  color: var(--ocw-white);
+}
+
+.ocw-btn-primary {
+  background: var(--ocw-blue);
+  color: var(--ocw-white);
+  border-color: var(--ocw-blue);
+}
+
+.ocw-btn-primary:hover {
+  background: var(--ocw-blue-dark);
+  color: var(--ocw-white);
+}
+
+.ocw-btn-crimson {
+  background: var(--ocw-red);
+  color: var(--ocw-white);
+  border-color: var(--ocw-red);
+}
+
+.ocw-btn-crimson:hover {
+  background: var(--ocw-burgundy);
+  color: var(--ocw-white);
+}
+
+.ocw-btn-neutral {
+  background: var(--ocw-surface-alt);
+  color: var(--ocw-text);
+  border-color: var(--ocw-border-strong);
+}
+
+.ocw-btn-neutral:hover {
+  background: #e9ecef;
+  color: var(--ocw-black);
+}
+
+.ocw-btn-sm {
+  padding: 0.36rem 0.72rem;
+  font-size: 0.82rem;
+}
+
+.ocw-btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ocw-sidebar-section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 0.5rem;
+  margin: 0 0 0.85rem;
+  border-bottom: 2px solid var(--ocw-red);
+  color: var(--ocw-black);
+}
+
+.ocw-sidebar-meta-row {
+  margin-bottom: 0.8rem;
+  font-size: 0.88rem;
+}
+
+.ocw-sidebar-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+/* Lab Progress Summary Box in Sidebar */
+.ocw-progress-box {
+  background: var(--ocw-surface-alt);
+  border: 1px solid var(--ocw-border);
+  padding: 0.75rem 0.85rem;
+}
+
+.ocw-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.ocw-progress-bar {
+  height: 7px;
+  background: #dfe4ea;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ocw-progress-fill {
+  height: 100%;
+  background: var(--ocw-blue);
+  transition: width 0.25s ease;
+}
+
+.ocw-progress-fill.complete {
+  background: var(--ocw-success);
+}
+
+/* ============================================================================
+ * 8. TABLES, BADGES & CALLOUTS (MIT OCW Clean Academic Tables)
+ * ============================================================================ */
+.ocw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ocw-border);
+}
+
+.ocw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+  background: var(--ocw-white);
+}
+
+.ocw-table th {
+  text-align: left;
+  background: #f0f3f6;
+  color: var(--ocw-text);
+  font-weight: 700;
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.7rem 0.85rem;
+  border-bottom: 2px solid var(--ocw-border-strong);
+}
+
+.ocw-table td {
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--ocw-border);
+  vertical-align: top;
+}
+
+.ocw-table tbody tr:hover {
+  background-color: var(--ocw-surface-hover);
+}
+
+.ocw-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ocw-phase-row td {
+  background: #eaf3f7 !important;
+  border-top: 2px solid var(--ocw-blue);
+  border-bottom: 1px solid #c5dce6;
+  font-weight: 700;
+  color: var(--ocw-blue-dark);
+  padding: 0.65rem 0.85rem;
+}
+
+/* Badges & Tags */
+.ocw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+.ocw-badge-blue {
+  background: #e3f1f7;
+  color: var(--ocw-blue-dark);
+}
+
+.ocw-badge-red {
+  background: var(--ocw-red-soft);
+  color: var(--ocw-red);
+}
+
+.ocw-badge-green {
+  background: var(--ocw-success-soft);
+  color: var(--ocw-success);
+}
+
+.ocw-badge-gray {
+  background: #eceff2;
+  color: #5c656e;
+}
+
+/* Resource Link Chips inside Schedule / Lectures */
+.resource-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+
+.resource-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  padding: 0.24rem 0.58rem;
+  border: 1px solid #d0dde5;
+  background: #f7fbfd;
+  color: var(--ocw-link);
+  border-radius: 2px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.resource-chip:hover {
+  background: #e6f2f8;
+  border-color: var(--ocw-blue);
+  color: var(--ocw-blue-dark);
+  text-decoration: none;
+}
+
+.resource-chip.upcoming {
+  border-style: dashed;
+  border-color: #d4d8dd;
+  background: #f8f9fa;
+  color: #848c94;
+  cursor: not-allowed;
+}
+
+.resource-chip.upcoming:hover {
+  background: #f8f9fa;
+  border-color: #d4d8dd;
+  color: #848c94;
+}
+
+/* Callout Boxes */
+.ocw-callout {
+  padding: 1rem 1.15rem;
+  border-left: 4px solid var(--ocw-blue);
+  background: #f2f8fb;
+  margin-bottom: 1.25rem;
+  font-size: 0.91rem;
+}
+
+.ocw-callout-crimson {
+  border-left-color: var(--ocw-red);
+  background: var(--ocw-red-soft);
+}
+
+.ocw-callout-warn {
+  border-left-color: var(--ocw-warn-border);
+  background: var(--ocw-warn-bg);
+}
+
+.ocw-callout-title {
+  font-weight: 700;
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ocw-black);
+}
+
+/* ============================================================================
+ * 9. INTERACTIVE LAB MANUAL PAGES (Curtis Meyer Structure)
+ * ============================================================================ */
+.labs-index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 1rem;
+}
+
+.lab-card {
+  border: 1px solid var(--ocw-border);
+  border-top: 3px solid var(--ocw-blue);
+  background: var(--ocw-white);
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  transition: box-shadow 0.15s ease, border-top-color 0.15s ease;
+}
+
+.lab-card:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-top-color: var(--ocw-red);
+}
+
+.lab-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lab-card-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ocw-red);
+}
+
+.lab-card-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.lab-card-title a {
+  color: var(--ocw-black);
+}
+
+.lab-card-title a:hover {
+  color: var(--ocw-link);
+}
+
+.lab-card-summary {
+  font-size: 0.85rem;
+  color: var(--ocw-text-secondary);
+  margin: 0;
+}
+
+.lab-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.65rem;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.82rem;
+}
+
+/* Lab Detail Interactive Toolbar */
+.lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--ocw-surface-alt);
+  border: 1px solid var(--ocw-border);
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.4rem;
+}
+
+.lab-toolbar-progress {
+  flex: 1;
+  min-width: 210px;
+}
+
+.lab-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Interactive Checklist Rows */
+.checklist-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--ocw-border);
+  background: var(--ocw-white);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.check-item.checked {
+  background: var(--ocw-success-soft);
+  border-color: #b7dfb9;
+}
+
+.check-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--ocw-blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-item-content {
+  flex: 1;
+  font-size: 0.91rem;
+}
+
+.check-item.checked .check-item-label {
+  color: #355e38;
+  text-decoration: line-through;
+  text-decoration-color: rgba(46, 125, 50, 0.45);
+}
+
+/* Pre-Lab Question Cards */
+.prelab-card {
+  border: 1px solid var(--ocw-border);
+  border-left: 4px solid var(--ocw-blue);
+  background: var(--ocw-white);
+  padding: 0.95rem 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.prelab-card.checked {
+  border-left-color: var(--ocw-success);
+  background: #f9fdf9;
+}
+
+.prelab-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.prelab-top input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--ocw-success);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.prelab-hint-box {
+  margin-top: 0.7rem;
+  padding: 0.65rem 0.85rem;
+  background: #f3f7fa;
+  border: 1px solid #d5e3ec;
+  font-size: 0.86rem;
+  color: #243b4a;
+}
+
+/* Step-by-Step Procedure Cards with Meyer Italicized Notebook Checkpoint */
+.step-card {
+  border: 1px solid var(--ocw-border);
+  background: var(--ocw-white);
+  margin-bottom: 1rem;
+}
+
+.step-card.checked {
+  border-color: #b7dfb9;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--ocw-surface-alt);
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.step-card.checked .step-header {
+  background: var(--ocw-success-soft);
+}
+
+.step-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.step-header-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ocw-success);
+  cursor: pointer;
+}
+
+.step-number {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.14rem 0.45rem;
+  background: var(--ocw-blue);
+  color: var(--ocw-white);
+  border-radius: 2px;
+}
+
+.step-card.checked .step-number {
+  background: var(--ocw-success);
+}
+
+.step-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ocw-black);
+}
+
+.step-body {
+  padding: 0.95rem 1.05rem;
+  font-size: 0.92rem;
+}
+
+.notebook-checkpoint {
+  margin-top: 0.8rem;
+  padding: 0.75rem 0.95rem;
+  background: #fdf6f7;
+  border-left: 3px solid var(--ocw-red);
+  font-size: 0.89rem;
+}
+
+.notebook-checkpoint-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ocw-red);
+  margin-bottom: 0.25rem;
+}
+
+.notebook-checkpoint p {
+  margin: 0;
+  font-style: italic;
+  color: #2f2224;
+}
+
+/* Lab Scratchpad */
+.lab-scratchpad {
+  width: 100%;
+  min-height: 115px;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--ocw-font-mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--ocw-border-strong);
+  border-radius: 2px;
+  resize: vertical;
+  background: #fcfcfd;
+  color: var(--ocw-text);
+}
+
+.lab-scratchpad:focus {
+  outline: none;
+  border-color: var(--ocw-blue);
+  background: var(--ocw-white);
+}
+
+.lab-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--ocw-border);
+  flex-wrap: wrap;
+}
+
+/* ============================================================================
+ * 10. MIT OCW DOWNLOAD COURSE & RESOURCE LIST (.resource-item)
+ * ============================================================================ */
+.ocw-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: var(--ocw-surface-alt);
+  border: 1px solid var(--ocw-border);
+}
+
+.ocw-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ocw-filter-tab {
+  border: 1px solid var(--ocw-border-strong);
+  background: var(--ocw-white);
+  color: var(--ocw-text-secondary);
+  padding: 0.32rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.ocw-filter-tab:hover {
+  border-color: var(--ocw-blue);
+  color: var(--ocw-blue);
+}
+
+.ocw-filter-tab.active {
+  background: var(--ocw-blue);
+  border-color: var(--ocw-blue);
+  color: var(--ocw-white);
+}
+
+.ocw-inline-search {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--ocw-border-strong);
+  border-radius: 2px;
+  font-size: 0.88rem;
+  flex: 1 1 280px;
+  max-width: 360px;
+  width: 100%;
+  background: var(--ocw-white);
+}
+
+.ocw-inline-search:focus {
+  outline: none;
+  border-color: var(--ocw-blue);
+}
+
+/* Collapsible Resource Group (MIT OCW course-resources.scss) */
+.resource-group {
+  margin-bottom: 1.35rem;
+}
+
+.resource-group-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ocw-border-strong);
+  padding: 0.55rem 0.25rem;
+  text-align: left;
+  margin-bottom: 0.45rem;
+}
+
+.resource-group-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.resource-group-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ocw-red);
+}
+
+.resource-group-toggle[aria-expanded="false"] .resource-chevron {
+  transform: rotate(-90deg);
+}
+
+.resource-chevron {
+  transition: transform 0.16s ease;
+  color: var(--ocw-red);
+}
+
+.resource-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-list[hidden] {
+  display: none;
+}
+
+/* Signature MIT OCW Resource Row with Miniature File-Type Badge */
+.resource-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  padding: 0.65rem 0.95rem;
+  background: var(--ocw-white);
+  transition: background-color 0.08s ease;
+}
+
+.resource-item:first-child {
+  border-top: 1px solid #dee2e6;
+}
+
+.resource-item:hover {
+  background-color: var(--ocw-surface-hover);
+}
+
+.resource-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.resource-thumbnail {
+  width: 42px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.resource-type-tag {
+  background-color: var(--ocw-file-blue);
+  color: var(--ocw-white);
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.resource-type-tag.pdf { background-color: var(--ocw-red); }
+.resource-type-tag.ipynb,
+.resource-type-tag.code { background-color: var(--ocw-file-blue); }
+.resource-type-tag.lab { background-color: var(--ocw-blue); }
+.resource-type-tag.spec,
+.resource-type-tag.web { background-color: var(--ocw-video-gray); }
+
+.resource-thumb-body {
+  background-color: #ededed;
+  height: 31px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-bottom: 1px solid #cfcfcf;
+  color: #3d3d3d;
+}
+
+.resource-size {
+  font-size: 9px;
+  line-height: 1.1;
+  color: #555;
+  margin-top: 1px;
+}
+
+.resource-item-info {
+  min-width: 0;
+}
+
+.resource-item-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ocw-link);
+  display: block;
+}
+
+.resource-item-title.upcoming {
+  color: #777e86;
+}
+
+.resource-item-meta {
+  font-size: 0.8rem;
+  color: var(--ocw-text-muted);
+  margin-top: 0.12rem;
+}
+
+/* Datasheet Cards */
+.datasheet-card {
+  border: 1px solid var(--ocw-border);
+  border-left: 3px solid var(--ocw-blue);
+  padding: 0.9rem 1.05rem;
+  background: var(--ocw-white);
+  margin-bottom: 0.75rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.datasheet-card.highlighted {
+  border-left-color: var(--ocw-red);
+  background: #fff9fa;
+  box-shadow: 0 0 0 2px rgba(163, 31, 52, 0.2);
+}
+
+.datasheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.datasheet-part {
+  font-family: var(--ocw-font-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ocw-black);
+}
+
+.datasheet-specs {
+  font-family: var(--ocw-font-mono);
+  font-size: 0.8rem;
+  color: #214559;
+  background: #f1f6f9;
+  padding: 0.32rem 0.55rem;
+  margin: 0.45rem 0;
+  border-radius: 2px;
+}
+
+.datasheet-pinout {
+  font-size: 0.84rem;
+  color: var(--ocw-text-secondary);
+  margin: 0.35rem 0 0.55rem;
+}
+
+.datasheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+ * 11. FULL-SITE INSTANT SEARCH MODAL
+ * ============================================================================ */
+.ocw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 1500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 7vh 1rem 2rem;
+}
+
+.ocw-modal-backdrop[hidden] {
+  display: none;
+}
+
+.ocw-search-modal {
+  width: 100%;
+  max-width: 720px;
+  background: var(--ocw-white);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  border-top: 4px solid var(--ocw-red);
+  display: flex;
+  flex-direction: column;
+  max-height: 82vh;
+  overflow: hidden;
+}
+
+.ocw-search-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.ocw-search-modal-input {
+  flex: 1;
+  border: 0;
+  font-size: 1.05rem;
+  color: var(--ocw-black);
+  outline: none;
+  background: transparent;
+}
+
+.ocw-search-close {
+  border: 1px solid var(--ocw-border-strong);
+  background: var(--ocw-surface-alt);
+  color: var(--ocw-text);
+  padding: 0.25rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+.ocw-search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.55rem 1.1rem;
+  background: var(--ocw-surface-alt);
+  border-bottom: 1px solid var(--ocw-border);
+}
+
+.ocw-search-results {
+  overflow-y: auto;
+  padding: 0.5rem 0;
+  flex: 1;
+}
+
+.search-result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.7rem 1.15rem;
+  border-bottom: 1px solid #f0f0f0;
+  color: var(--ocw-text);
+  cursor: pointer;
+}
+
+.search-result-item:hover,
+.search-result-item.selected {
+  background: #edf5f9;
+  text-decoration: none;
+}
+
+.search-result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.search-result-title {
+  font-weight: 600;
+  color: var(--ocw-link);
+  font-size: 0.94rem;
+}
+
+.search-result-snippet {
+  font-size: 0.83rem;
+  color: var(--ocw-text-secondary);
+}
+
+.search-result-snippet mark,
+.search-result-title mark {
+  background: #ffe89e;
+  color: var(--ocw-black);
+  padding: 0 2px;
+}
+
+.ocw-search-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.78rem;
+  color: var(--ocw-text-muted);
+  background: var(--ocw-surface-alt);
+  border-top: 1px solid var(--ocw-border);
+}
+
+/* ============================================================================
+ * 12. MOBILE OFF-CANVAS DRAWER
+ * ============================================================================ */
+.ocw-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+}
+
+.ocw-drawer-backdrop[hidden] {
+  display: none;
+}
+
+.ocw-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: min(86vw, 330px);
+  background: var(--ocw-white);
+  z-index: 1250;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ocw-drawer[hidden] {
+  display: none;
+}
+
+.ocw-drawer-left { left: 0; }
+.ocw-drawer-right { right: 0; }
+
+.ocw-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.15rem;
+  background: var(--ocw-black);
+  color: var(--ocw-white);
+}
+
+.ocw-drawer-header h3 {
+  margin: 0;
+  color: var(--ocw-white);
+  font-size: 1rem;
+}
+
+.ocw-drawer-close {
+  background: transparent;
+  border: 1px solid #555;
+  color: var(--ocw-white);
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+/* ============================================================================
+ * 13. MIT OCW FOOTER
+ * ============================================================================ */
+.ocw-footer {
+  background: var(--ocw-white);
+  border-top: 1px solid var(--ocw-border-strong);
+  color: #595959;
+  font-size: 0.84rem;
+  margin-top: auto;
+}
+
+.ocw-footer-inner {
+  max-width: var(--ocw-max-width);
+  margin: 0 auto;
+  padding: 1.75rem 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.ocw-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ocw-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.ocw-footer-links a {
+  color: #595959;
+}
+
+.ocw-footer-links a:hover {
+  color: var(--ocw-black);
+}
+
+/* ============================================================================
+ * 14. RESPONSIVE BREAKPOINTS
+ * ============================================================================ */
+@media (max-width: 1120px) {
+  .ocw-grid {
+    grid-template-columns: 215px minmax(0, 1fr) 268px;
+  }
+
+  .ocw-header-links {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .ocw-mobile-controls {
+    display: flex;
+  }
+
+  .ocw-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .ocw-left-sidebar {
+    display: none;
+  }
+
+  .ocw-top-header-inner,
+  .ocw-course-banner-inner,
+  .ocw-main-wrapper,
+  .ocw-footer-inner {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .ocw-top-header-inner {
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .ocw-brand-primary {
+    font-size: 0.86rem;
+  }
+
+  .ocw-brand-secondary {
+    font-size: 0.65rem;
+  }
+
+  .ocw-header-actions {
+    gap: 0.5rem;
+  }
+
+  .ocw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ocw-right-sidebar {
+    position: static;
+  }
+
+  .ocw-right-sidebar.inner-page-sidebar {
+    display: none;
+  }
+
+  .ocw-course-info-grid,
+  .phase-glance-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ocw-course-title {
+    font-size: 1.65rem;
+  }
+
+  .ocw-search-trigger {
+    min-width: auto;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .ocw-search-trigger-text,
+  .ocw-kbd {
+    display: none;
+  }
+
+  .ocw-header-cta {
+    padding: 0.48rem 0.65rem;
+  }
+
+  .ocw-header-cta span {
+    display: none;
+  }
+
+  .ocw-inline-search {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .ocw-card-body {
+    padding: 1.15rem 1.1rem;
+  }
+
+  .resource-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================================
+ * 15. PRINT STYLESHEET (Clean Lab Bench Worksheets & Syllabus Printouts)
+ * ============================================================================ */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .ocw-top-header,
+  .ocw-mobile-controls,
+  .ocw-left-sidebar,
+  .ocw-right-sidebar,
+  .ocw-banner-quick-actions,
+  .ocw-banner-watermark,
+  .lab-toolbar-actions,
+  .lab-pager,
+  .ocw-footer,
+  .ocw-modal-backdrop,
+  .ocw-drawer,
+  .ocw-drawer-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .ocw-course-banner {
+    background: #fff !important;
+    color: #000 !important;
+    border-bottom: 2px solid #000;
+  }
+
+  .ocw-course-title,
+  .ocw-course-title a,
+  .ocw-course-meta-line,
+  .ocw-banner-sub {
+    color: #000 !important;
+  }
+
+  .ocw-main-wrapper {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .ocw-grid {
+    display: block;
+  }
+
+  .ocw-card {
+    box-shadow: none;
+  }
+
+  .ocw-card-body {
+    padding: 0.5rem 0;
+  }
+
+  .step-card,
+  .prelab-card,
+  .notebook-checkpoint {
+    break-inside: avoid;
+  }
+}
