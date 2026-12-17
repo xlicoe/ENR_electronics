@@ -1,2 +1,2 @@
-# ENR_electronics
-Electronics course and lab repo for Coe College, engineering physics
+# Coe Engineering Physics Electronics repo
+Debut Spring 2027, PHY246 and PHY246L
