@@ -23,26 +23,16 @@ window.COURSE_CONFIG = {
     department: "Department of Physics",
     // Custom institutional logo path. If missing or empty, falls back to geometric bars.
     logoPath: "assets/images/BW_COE.jpeg",
-    copyrightYear: "2026–2027",
+    copyrightYear: "2027 Spring",
     analyticsId: "" // Optional GA4 ID (e.g., "G-2N1TLY46RK")
   },
 
   course: {
     number: "PHY 245 & 245L",
-    shortCode: "PHY 245",
-    title: "Basic Electronics & Laboratory",
+    title: "Principles of Electronics and Labs",
     term: "Spring 2027",
-    level: "Undergraduate",
     credits: "1.0 Course Credit (Lecture + Laboratory)",
-    meetingSchedule: {
-      lecture: "Mon / Wed  10:00 – 10:50 AM  |  Peterson Hall 135",
-      lab: "Tue / Thu  1:00 – 3:50 PM  |  Peterson Hall 142 (Electronics Lab)"
-    },
-    prerequisites:
-      "Introductory Electricity & Magnetism (PHY 215 or equivalent) and Multivariable / Complex Math preparation.",
     heroImage: "assets/images/course-hero.jpg",
-    heroCaption:
-      "An undergraduate physics electronics laboratory workbench configured for frequency-domain characterization of an active RC/op-amp circuit. Dual-channel oscilloscope probes measure phase shift and gain across a solderless breadboard powered by a ±12 V dual DC supply. (Course Lab Bench Archive.)",
     syllabusPdf: {
       label: "Download Syllabus (PDF)",
       href: "PHY245_Spring_2027_syllabus.pdf",
@@ -57,40 +47,39 @@ window.COURSE_CONFIG = {
     colabTip:
       'To access Colab (.ipynb) notebooks, right-click the link and choose "Save link as..." to download, then upload to Google Colab.',
     summaryShort: [
-      "Basic Electronics & Laboratory is a hands-on undergraduate course designed for physics and science majors. Following the experimental progression of Curtis A. Meyer's Basic Electronics and Lab Manual, the course bridges circuit theory with practical benchtop instrumentation.",
-      "Students progress systematically from DC resistive networks and oscilloscope diagnostics to time- and frequency-domain passive filters, semiconductor diodes and power supplies, bipolar junction transistor amplifiers, operational amplifier signal conditioning, analog-to-digital transitions, and digital logic systems."
-    ],
+      "Principles of Electronics and Labs is a hands-on undergraduate course designed for physics and engieering physics majors."
+    },
     summaryExtended: [
-      "The laboratory is the heart of this course. Meeting twice weekly in the electronics bench lab, students build, test, debug, and characterize every circuit family discussed in lecture using digital multimeters, dual-channel oscilloscopes, function generators, and DC power supplies. Each experiment begins with instructor-verified preliminary questions and culminates in an ink-recorded engineering lab notebook.",
-      "Alongside physical prototyping, we integrate lightweight computational modeling (Python/Colab and circuit simulation) to compare measured transfer functions, Bode plots, and transient curves against analytical predictions. The semester concludes with an open-ended instrumentation design project."
+      "The current textbook is Curtis A. Meyer's Basic Electronics and Lab Manual. The course emphasizes on active learning and training on practical skills.",
+      "The course will cover additional contents such as circuits simulation, PCB design and assembly, and system integration and testing."
     ],
-    topics: [
-      {
-        name: "Physics",
-        children: [
-          {
-            name: "Experimental Physics",
-            children: [
-              { name: "Electronics & Instrumentation" },
-              { name: "Signal Conditioning & Measurement" }
-            ]
-          }
-        ]
-      },
-      {
-        name: "Engineering",
-        children: [
-          {
-            name: "Electrical Engineering",
-            children: [
-              { name: "Analog Circuits & Amplifiers" },
-              { name: "Passive & Active Filters" },
-              { name: "Digital Logic & Mixed-Signal Systems" }
-            ]
-          }
-        ]
-      }
-    ],
+//    topics: [
+//      {
+//        name: "Physics",
+//        children: [
+//          {
+//            name: "Experimental Physics",
+//            children: [
+//              { name: "Electronics & Instrumentation" },
+//              { name: "Signal Conditioning & Measurement" }
+//            ]
+//          }
+//        ]
+//      },
+//      {
+//        name: "Engineering",
+//        children: [
+//          {
+//            name: "Electrical Engineering",
+//            children: [
+//              { name: "Analog Circuits & Amplifiers" },
+//              { name: "Passive & Active Filters" },
+//              { name: "Digital Logic & Mixed-Signal Systems" }
+//            ]
+//          }
+//        ]
+//      }
+//    ],
     learningResourceTypes: [
       { id: "lectures", label: "Lecture Notes & Slides", icon: "slides", route: "#/lectures" },
       { id: "labs", label: "Interactive Lab Manual (11 Labs)", icon: "lab", route: "#/labs" },
@@ -104,43 +93,43 @@ window.COURSE_CONFIG = {
   // --------------------------------------------------------------------------
   // 2. Instructor & Office Hours
   // --------------------------------------------------------------------------
-  instructor: {
-    name: "Prof. Xiang Li",
-    title: "Assistant Professor of Physics",
-    email: "xili@coe.edu",
-    office: "Peterson Hall 141",
-    officeHours: "Mon / Wed 2:00 – 4:00 PM, or by appointment",
-    bookingUrl: "https://calendar.app.google/mMhiNsSqtMrCNw287",
-    bookingLabel: "Book a Time Slot",
-    bio: "Please check this courseware portal regularly for updated lecture notes, pre-lab worksheets, component datasheets, and lab bench tips."
-  },
+//  instructor: {
+//    name: "Prof. Xiang Li",
+//    title: "Assistant Professor of Physics",
+//    email: "xili@coe.edu",
+//    office: "Peterson Hall 141",
+//    officeHours: "Mon / Wed 2:00 – 4:00 PM, or by appointment",
+//    bookingUrl: "https://calendar.app.google/mMhiNsSqtMrCNw287",
+//    bookingLabel: "Book a Time Slot",
+//    bio: "Please check this courseware portal regularly for updated lecture notes, pre-lab worksheets, component datasheets, and lab bench tips."
+//  },
 
   // --------------------------------------------------------------------------
   // 3. Primary Textbook & Lab Manual
   // --------------------------------------------------------------------------
-  textbooks: [
-    {
-      role: "Primary Textbook",
-      title: "Basic Electronics: An Introduction to Electronics for Science Students",
-      author: "Curtis A. Meyer",
-      publisher: "Carnegie Mellon University / Lulu Press",
-      notes: "Core conceptual text covering Chapters 1–12 from DC networks through digital filtering."
-    },
-    {
-      role: "Primary Lab Manual",
-      title: "Basic Electronics: Carnegie Mellon Lab Manual",
-      author: "Curtis A. Meyer (Ed.)",
-      publisher: "Carnegie Mellon University",
-      notes: "Basis for Labs 01–11: each module pairs preliminary sign-off questions with step-by-step bench procedures and notebook checkpoints."
-    },
-    {
-      role: "Optional Reference",
-      title: "The Art of Electronics (3rd Edition)",
-      author: "Paul Horowitz & Winfield Hill",
-      publisher: "Cambridge University Press",
-      notes: "Gold-standard desk reference for practical analog and digital circuit design intuition."
-    }
-  ],
+//  textbooks: [
+//    {
+//      role: "Primary Textbook",
+//      title: "Basic Electronics: An Introduction to Electronics for Science Students",
+//      author: "Curtis A. Meyer",
+//      publisher: "Carnegie Mellon University / Lulu Press",
+//      notes: "Core conceptual text covering Chapters 1–12 from DC networks through digital filtering."
+//    },
+//    {
+//      role: "Primary Lab Manual",
+//      title: "Basic Electronics: Carnegie Mellon Lab Manual",
+//      author: "Curtis A. Meyer (Ed.)",
+//      publisher: "Carnegie Mellon University",
+//      notes: "Basis for Labs 01–11: each module pairs preliminary sign-off questions with step-by-step bench procedures and notebook checkpoints."
+//    },
+//    {
+//      role: "Optional Reference",
+//      title: "The Art of Electronics (3rd Edition)",
+//      author: "Paul Horowitz & Winfield Hill",
+//      publisher: "Cambridge University Press",
+//      notes: "Gold-standard desk reference for practical analog and digital circuit design intuition."
+//    }
+//  ],
 
   // --------------------------------------------------------------------------
   // 4. Syllabus Policies & Grading
