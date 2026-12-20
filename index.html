@@ -1,1306 +1,1232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!--
-    Optional Google Analytics — uncomment and replace with your ENR 145 measurement ID:
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    -->
+  <!-- Optional Google Analytics (uncomment and set your tag ID if needed)
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2N1TLY46RK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2N1TLY46RK');
+  </script>
+  -->
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ENR 145: Computational Methods | Coe College</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: Browser tab title -->
+  <title>Basic Electronics &amp; Laboratory | Coe College</title>
 
-    <!-- Fonts: Plus Jakarta Sans (headings), Inter (body), JetBrains Mono (micro-labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ======================================================================
+       COE COLLEGE CRIMSON & GOLD — MIT OCW-INSPIRED THEME (Zero Build Step)
+       Official Coe College palette: Crimson (#93282C) & Gold (#CBA052).
+       ====================================================================== */
+    :root {
+      --coe-black: #000000;
+      --coe-white: #ffffff;
+      --coe-crimson: #93282C;       /* Official Coe Crimson (PMS 7622 C) */
+      --coe-crimson-dark: #6E1C1F;
+      --coe-crimson-soft: #FAF1F1;
+      --coe-gold: #CBA052;          /* Official Coe Gold (PMS 7407 C) */
+      --coe-gold-dark: #855F1D;     /* High-contrast bronze-gold for text */
+      --coe-gold-soft: #FBF7EE;
+      --coe-code-navy: #1E4E79;
+      --coe-bg: #f5f5f5;
+      --coe-surface-alt: #f8f9fa;
+      --coe-border: #e5e5e5;
+      --coe-border-strong: #d4d8dd;
+      --coe-text: #1f2328;
+      --coe-text-muted: #596068;
+      --coe-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Inter"', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
-                        display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-                    },
-                    colors: {
-                        ocw: {
-                            blue: '#126F9A',
-                            blueDark: '#0D5578',
-                            blueSoft: '#EEF6FA',
-                            blueBorder: '#C3DFEC',
-                            crimson: '#9E1B32',
-                            crimsonDark: '#7F1528',
-                            crimsonSoft: '#FDF2F4',
-                            crimsonBorder: '#F0C9D0',
-                            ink: '#111315',
-                            surface: '#F6F7F9',
-                        }
-                    },
-                    boxShadow: {
-                        card: '0 1px 2px rgba(17, 19, 21, 0.04), 0 4px 12px -6px rgba(17, 19, 21, 0.06)',
-                    }
-                }
-            }
-        }
-    </script>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 15px; overflow-x: clip; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--coe-text);
+      background-color: var(--coe-bg);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+    a { color: var(--coe-crimson); text-decoration: none; }
+    a:hover { color: var(--coe-crimson-dark); text-decoration: underline; }
+    img { max-width: 100%; display: block; }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    /* ======================================================================
+       1. TOP BLACK UTILITY BAR
+       ====================================================================== */
+    .top-bar {
+      background: var(--coe-black);
+      color: var(--coe-white);
+      border-bottom: 1px solid #1f1f1f;
+    }
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.7rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--coe-white);
+      text-decoration: none;
+    }
+    .brand-lockup:hover { color: var(--coe-white); text-decoration: none; opacity: 0.92; }
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
+      background: var(--coe-white);
+      padding: 3px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--coe-white);
+      white-space: nowrap;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+    .top-nav a {
+      color: #e6eaee;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+    }
+    .top-nav a:hover {
+      color: var(--coe-white);
+      text-decoration: none;
+      border-bottom-color: var(--coe-gold);
+    }
+    .top-nav a.top-cta {
+      background: var(--coe-gold);
+      color: #141414;
+      padding: 0.45rem 0.85rem;
+      border-radius: 2px;
+      border-bottom: 0;
+      font-weight: 700;
+    }
+    .top-nav a.top-cta:hover { background: #d9b269; color: #000000; }
 
-    <style>
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 1.5rem;
-        }
+    /* ======================================================================
+       2. COE CRIMSON COURSE BANNER (with Coe Gold Accent Rule)
+       ====================================================================== */
+    .course-banner {
+      background: linear-gradient(120deg, #842125 0%, var(--coe-crimson) 52%, #761C20 100%);
+      color: var(--coe-white);
+      border-bottom: 4px solid var(--coe-gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-watermark {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .banner-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.6rem 1.75rem 1.75rem;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+    .course-meta-line {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 0.45rem;
+    }
+    .course-meta-line span { color: var(--coe-gold); opacity: 0.9; margin: 0 0.45rem; }
+    .course-banner h1 {
+      margin: 0;
+      font-size: 2.05rem;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--coe-white);
+    }
+    .course-banner-sub {
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 3px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-banner-primary {
+      background: var(--coe-white);
+      color: var(--coe-crimson-dark);
+      border-color: var(--coe-white);
+    }
+    .btn-banner-primary:hover { background: var(--coe-gold-soft); color: var(--coe-crimson-dark); }
+    .btn-banner-outline {
+      background: rgba(0, 0, 0, 0.18);
+      color: var(--coe-white);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+    .btn-banner-outline:hover { background: rgba(0, 0, 0, 0.34); border-color: var(--coe-gold); color: var(--coe-white); }
+    .btn-outline-primary {
+      background: var(--coe-white);
+      color: var(--coe-crimson);
+      border-color: var(--coe-crimson);
+      width: 100%;
+    }
+    .btn-outline-primary:hover { background: var(--coe-crimson); color: var(--coe-white); }
+    .btn-subtle {
+      background: var(--coe-surface-alt);
+      color: var(--coe-text);
+      border-color: var(--coe-border-strong);
+      padding: 0.38rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .btn-subtle:hover { background: #e9ecef; color: var(--coe-black); }
 
-        body {
-            background-color: #F6F7F9;
-            color: #1A1D21;
-            -webkit-font-smoothing: antialiased;
-        }
+    /* ======================================================================
+       3. MAIN 2-COLUMN CARD LAYOUT
+       ====================================================================== */
+    .page-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.75rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
 
-        /* Clean architectural accordion cards */
-        .course-card {
-            background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 0.75rem;
-            box-shadow: 0 1px 2px rgba(17, 19, 21, 0.04), 0 4px 12px -6px rgba(17, 19, 21, 0.06);
-            overflow: hidden;
-            transition: border-color 0.18s ease;
-        }
+    /* Collapsible OCW Card (<details>) */
+    .ocw-card {
+      background: var(--coe-white);
+      box-shadow: var(--coe-shadow);
+      border-top: 3px solid var(--coe-crimson);
+    }
+    .ocw-card.accent-gold { border-top-color: var(--coe-gold); }
+    .ocw-card.accent-neutral { border-top-color: #3f444a; }
 
-        .course-card:hover {
-            border-color: #D1D5DB;
-        }
+    details.ocw-card > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1.05rem 1.35rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--coe-black);
+      user-select: none;
+    }
+    details.ocw-card > summary::-webkit-details-marker { display: none; }
+    details.ocw-card > summary:hover { background: #fafafa; }
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .summary-left::before {
+      content: "▸";
+      color: var(--coe-crimson);
+      font-size: 1rem;
+      display: inline-block;
+      transition: transform 0.16s ease;
+    }
+    details.ocw-card[open] > summary .summary-left::before {
+      transform: rotate(90deg);
+    }
+    .module-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      background: var(--coe-gold-soft);
+      color: var(--coe-gold-dark);
+      border: 1px solid #e7d4ae;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .card-body {
+      padding: 0 1.35rem 1.25rem;
+      border-top: 1px solid var(--coe-border);
+    }
+    .card-body p { margin: 0.85rem 0 0; color: #30363d; }
+    .card-body ul { margin: 0.85rem 0 0; padding-left: 1.25rem; color: #30363d; }
+    .card-body li { margin-bottom: 0.4rem; }
 
-        .course-card > summary {
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            list-style: none;
-            padding: 1.05rem 1.4rem;
-            user-select: none;
-            transition: background-color 0.16s ease;
-        }
+    /* Schedule Filter Bar */
+    .filter-toolbar {
+      background: var(--coe-white);
+      box-shadow: var(--coe-shadow);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .filter-input {
+      flex: 1 1 220px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--coe-border-strong);
+      border-radius: 2px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .filter-input:focus { outline: none; border-color: var(--coe-crimson); }
+    .filter-buttons { display: flex; gap: 0.45rem; }
+    .colab-note {
+      font-size: 0.83rem;
+      color: #4f3d16;
+      padding: 0.6rem 0.9rem;
+      background: var(--coe-gold-soft);
+      border-left: 3px solid var(--coe-gold);
+      margin-top: 0.9rem;
+    }
 
-        .course-card > summary:hover {
-            background-color: #F9FAFB;
-        }
+    /* Weekly Schedule Rows inside Module Cards */
+    .week-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 0.9rem;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--coe-border);
+    }
+    .week-row:last-child { border-bottom: 0; padding-bottom: 0.15rem; }
+    .week-row[hidden] { display: none; }
+    .week-label {
+      font-weight: 700;
+      color: var(--coe-black);
+      font-size: 0.93rem;
+      padding-top: 0.08rem;
+    }
+    .week-meyer {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--coe-text-muted);
+      margin-top: 0.18rem;
+    }
+    .week-title {
+      font-weight: 700;
+      color: var(--coe-black);
+      font-size: 0.97rem;
+    }
+    .week-lab-line {
+      font-size: 0.85rem;
+      color: var(--coe-gold-dark);
+      margin-top: 0.2rem;
+      font-weight: 600;
+    }
 
-        .course-card > summary::-webkit-details-marker {
-            display: none;
-        }
+    /* ======================================================================
+       4. RESOURCE LINK CHIPS (Automatic Colored File Tags)
+       Usage in HTML:
+         <a href="slides/file.pdf" class="res-chip res-pdf">Slides EP01</a>
+         <a href="labs/file.pdf" class="res-chip res-lab">Lab 01 Manual</a>
+         <a href="assignments/file.pdf" class="res-chip res-hw">Assignment #1</a>
+         <a href="source/file.ipynb" class="res-chip res-code">Colab L01</a>
+       Add "upcoming" class for unreleased placeholders:
+         <a href="#" class="res-chip res-pdf upcoming">Slides EP06</a>
+       ====================================================================== */
+    .res-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .res-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.58rem 0.24rem 0.28rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--coe-crimson);
+      background: #fdf8f8;
+      border: 1px solid #e4cecf;
+      border-radius: 2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+    .res-chip:hover {
+      background: var(--coe-crimson-soft);
+      border-color: var(--coe-crimson);
+      color: var(--coe-crimson-dark);
+      text-decoration: none;
+    }
+    .res-chip::before {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--coe-white);
+      padding: 0.12rem 0.34rem;
+      border-radius: 2px;
+      background: #52606d;
+      content: "FILE";
+    }
+    .res-chip.res-pdf::before  { content: "PDF";  background: var(--coe-crimson); }
+    .res-chip.res-lab::before  { content: "LAB";  background: var(--coe-gold-dark); }
+    .res-chip.res-hw::before   { content: "HW";   background: #33383e; }
+    .res-chip.res-code::before { content: "CODE"; background: var(--coe-code-navy); }
+    .res-chip.res-quiz::before { content: "QUIZ"; background: #61181b; }
 
-        .course-card > summary:focus-visible {
-            outline: 2px solid #126F9A;
-            outline-offset: -2px;
-        }
+    .res-chip.upcoming {
+      color: #8c959f;
+      background: #f8f9fa;
+      border-style: dashed;
+      border-color: #d4d8dd;
+      pointer-events: none;
+      cursor: default;
+    }
+    .res-chip.upcoming::before { background: #adb5bd; }
 
-        .summary-chevron {
-            color: #126F9A;
-            font-size: 0.72rem;
-            width: 1rem;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    /* Milestone Callout Pill (Midterm / Project / Final) */
+    .milestone {
+      display: inline-block;
+      margin-top: 0.55rem;
+      padding: 0.24rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border-radius: 2px;
+      background: var(--coe-crimson-soft);
+      color: var(--coe-crimson);
+      border-left: 3px solid var(--coe-crimson);
+    }
+    .milestone.milestone-gold {
+      background: var(--coe-gold-soft);
+      color: var(--coe-gold-dark);
+      border-left-color: var(--coe-gold);
+    }
 
-        .course-card[open] > summary .summary-chevron {
-            transform: rotate(90deg);
-        }
+    /* ======================================================================
+       5. RIGHT SIDEBAR (Course Info & Useful Links)
+       ====================================================================== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      position: sticky;
+      top: 1.15rem;
+    }
+    .sidebar-card {
+      background: var(--coe-white);
+      box-shadow: var(--coe-shadow);
+    }
+    .sidebar-card-header {
+      padding: 0.8rem 1.15rem;
+      border-bottom: 2px solid var(--coe-crimson);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--coe-black);
+    }
+    .sidebar-body { padding: 1.05rem 1.15rem; }
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--coe-border);
+      margin-bottom: 0.75rem;
+    }
+    .info-row { margin-bottom: 0.7rem; font-size: 0.87rem; }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--coe-text-muted);
+      display: block;
+      margin-bottom: 0.1rem;
+    }
+    .sidebar-group-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--coe-gold-dark);
+      margin: 0 0 0.55rem;
+    }
+    .sidebar-divider {
+      border: 0;
+      border-top: 1px solid var(--coe-border);
+      margin: 0.95rem 0;
+    }
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+    .link-list a { font-weight: 500; }
 
-        .course-card[open] > summary {
-            border-bottom: 1px solid #ECEEF2;
-        }
+    /* Footer */
+    footer {
+      background: var(--coe-white);
+      border-top: 1px solid var(--coe-border-strong);
+      color: var(--coe-text-muted);
+      font-size: 0.83rem;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
 
-        .card-body {
-            padding: 1.2rem 1.4rem 1.35rem;
-            animation: cardReveal 0.16s ease-out;
-        }
-
-        @keyframes cardReveal {
-            from { opacity: 0; transform: translateY(-2px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Clean week rows with subtle alternating hairline separation */
-        .week-list > .week-row + .week-row {
-            border-top: 1px solid #F0F2F5;
-            padding-top: 1rem;
-            margin-top: 1rem;
-        }
-
-        /*
-         * Clean OCW-inspired resource links (single disciplined cerulean accent).
-         * To activate a "coming soon" placeholder link:
-         *   1. Change href="#" to your file path (e.g., href="slides/ENR145_EP12.pdf")
-         *   2. Replace class="resource-link resource-link--soon" with class="resource-link"
-         *   3. Remove aria-disabled="true" tabindex="-1" (and add target="_blank" or download)
-         */
-        .resource-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.32rem 0.68rem;
-            border-radius: 0.42rem;
-            font-size: 0.8125rem;
-            line-height: 1.25;
-            font-weight: 500;
-            color: #126F9A;
-            background-color: #FFFFFF;
-            border: 1px solid #DCE4EA;
-            transition: all 0.15s ease;
-            text-decoration: none;
-        }
-
-        .resource-link i {
-            color: #126F9A;
-            opacity: 0.78;
-            font-size: 0.76rem;
-            transition: opacity 0.15s ease;
-        }
-
-        .resource-link:hover {
-            color: #0D5578;
-            background-color: #EEF6FA;
-            border-color: #126F9A;
-        }
-
-        .resource-link:hover i {
-            opacity: 1;
-        }
-
-        .resource-link--soon {
-            color: #9CA3AF;
-            background-color: #F9FAFB;
-            border: 1px dashed #D1D5DB;
-            cursor: not-allowed;
-            pointer-events: none;
-            font-weight: 450;
-        }
-
-        .resource-link--soon i {
-            color: #D1D5DB;
-            opacity: 1;
-        }
-
-        /* Clean module quick-jump links in sub-navigation strip */
-        .jump-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.55rem 0.75rem;
-            font-size: 0.8125rem;
-            font-weight: 500;
-            color: #4B5563;
-            border-bottom: 2px solid transparent;
-            transition: color 0.15s ease, border-color 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .jump-link:hover {
-            color: #9E1B32;
-            border-bottom-color: #9E1B32;
-        }
-
-        .jump-num {
-            font-family: "JetBrains Mono", ui-monospace, monospace;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #126F9A;
-        }
-
-        /* Sidebar link rows — crisp unified cerulean hover */
-        .side-link {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.32rem 0.5rem;
-            margin: 0 -0.5rem;
-            border-radius: 0.42rem;
-            color: #374151;
-            font-size: 0.835rem;
-            font-weight: 500;
-            line-height: 1.35;
-            transition: background-color 0.15s ease, color 0.15s ease;
-        }
-
-        .side-link:hover {
-            background-color: #EEF6FA;
-            color: #126F9A;
-        }
-
-        .side-link .side-icon {
-            width: 1.15rem;
-            text-align: center;
-            flex-shrink: 0;
-            color: #9CA3AF;
-            font-size: 0.88rem;
-            transition: color 0.15s ease;
-        }
-
-        .side-link:hover .side-icon {
-            color: #126F9A;
-        }
-
-        .side-link .side-arrow {
-            margin-left: auto;
-            font-size: 0.62rem;
-            color: #126F9A;
-            opacity: 0;
-            transform: translateX(-2px);
-            transition: opacity 0.15s ease, transform 0.15s ease;
-        }
-
-        .side-link:hover .side-arrow {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* Clean outlined button echoing MIT OCW's Download Course CTA */
-        .btn-ocw-outline {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.55rem 1rem;
-            border-radius: 0.45rem;
-            font-size: 0.8125rem;
-            font-weight: 600;
-            color: #126F9A;
-            background: #FFFFFF;
-            border: 1.5px solid #126F9A;
-            transition: all 0.16s ease;
-        }
-
-        .btn-ocw-outline:hover {
-            background: #126F9A;
-            color: #FFFFFF;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .card-body { animation: none; }
-            .resource-link, .summary-chevron, .jump-link { transition: none; }
-        }
-    </style>
+    /* ======================================================================
+       6. RESPONSIVE MOBILE LAYOUT
+       ====================================================================== */
+    @media (max-width: 1120px) {
+      .top-nav a:not(.top-cta) { display: none; }
+    }
+    @media (max-width: 960px) {
+      .page-container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .sidebar { position: static; }
+    }
+    @media (max-width: 640px) {
+      .top-bar-inner, .banner-inner, .page-container, .footer-inner {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+      .brand-title { font-size: 0.96rem; white-space: normal; line-height: 1.2; }
+      .course-banner h1 { font-size: 1.65rem; }
+      .week-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+      details.ocw-card > summary { padding: 0.9rem 1rem; font-size: 1rem; }
+      .card-body { padding: 0 1rem 1rem; }
+      .module-tag { display: none; }
+    }
+  </style>
 </head>
+<body id="top">
 
-<body id="top" class="font-sans text-gray-900 min-h-screen flex flex-col">
+  <!-- ========================================================================
+       1. TOP HEADER BAR
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#" class="brand-lockup">
+        <span class="brand-logo-box">
+          <img src="assets/images/BW_COE.jpeg" alt="Coe College Logo">
+        </span>
+        <!-- EDIT: Top title bar text -->
+        <span class="brand-title">COE COLLEGE ENGINEERING PHYSICS</span>
+      </a>
 
-    <!-- ===================================================================
-         SLIM INSTITUTIONAL TOP BAR (Jet Black + Crisp Crimson Accent)
-         =================================================================== -->
-    <div class="bg-ocw-ink text-white border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="h-8 w-8 flex-shrink-0 rounded-md bg-white p-0.5 overflow-hidden flex items-center justify-center">
-                    <img src="webdev/Coe_logo.jpeg"
-                         alt="Coe College Logo"
-                         class="h-full w-full object-contain rounded-sm"
-                         onerror="this.style.display='none'; var fb=this.nextElementSibling; fb.classList.remove('hidden'); fb.classList.add('flex');">
-                    <div class="hidden h-full w-full rounded-sm bg-ocw-crimson text-white items-center justify-center font-display font-bold text-[10px] tracking-wider select-none">
-                        COE
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 text-xs sm:text-sm truncate">
-                    <span class="font-display font-bold tracking-tight text-white">Coe College</span>
-                    <span class="text-white/30 hidden sm:inline">|</span>
-                    <span class="text-gray-300 hidden sm:inline truncate">Department of Engineering Physics</span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-3 sm:gap-5 flex-shrink-0">
-                <a href="#course-info" class="hidden md:inline text-xs font-medium uppercase tracking-wider text-gray-300 hover:text-white transition-colors">Course Info</a>
-                <a href="#grading" data-open-target="grading" class="hidden md:inline text-xs font-medium uppercase tracking-wider text-gray-300 hover:text-white transition-colors">Grading</a>
-                <a href="https://github.com/xlicoe/ENR145/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-gray-300 hover:text-white transition-colors">
-                    <i class="fa-brands fa-github text-sm"></i> GitHub
-                </a>
-                <!-- TODO: Confirm Moodle section link for Spring 2027 -->
-                <a href="https://coewinmoodle.coe.edu/moodle/course/section.php?id=73749"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-1.5 bg-ocw-crimson hover:bg-ocw-crimsonDark text-white text-xs font-semibold uppercase tracking-wider px-3.5 py-2 rounded-md transition-colors">
-                    <span>Submission Portal</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
-            </div>
-        </div>
+      <nav class="top-nav" aria-label="Quick section links">
+        <a href="#description">Overview</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#lab-guidelines">Labs</a>
+        <a href="#useful-links">Resources</a>
+        <a href="#instructor">Instructor</a>
+        <!-- EDIT: Syllabus PDF link -->
+        <a href="syllabus.pdf" class="top-cta">Syllabus PDF</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- ===================================================================
-         BOLD OCEAN-BLUE COURSE BANNER (Clean OCW Signature Band)
-         =================================================================== -->
-    <header class="relative bg-ocw-blue text-white overflow-hidden">
-        <!-- Whisper-subtle monochrome engineering vector graphic on right -->
-        <div class="absolute right-0 top-0 bottom-0 w-3/5 pointer-events-none hidden sm:block" aria-hidden="true">
-            <svg class="w-full h-full" viewBox="0 0 640 210" fill="none" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="ocwFade" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="white" stop-opacity="0"/>
-                        <stop offset="30%" stop-color="white" stop-opacity="0"/>
-                        <stop offset="100%" stop-color="white" stop-opacity="1"/>
-                    </linearGradient>
-                    <mask id="ocwMask">
-                        <rect width="640" height="210" fill="url(#ocwFade)"/>
-                    </mask>
-                </defs>
-                <g mask="url(#ocwMask)" stroke="#FFFFFF">
-                    <!-- Subtle grid lines -->
-                    <g stroke-opacity="0.08" stroke-width="1">
-                        <line x1="250" y1="35" x2="630" y2="35"/>
-                        <line x1="250" y1="85" x2="630" y2="85"/>
-                        <line x1="250" y1="135" x2="630" y2="135"/>
-                        <line x1="250" y1="185" x2="630" y2="185"/>
-                        <line x1="310" y1="0" x2="310" y2="210"/>
-                        <line x1="390" y1="0" x2="390" y2="210"/>
-                        <line x1="470" y1="0" x2="470" y2="210"/>
-                        <line x1="550" y1="0" x2="550" y2="210"/>
-                    </g>
-                    <!-- Clean regression curve -->
-                    <path d="M230 170 C 310 165, 345 78, 425 74 C 505 70, 535 135, 630 58" stroke-opacity="0.22" stroke-width="1.8" stroke-linecap="round"/>
-                    <!-- Minimal geometric network graph -->
-                    <g stroke-opacity="0.16" stroke-width="1">
-                        <line x1="440" y1="55" x2="520" y2="42"/>
-                        <line x1="440" y1="55" x2="520" y2="105"/>
-                        <line x1="440" y1="105" x2="520" y2="42"/>
-                        <line x1="440" y1="105" x2="520" y2="105"/>
-                        <line x1="440" y1="105" x2="520" y2="164"/>
-                        <line x1="440" y1="155" x2="520" y2="105"/>
-                        <line x1="440" y1="155" x2="520" y2="164"/>
-                        <line x1="520" y1="42" x2="596" y2="76"/>
-                        <line x1="520" y1="105" x2="596" y2="76"/>
-                        <line x1="520" y1="105" x2="596" y2="142"/>
-                        <line x1="520" y1="164" x2="596" y2="142"/>
-                    </g>
-                    <g fill="#126F9A" stroke-opacity="0.34" stroke-width="1.6">
-                        <circle cx="440" cy="55" r="4"/>
-                        <circle cx="440" cy="105" r="4.5"/>
-                        <circle cx="440" cy="155" r="4"/>
-                        <circle cx="520" cy="42" r="4"/>
-                        <circle cx="520" cy="105" r="5" fill="#FFFFFF" fill-opacity="0.22"/>
-                        <circle cx="520" cy="164" r="4"/>
-                        <circle cx="596" cy="76" r="4.5"/>
-                        <circle cx="596" cy="142" r="4"/>
-                    </g>
-                </g>
-            </svg>
+  <!-- ========================================================================
+       2. COURSE BANNER (Coe Crimson & Gold)
+       ======================================================================== -->
+  <section class="course-banner">
+    <svg class="banner-watermark" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="geoFade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+          <stop offset="38%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+        </linearGradient>
+        <mask id="bannerGeoMask">
+          <rect width="1440" height="220" fill="url(#geoFade)"/>
+        </mask>
+      </defs>
+
+      <g mask="url(#bannerGeoMask)">
+        <!-- Translucent irregular faceted polygons -->
+        <polygon points="0,0 165,0 92,118 0,76" fill="#ffffff" fill-opacity="0.04"/>
+        <polygon points="165,0 310,48 92,118" fill="#CBA052" fill-opacity="0.05"/>
+        <polygon points="92,118 310,48 242,220 35,220" fill="#000000" fill-opacity="0.07"/>
+        <polygon points="310,48 525,0 448,142" fill="#ffffff" fill-opacity="0.035"/>
+        <polygon points="448,142 665,34 612,220" fill="#CBA052" fill-opacity="0.06"/>
+        <polygon points="525,0 740,0 665,34" fill="#ffffff" fill-opacity="0.05"/>
+        <polygon points="665,34 865,126 612,220" fill="#000000" fill-opacity="0.08"/>
+        <polygon points="740,0 975,18 865,126 665,34" fill="#ffffff" fill-opacity="0.045"/>
+        <polygon points="865,126 1095,62 1030,220 790,220" fill="#CBA052" fill-opacity="0.08"/>
+        <polygon points="975,18 1190,0 1095,62" fill="#ffffff" fill-opacity="0.06"/>
+        <polygon points="1095,62 1315,24 1230,175 1030,220" fill="#ffffff" fill-opacity="0.05"/>
+        <polygon points="1190,0 1440,0 1315,24" fill="#CBA052" fill-opacity="0.09"/>
+        <polygon points="1315,24 1440,95 1440,220 1230,175" fill="#000000" fill-opacity="0.1"/>
+        <polygon points="1030,220 1230,175 1370,220" fill="#CBA052" fill-opacity="0.07"/>
+
+        <!-- Crisp architectural wireframe mesh & irregular diagonals -->
+        <g stroke="#ffffff" stroke-opacity="0.13" stroke-width="1">
+          <polyline points="0,76 92,118 165,0 310,48 448,142 665,34 865,126 1095,62 1230,175 1440,95"/>
+          <polyline points="35,220 92,118 242,220 448,142 612,220 865,126 1030,220 1230,175 1315,24 1440,0"/>
+          <line x1="310" y1="48" x2="525" y2="0"/>
+          <line x1="665" y1="34" x2="975" y2="18"/>
+          <line x1="975" y1="18" x2="865" y2="126"/>
+          <line x1="975" y1="18" x2="1095" y2="62"/>
+          <line x1="1095" y1="62" x2="1315" y2="24"/>
+        </g>
+
+        <!-- Accent Coe Gold geometric shapes (hexagons, rotated squares, rings, vertices) -->
+        <g stroke="#CBA052" stroke-opacity="0.34" stroke-width="1.25">
+          <polygon points="865,92 894,109 894,143 865,160 836,143 836,109" fill="#CBA052" fill-opacity="0.06"/>
+          <rect x="1128" y="88" width="44" height="44" transform="rotate(28 1150 110)" fill="none"/>
+          <circle cx="1315" cy="24" r="34" stroke-dasharray="4 5" stroke-opacity="0.3"/>
+          <circle cx="665" cy="34" r="22" stroke-opacity="0.24"/>
+          <polygon points="554,146 572,118 590,146" fill="#CBA052" fill-opacity="0.1"/>
+          <rect x="954" y="138" width="22" height="22" transform="rotate(45 965 149)" fill="#ffffff" fill-opacity="0.06"/>
+        </g>
+
+        <!-- Small crisp geometric vertex dots -->
+        <g fill="#CBA052" fill-opacity="0.5">
+          <circle cx="310" cy="48" r="2.4"/>
+          <circle cx="448" cy="142" r="2.2"/>
+          <circle cx="665" cy="34" r="3"/>
+          <circle cx="865" cy="126" r="3.2"/>
+          <circle cx="975" cy="18" r="2.4"/>
+          <circle cx="1095" cy="62" r="3"/>
+          <circle cx="1230" cy="175" r="2.8"/>
+          <circle cx="1315" cy="24" r="2.6"/>
+        </g>
+        <g fill="#ffffff" fill-opacity="0.38">
+          <circle cx="92" cy="118" r="2"/>
+          <circle cx="612" cy="220" r="2.5"/>
+          <circle cx="1030" cy="220" r="2.5"/>
+          <circle cx="1408" cy="138" r="2.2"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="banner-inner">
+      <div>
+        <!-- EDIT: Course code, term, level -->
+        <div class="course-meta-line">
+          PHY 245 &amp; 245L <span>|</span> Spring 2027 <span>|</span> Undergraduate
         </div>
+        <!-- EDIT: Course title & department -->
+        <h1>Basic Electronics &amp; Laboratory</h1>
+        <div class="course-banner-sub">Department of Physics, Coe College</div>
+      </div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-9">
-            <p class="font-mono text-xs sm:text-[13px] font-medium text-sky-100/90 tracking-wide mb-2">
-                ENR 145 <span class="mx-2 text-white/40">|</span> Spring 2027 <span class="mx-2 text-white/40">|</span> 15 Weeks · Undergraduate
-            </p>
-            <h1 class="font-display text-2xl sm:text-3xl lg:text-[2.1rem] font-bold text-white tracking-tight leading-snug max-w-4xl">
-                Computational Methods for Physicists &amp; Engineers
-            </h1>
-            <p class="text-sm sm:text-[15px] text-sky-100/85 mt-1.5">
-                Department of Engineering Physics, Coe College · Cedar Rapids, Iowa
-            </p>
+      <div class="banner-actions">
+        <!-- EDIT: Update syllabus PDF filename and Moodle URL below -->
+        <a href="syllabus.pdf" class="btn btn-banner-primary">Download Syllabus</a>
+        <a href="https://coewinmoodle.coe.edu/" target="_blank" rel="noopener" class="btn btn-banner-outline">Assignment Submission Portal ↗</a>
+      </div>
+    </div>
+  </section>
 
-            <!-- Primary Actions -->
-            <div class="flex flex-wrap items-center gap-3 mt-5">
-                <!-- TODO: Update href when the Spring 2027 syllabus PDF is uploaded -->
-                <a href="slides/ENR145_2026Spring.pdf"
-                   target="_blank"
-                   class="inline-flex items-center gap-2 bg-white text-ocw-blue hover:bg-sky-50 text-sm font-semibold px-4 py-2.5 rounded-md transition-colors shadow-sm">
-                    <i class="fa-solid fa-file-pdf text-ocw-crimson"></i>
-                    Download Syllabus
-                </a>
+  <!-- ========================================================================
+       3. MAIN CONTENT + RIGHT SIDEBAR
+       ======================================================================== -->
+  <div class="page-container">
 
-                <!-- TODO: Confirm Moodle section link for Spring 2027 -->
-                <a href="https://coewinmoodle.coe.edu/moodle/course/section.php?id=73749"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold px-4 py-2.5 rounded-md border border-white/35 transition-colors">
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    Assignment Submission Portal
-                </a>
+    <!-- ======================== LEFT / MAIN COLUMN ======================== -->
+    <main class="main-column">
+
+      <!-- EDIT: Course Description -->
+      <details id="description" class="ocw-card">
+        <summary>
+          <span class="summary-left">Course Description</span>
+        </summary>
+        <div class="card-body">
+          <p>
+            Basic Electronics &amp; Laboratory is a hands-on undergraduate course covering DC circuits, benchtop instrumentation,
+            passive RC/RL/RLC filters, semiconductor diodes and power supplies, bipolar junction transistors, operational amplifiers,
+            and digital logic circuits.
+          </p>
+          <p>
+            The schedule and weekly lab progression roughly follow Curtis A. Meyer's <em>Basic Electronics</em> textbook and
+            laboratory manual. Please check this page regularly for updated lecture notes, pre-labs, assignments, and Colab notebooks.
+          </p>
+        </div>
+      </details>
+
+      <!-- Filter & Expand/Collapse Bar (filters the plain HTML weeks below) -->
+      <div id="schedule" class="filter-toolbar">
+        <input id="week-filter" type="search" class="filter-input" placeholder="Quick filter weeks, topics, or labs (e.g., Bode, BJT, Op-Amp, Lab 05)..." aria-label="Filter course schedule">
+        <div class="filter-buttons">
+          <button type="button" class="btn btn-subtle" id="expand-all">Expand All</button>
+          <button type="button" class="btn btn-subtle" id="collapse-all">Collapse All</button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           MODULE 1 (Weeks 1–4)
+           TIP: Remove the "upcoming" class and update href="..." when a file is uploaded!
+           ==================================================================== -->
+      <details class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 1: DC Foundations, Test Instruments &amp; Passive Filters</span>
+          <span class="module-tag">Meyer Ch. 1 – 4</span>
+        </summary>
+        <div class="card-body">
+          <div class="colab-note">
+            <strong>Colab Tip:</strong> To access <strong>CODE</strong> (<code>.ipynb</code>) files, right-click the link and choose <em>"Save link as..."</em> to download.
+          </div>
+
+          <!-- Week 1 -->
+          <div class="week-row">
+            <div class="week-label">Week 1 <span class="week-meyer">Meyer Ch. 1</span></div>
+            <div>
+              <div class="week-title">DC Circuits, Ohm's &amp; Kirchhoff's Laws, Thévenin Equivalents</div>
+              <div class="week-lab-line">Lab 01: DC Elements and Measurements</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP01</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 01 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #1</a>
+                <a href="#" class="res-chip res-code upcoming">Colab L01</a>
+              </div>
             </div>
-        </div>
-    </header>
+          </div>
 
-    <!-- ===================================================================
-         CLEAN WHITE MODULE QUICK-JUMP BAR
-         =================================================================== -->
-    <nav aria-label="Jump to module" class="bg-white border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-1 sm:gap-x-2">
-            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-gray-400 mr-2 py-2.5">Modules</span>
-            <a href="#module-0" class="jump-link" data-open-target="module-0"><span class="jump-num">00</span> Numerical</a>
-            <a href="#module-1" class="jump-link" data-open-target="module-1"><span class="jump-num">01</span> Excel</a>
-            <a href="#module-2" class="jump-link" data-open-target="module-2"><span class="jump-num">02</span> Python</a>
-            <a href="#module-3" class="jump-link" data-open-target="module-3"><span class="jump-num">03</span> COMSOL</a>
-            <a href="#module-4" class="jump-link" data-open-target="module-4"><span class="jump-num">04</span> Intro to ML</a>
-            <a href="#module-5" class="jump-link" data-open-target="module-5"><span class="jump-num">05</span> Final Project</a>
-        </div>
-    </nav>
-
-    <!-- ===================================================================
-         MAIN TWO-COLUMN WORKSPACE
-         =================================================================== -->
-    <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-7 items-start">
-
-            <!-- Left Column: Main Content -->
-            <div class="md:col-span-8 min-w-0 space-y-5">
-
-                <!-- Course Description (Collapsed by default, mimicking PHY 275) -->
-                <details id="description" class="course-card">
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-display text-lg font-bold text-gray-900 tracking-tight">Course Description</span>
-                        </div>
-                        <span class="font-mono text-[11px] text-gray-400 hidden sm:inline">Overview</span>
-                    </summary>
-                    <div class="card-body space-y-5 text-[15px] text-gray-700 leading-relaxed">
-                        <p>
-                            In modern physics and engineering, computation is essential for planning, modeling, visualization, and analysis. It provides viable means—sometimes the only viable means—to make sense of complex physical systems.
-                        </p>
-                        <p>
-                            In this course, we will visit key corners of the "grand computational world." By the end of the semester, you will dig deep and build projects using the same tools that professionals use. We are not just learning syntax; we are learning how to solve problems.
-                        </p>
-
-                        <!-- Clean Modules Covered Grid -->
-                        <div class="bg-[#F8F9FA] p-4 sm:p-5 rounded-lg border border-gray-200 border-l-[3px] border-l-ocw-blue">
-                            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gray-500 mb-3">Modules Covered</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">00</span>Numerical Methods</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">Binary systems, error-correcting codes, numerical thinking, and GitHub Pages.</p>
-                                </div>
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">01</span>Excel &amp; Spreadsheets</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">Structured engineering tables, formulas, Solver, curve fitting, and data visuals.</p>
-                                </div>
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">02</span>Python &amp; Algorithms</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">General coding, NumPy data analysis, scientific plotting, and algorithms.</p>
-                                </div>
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">03</span>COMSOL Multiphysics</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">Application of ODE/PDEs, finite element analysis (FEA), and CFD.</p>
-                                </div>
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">04</span>Intro to Machine Learning</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">Supervised regression, classification, neural network intuition, and evaluation.</p>
-                                </div>
-                                <div class="bg-white rounded-md p-3 border border-gray-200/80">
-                                    <p class="font-semibold text-gray-900"><span class="font-mono text-ocw-blue text-xs mr-1.5">05</span>Final Project</p>
-                                    <p class="text-gray-600 text-[13px] mt-0.5">A multi-week independent capstone to showcase your computational skills.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Digital Survival Skills -->
-                        <div>
-                            <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gray-500 mb-2.5">Digital Survival Skills</p>
-                            <ul class="space-y-1.5 text-sm text-gray-600">
-                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ocw-blue mt-2 flex-shrink-0"></span>IDE &amp; notebook setup to make you code like a pro.</li>
-                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ocw-blue mt-2 flex-shrink-0"></span>Prompt and vibe coding with generative AI assistants.</li>
-                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ocw-blue mt-2 flex-shrink-0"></span>Speeding up office work, technical reports, and problem sets responsibly with AI.</li>
-                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ocw-blue mt-2 flex-shrink-0"></span>GitHub Pages setup—since everything needs a GitHub page now.</li>
-                                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-ocw-blue mt-2 flex-shrink-0"></span>Spreadsheets, slide decks, and designing clear publication-grade graphs.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </details>
-
-                <!-- Section Toolbar: Course Schedule -->
-                <div class="flex items-center justify-between pt-1 px-0.5">
-                    <div class="flex items-center gap-2">
-                        <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-gray-500">Course Schedule</h2>
-                        <span class="text-xs text-gray-400">· 15 Weeks</span>
-                    </div>
-                    <button type="button"
-                            id="toggle-modules-btn"
-                            class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-ocw-blue transition-colors px-2 py-1 rounded hover:bg-white">
-                        <i class="fa-solid fa-compress text-[10px]"></i>
-                        <span>Collapse all</span>
-                    </button>
-                </div>
-
-                <!-- =======================================================
-                     MODULE 0: NUMERICAL METHODS (Week 1)
-                     ======================================================= -->
-                <details id="module-0" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder flex-shrink-0">Mod 0</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Numerical Methods</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Week 1</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Week 1 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 1</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Number Systems, Binary Logic &amp; Hamming Codes</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP1v2.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #1</a>
-                                    <a href="Prelabs/ENR145_Prelabs_01.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-flask"></i>Prelab #1</a>
-                                    <a href="Prelabs/ENR145_Prelabs_01.5.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-flask"></i>Prelab #1.5</a>
-                                    <a href="assignments/ENR145_Assignment_01.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #1</a>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <a href="slides/ENR145_EP2v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #2</a>
-                                    <a href="Prelabs/ENR145_Prelabs_02.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-flask"></i>Prelab #2</a>
-                                    <a href="Prelabs/ENR145_Prelabs_03.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-flask"></i>Prelab #3</a>
-                                    <a href="assignments/ENR145_Assignment_02.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #2</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Toolbox -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ocw-blue sm:w-20 flex-shrink-0 sm:pt-1">Toolbox</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Version Control &amp; GitHub Pages Setup</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_GitHubv2.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>GitHub Page</a>
-                                    <a href="slides/GitHub_101.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-lines"></i>GitHub 101</a>
-                                    <a href="assignments/ENR145_Assignment_03.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #3</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Past Quiz Archive -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-400 sm:w-20 flex-shrink-0 sm:pt-1">Archive</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[14px] font-semibold text-gray-700">Reference Practice Quizzes</h3>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <a href="assignments/Hamming_coding_w3.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-circle-question"></i>Hamming Quiz (W3)</a>
-                                    <a href="assignments/Hamming_coding_w4.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-circle-question"></i>Hamming Quiz (W4)</a>
-                                    <a href="assignments/Python_coding_w5.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-circle-question"></i>Python Quiz (W5)</a>
-                                    <a href="assignments/ENR145_week6_quiz.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-circle-question"></i>Week 6 Quiz</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     MODULE 1: EXCEL & SPREADSHEET ENGINEERING (Weeks 2–3) [NEW]
-                     ======================================================= -->
-                <details id="module-1" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder flex-shrink-0">Mod 1</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Excel &amp; Spreadsheet Engineering</span>
-                            <span class="hidden sm:inline-flex font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-crimsonSoft text-ocw-crimson border border-ocw-crimsonBorder flex-shrink-0">New</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Weeks 2–3</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Week 2 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 2</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Spreadsheet Foundations, Formulas &amp; Structured Data</h3>
-                                <p class="text-[13px] text-gray-500 mt-0.5">Relative/absolute referencing, lookup &amp; logical formulas, unit-safe engineering tables, and data cleaning.</p>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="Prelabs/Google_sheets_ref.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-lines"></i>Google Sheets Helper File</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-powerpoint"></i>Slides</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-excel"></i>Starter Workbook (.xlsx)</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-pen-to-square"></i>Lab Assignment</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 3 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 3</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Engineering Analysis, Solver, Curve Fitting &amp; Charts</h3>
-                                <p class="text-[13px] text-gray-500 mt-0.5">Pivot tables, trendlines &amp; LINEST regression, Goal Seek / Solver optimization, and publication-ready charts.</p>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-powerpoint"></i>Slides</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-excel"></i>Analysis Template (.xlsx)</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-pen-to-square"></i>Lab Assignment</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     MODULE 2: PYTHON — CODES, VISUALS & ALGOS (Weeks 4–7)
-                     ======================================================= -->
-                <details id="module-2" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder flex-shrink-0">Mod 2</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Python: Codes, Visuals &amp; Algorithms</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Weeks 4–7</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Colab Notebook Download Tip -->
-                        <div class="flex items-start sm:items-center gap-3 px-3.5 py-2.5 mb-4 rounded-lg bg-ocw-blueSoft/75 border border-ocw-blueBorder text-xs sm:text-[13px] text-gray-700">
-                            <i class="fa-regular fa-file-code text-ocw-blue flex-shrink-0 mt-0.5 sm:mt-0"></i>
-                            <p>
-                                <span class="font-semibold text-gray-900">Colab Notebooks:</span>
-                                To access <code class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-ocw-blueBorder text-ocw-blueDark">.ipynb</code> files, click to download or right-click and choose <span class="font-medium text-gray-900">"Save link as"</span>, then upload to <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="text-ocw-blue font-medium hover:underline">Google Colab</a>.
-                            </p>
-                        </div>
-
-                        <!-- Week 4 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 4</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Python Fundamentals &amp; Hamming Coding 101</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP3v2.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #3</a>
-                                    <a href="Prelabs/hamming_python_101_class.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Hamming Python 101</a>
-                                    <a href="assignments/ENR145_Assignment_04.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #4</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 5 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 5</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Control Flow, State Logic &amp; Traffic Simulation</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP4v2.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #4</a>
-                                    <a href="Prelabs/traffic_control_201b_class.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Traffic Control 201</a>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <a href="slides/ENR145_EP5v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #5</a>
-                                    <a href="Prelabs/traffic_control_202_class.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Traffic Control 202</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 6 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 6</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">NumPy Arrays, Vectorization &amp; Coding Quests</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="assignments/ENR145_Assignment_05.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #5</a>
-                                    <a href="Prelabs/Examples_of_coding_quests_hamming_python_week_5.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Example Coding Quests</a>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <a href="slides/ENR145_EP6v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #6</a>
-                                    <a href="Prelabs/Hamming_numpy_test_updated.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Hamming NumPy In-Class</a>
-                                    <a href="Prelabs/More_numpy_stuff_class.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>More NumPy Stuff</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 7 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 7</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Problem-Solving &amp; Scientific Visualization</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP7v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #7</a>
-                                    <a href="Prelabs/Python_coding_training.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Python Coding Training</a>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-2">
-                                    <a href="slides/Visual_in_python.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Visuals in Python</a>
-                                    <a href="slides/learning_Code_Hamming.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Example Plot Code</a>
-                                    <a href="slides/Heat_map_code_for_class.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Example Heatmap</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     MODULE 3: MULTIPHYSICS SIMULATION / COMSOL (Weeks 8–10)
-                     ======================================================= -->
-                <details id="module-3" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder flex-shrink-0">Mod 3</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Multiphysics Simulation (COMSOL)</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Weeks 8–10</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Week 8 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 8</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Introduction to Multiphysics &amp; PDE Modeling</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP8v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #8</a>
-                                    <a href="assignments/ENR145_Assignment_06.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #6</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--
-                        Optional Spring Break row — uncomment and adjust week numbers if desired:
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-400 sm:w-20 flex-shrink-0 sm:pt-0.5">Break</span>
-                            <div class="flex-1 min-w-0">
-                                <span class="text-sm font-medium text-gray-500 italic">Spring Break — No Classes</span>
-                            </div>
-                        </div>
-                        -->
-
-                        <!-- Week 9 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 9</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Finite Element Analysis, Meshing &amp; Curve Fitting</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP9v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #9</a>
-                                    <a href="slides/ENR145_EP10v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #10</a>
-                                    <a href="Prelabs/curve_fitting_speedrun.ipynb" class="resource-link" download><i class="fa-regular fa-file-code"></i>Curve Fitting Speedrun</a>
-                                    <a href="assignments/ENR145_Assignment_07.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #7</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 10 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 10</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Coupled Physics, CFD &amp; Parametric Sweeps</h3>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_EP11v1.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Slides #11</a>
-                                    <a href="assignments/ENR145_Assignment_08.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #8</a>
-                                    <a href="assignments/ENR145_Assignment_09.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #9</a>
-                                    <a href="assignments/ENR145_Assignment_10.pdf" class="resource-link" target="_blank"><i class="fa-solid fa-pen-to-square"></i>Assignment #10</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     MODULE 4: INTRO TO MACHINE LEARNING (Weeks 11–12) [NEW]
-                     ======================================================= -->
-                <details id="module-4" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder flex-shrink-0">Mod 4</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Intro to Machine Learning</span>
-                            <span class="hidden sm:inline-flex font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-crimsonSoft text-ocw-crimson border border-ocw-crimsonBorder flex-shrink-0">New</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Weeks 11–12</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Week 11 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 11</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">ML Foundations, Features &amp; Supervised Regression</h3>
-                                <p class="text-[13px] text-gray-500 mt-0.5">Train/test splits, loss functions, gradient descent intuition, and regression with scikit-learn.</p>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-powerpoint"></i>Slides</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-code"></i>Colab Notebook</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-database"></i>Dataset (.csv)</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-pen-to-square"></i>Assignment</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 12 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 12</span>
-                            <div class="flex-1 min-w-0">
-                                <h3 class="text-[15px] font-semibold text-gray-900">Classification, Neural Networks &amp; Model Evaluation</h3>
-                                <p class="text-[13px] text-gray-500 mt-0.5">Overfitting vs. generalization, confusion matrices, intro neural nets, and physics/engineering applications.</p>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-powerpoint"></i>Slides</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-regular fa-file-code"></i>Colab Notebook</a>
-                                    <a href="#" class="resource-link resource-link--soon" aria-disabled="true" tabindex="-1"><i class="fa-solid fa-pen-to-square"></i>Assignment</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     MODULE 5: FINAL PROJECT (Weeks 13–15)
-                     ======================================================= -->
-                <details id="module-5" class="course-card module-accordion" open>
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blue text-white flex-shrink-0">Mod 5</span>
-                            <span class="font-display text-base sm:text-[17px] font-bold text-gray-900 tracking-tight leading-snug">Final Project</span>
-                        </div>
-                        <span class="font-mono text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-0.5 rounded border border-gray-200 flex-shrink-0">Weeks 13–15</span>
-                    </summary>
-                    <div class="card-body week-list">
-
-                        <!-- Week 13 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 13</span>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <h3 class="text-[15px] font-semibold text-gray-900">Project Scoping &amp; Architecture</h3>
-                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-crimsonSoft text-ocw-crimson border border-ocw-crimsonBorder">
-                                        <i class="fa-solid fa-flag text-[9px]"></i>Proposal Due
-                                    </span>
-                                </div>
-                                <div class="flex flex-wrap gap-2 mt-2.5">
-                                    <a href="slides/ENR145_final_project_proposal_temp.pdf" class="resource-link" target="_blank"><i class="fa-regular fa-file-powerpoint"></i>Proposal Template</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Week 14 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 14</span>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <h3 class="text-[15px] font-semibold text-gray-900">Prototype Iteration &amp; Checkpoint</h3>
-                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-gray-100 text-gray-700 border border-gray-200">
-                                        <i class="fa-solid fa-laptop-code text-[10px]"></i>Tech Demo
-                                    </span>
-                                </div>
-                                <p class="text-[13px] text-gray-500 mt-1">In-class live walkthrough of your working computational model, dataset, or simulation.</p>
-                            </div>
-                        </div>
-
-                        <!-- Week 15 -->
-                        <div class="week-row flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
-                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 sm:w-20 flex-shrink-0 sm:pt-1">Week 15</span>
-                            <div class="flex-1 min-w-0">
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <h3 class="text-[15px] font-semibold text-gray-900">Capstone Showcase</h3>
-                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder">
-                                        <i class="fa-solid fa-graduation-cap text-[10px]"></i>Final Presentation
-                                    </span>
-                                </div>
-                                <p class="text-[13px] text-gray-500 mt-1">Final project presentations and published GitHub repository / documentation hand-off.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </details>
-
-                <!-- =======================================================
-                     COURSE POLICIES & PHILOSOPHY
-                     ======================================================= -->
-                <div class="pt-3 px-0.5">
-                    <h2 class="font-mono text-xs font-semibold uppercase tracking-widest text-gray-500">Course Policies &amp; Philosophy</h2>
-                </div>
-
-                <!-- Course Philosophy & Grading -->
-                <details id="grading" class="course-card">
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-display text-lg font-bold text-gray-900 tracking-tight">Course Philosophy &amp; Grading</span>
-                        </div>
-                        <span class="font-mono text-[11px] text-gray-400 hidden sm:inline">Mastery Loop</span>
-                    </summary>
-                    <div class="card-body space-y-6 text-sm text-gray-700 leading-relaxed">
-                        <div>
-                            <h3 class="font-display text-base font-bold text-gray-900 mb-2">Grading: The Learning Loop</h3>
-                            <p>
-                                This course uses a mastery-based "learning loop." There is no partial credit. Assignments are evaluated as:
-                            </p>
-                            <div class="flex flex-wrap gap-2 my-3">
-                                <span class="font-semibold bg-ocw-blue text-white px-3 py-1 rounded text-xs">Exemplary</span>
-                                <span class="font-semibold bg-ocw-blueSoft text-ocw-blue px-3 py-1 rounded text-xs border border-ocw-blueBorder">Success</span>
-                                <span class="font-semibold bg-gray-100 text-gray-700 px-3 py-1 rounded text-xs border border-gray-200">Retry</span>
-                            </div>
-                            <p class="text-gray-600">
-                                The goal is to try, make mistakes, reflect, revise, and try again—without penalty for mistakes, as long as you demonstrate growth.
-                            </p>
-                        </div>
-
-                        <div class="pt-5 border-t border-gray-100">
-                            <h3 class="font-display text-base font-bold text-gray-900 mb-2">Tokens</h3>
-                            <p>
-                                You will start with <span class="font-semibold text-ocw-crimson">5 tokens</span>. One token can be spent to extend a deadline by <span class="font-medium text-gray-900">36 hours</span> or to retry an assignment a second time (a third submission). Ten tokens can be used to waive one assignment while still earning a <span class="font-mono font-semibold text-xs bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder px-1.5 py-0.5 rounded">Success</span> mark.
-                            </p>
-                        </div>
-                    </div>
-                </details>
-
-                <!-- AI Policy -->
-                <details id="ai-policy" class="course-card">
-                    <summary>
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="summary-chevron"><i class="fa-solid fa-chevron-right"></i></span>
-                            <span class="font-display text-lg font-bold text-gray-900 tracking-tight">AI Policy: AI Tools as Skates, Not Crutches</span>
-                        </div>
-                    </summary>
-                    <div class="card-body space-y-3.5 text-sm text-gray-700 leading-relaxed">
-                        <p class="italic text-gray-600">
-                            AI tools (such as Gemini, ChatGPT, or Copilot) are permitted as long as they support your learning and do not replace independent thought.
-                        </p>
-                        <ul class="space-y-2.5 pt-1">
-                            <li class="flex items-start gap-3">
-                                <span class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder font-mono text-[10px] font-bold flex-shrink-0">1</span>
-                                <span>All AI-generated content (code, text, spreadsheets, or graphs) must be clearly <strong>cited and labeled</strong>.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ocw-blueSoft text-ocw-blue border border-ocw-blueBorder font-mono text-[10px] font-bold flex-shrink-0">2</span>
-                                <span>All AI-generated artifacts must be <strong>reviewed and verified by a human</strong> before submission.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ocw-crimsonSoft text-ocw-crimson border border-ocw-crimsonBorder font-mono text-[10px] font-bold flex-shrink-0">3</span>
-                                <span><strong class="text-ocw-crimson">No</strong> AI-generated content, unless validated, will grant you credit toward your final grade.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </details>
-
+          <!-- Week 2 -->
+          <div class="week-row">
+            <div class="week-label">Week 2 <span class="week-meyer">Meyer Ch. 2</span></div>
+            <div>
+              <div class="week-title">AC Signals, Oscilloscope &amp; Function Generator Operation</div>
+              <div class="week-lab-line">Lab 02: Oscilloscope and Signal Generator Operation</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP02</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 02 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #2</a>
+              </div>
             </div>
+          </div>
 
-            <!-- ===========================================================
-                 RIGHT COLUMN: FULL-HEIGHT USEFUL LINKS + OCW-STYLE COURSE INFO
-                 (No inner scroll cap — all links display cleanly at full height)
-                 =========================================================== -->
-            <aside class="md:col-span-4 min-w-0 space-y-6">
+          <!-- Week 3 -->
+          <div class="week-row">
+            <div class="week-label">Week 3 <span class="week-meyer">Meyer Ch. 3</span></div>
+            <div>
+              <div class="week-title">Capacitors, Inductors &amp; RC/RL Time Domain Response</div>
+              <div class="week-lab-line">Lab 03: RC and RL Circuits — Time Domain Response</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP03</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 03 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #3</a>
+                <a href="#" class="res-chip res-code upcoming">Colab L03</a>
+              </div>
+            </div>
+          </div>
 
-                <!-- Card 1: Full-Height Useful Links (Clean Ocean Blue Header) -->
-                <div class="bg-white rounded-xl shadow-card border border-gray-200 overflow-hidden">
-                    <div class="bg-ocw-blue px-5 py-3.5 flex items-center justify-between">
-                        <h3 class="font-display text-white font-bold text-[15px] tracking-tight flex items-center gap-2">
-                            <i class="fa-solid fa-link text-sky-200 text-sm"></i>
-                            Useful Links
-                        </h3>
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-sky-100/80">Resources</span>
-                    </div>
-
-                    <div class="p-5 space-y-4">
-
-                        <!-- General Resources -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">General Resources</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://github.com/xlicoe/ENR145/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-brands fa-github side-icon"></i>
-                                        <span>GitHub Repository</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://gemini.google/students/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-wand-magic-sparkles side-icon"></i>
-                                        <span>Gemini Pro for Students</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Digital Tools -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Digital Tools</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-brands fa-python side-icon"></i>
-                                        <span>Google Colab (Python Env)</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-calculator side-icon"></i>
-                                        <span>Desmos Calculator</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Module 0 -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Mod 0 · Numerical Methods</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://codeinplace.stanford.edu/public/studenthome#welcome" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-code side-icon"></i>
-                                        <span>Stanford Code in Place</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://xlicoe.github.io/Base_Systems_Abacus/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-sliders side-icon"></i>
-                                        <span>Base Systems Interactive Abacus</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://www.youtube.com/watch?v=X8jsijhllIA" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-brands fa-youtube side-icon"></i>
-                                        <span>Hamming Codes (3Blue1Brown)</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://xlicoe.github.io/16x16_pixel_art_gen/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-table-cells side-icon"></i>
-                                        <span>16×16 Sprite Gen</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Module 1 -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Mod 1 · Excel &amp; Sheets</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://support.microsoft.com/en-us/excel" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-regular fa-file-excel side-icon"></i>
-                                        <span>Microsoft Excel Help &amp; Training</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://support.google.com/docs/table/25273?hl=en" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-table side-icon"></i>
-                                        <span>Google Sheets Function List</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Module 2 -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Mod 2 · Python &amp; Algos</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://xlicoe.github.io/klotski-state-space-tutorial/" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-puzzle-piece side-icon"></i>
-                                        <span>Klotski State-Space Tutorial</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="slides/math_linear_algebra.ipynb" download class="side-link">
-                                        <i class="fa-regular fa-file-code side-icon"></i>
-                                        <span>Linear Algebra Notebook</span>
-                                        <i class="fa-solid fa-download side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Module 3 -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Mod 3 · Multiphysics</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://www.comsol.com/multiphysics" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-wave-square side-icon"></i>
-                                        <span>COMSOL Multiphysics Cyclopedia</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Module 4 -->
-                        <section>
-                            <h4 class="font-mono text-[10.5px] font-semibold text-gray-400 uppercase tracking-widest mb-1.5">Mod 4 · Machine Learning</h4>
-                            <ul class="space-y-0.5">
-                                <li>
-                                    <a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-brands fa-youtube side-icon"></i>
-                                        <span>Neural Networks (3Blue1Brown)</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-diagram-project side-icon"></i>
-                                        <span>scikit-learn User Guide</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer" class="side-link">
-                                        <i class="fa-solid fa-graduation-cap side-icon"></i>
-                                        <span>Google ML Crash Course</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square side-arrow"></i>
-                                    </a>
-                                </li>
-                            </ul>
-                        </section>
-
-                    </div>
-                </div>
-
-                <!-- Card 2: MIT OCW-Style Course Info Panel (Instructor, Sections, Office Hours & Grading) -->
-                <div id="course-info" class="bg-white rounded-xl shadow-card border border-gray-200 overflow-hidden">
-                    <div class="bg-[#F3F4F6] px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
-                        <h3 class="font-display text-gray-900 font-bold text-[15px] tracking-tight">Course Info</h3>
-                        <span class="font-mono text-[10px] uppercase tracking-widest text-gray-500">Spring 2027</span>
-                    </div>
-
-                    <div class="p-5 space-y-4 text-sm">
-
-                        <!-- Instructor -->
-                        <div>
-                            <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Instructor</h4>
-                            <p class="font-semibold text-gray-900">Prof. Xiang Li</p>
-                            <p class="text-[13px] text-gray-600 mt-0.5">
-                                <a href="mailto:xili@coe.edu" class="text-ocw-blue hover:underline font-medium">xili@coe.edu</a>
-                                <span class="text-gray-300 mx-1.5">·</span>
-                                Peterson Hall 141
-                            </p>
-                        </div>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Lecture Sections -->
-                        <!-- TODO: Verify Spring 2027 lecture times -->
-                        <div>
-                            <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Lecture Sections</h4>
-                            <div class="space-y-1.5 text-[13px]">
-                                <div class="flex items-center justify-between py-1.5 px-2.5 rounded bg-[#F8F9FA] border border-gray-200/75">
-                                    <span class="font-mono text-xs font-semibold text-gray-900">ENR 145-01</span>
-                                    <span class="text-gray-600">MW · 3:00 – 4:20 PM</span>
-                                </div>
-                                <div class="flex items-center justify-between py-1.5 px-2.5 rounded bg-[#F8F9FA] border border-gray-200/75">
-                                    <span class="font-mono text-xs font-semibold text-gray-900">ENR 145-02</span>
-                                    <span class="text-gray-600">TR · 11:00 AM – 12:20 PM</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Office Hours -->
-                        <!-- TODO: Verify Spring 2027 office hours -->
-                        <div>
-                            <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">Office Hours</h4>
-                            <p class="text-[13px] text-gray-700">Mon &amp; Wed · 9:30 AM – 12:00 PM</p>
-                            <p class="text-[13px] text-gray-700">Mon &amp; Tue · 1:00 PM – 3:00 PM</p>
-                        </div>
-
-                        <!-- Outlined OCW-style Meeting CTA -->
-                        <!-- Using latest Fall 2026 booking link; previous Spring 2026 link: https://calendar.app.google/nCTnYKLDLuLEDQzi9 -->
-                        <div class="pt-1">
-                            <a href="https://calendar.app.google/mMhiNsSqtMrCNw287"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               class="btn-ocw-outline w-full">
-                                <i class="fa-regular fa-calendar-check"></i>
-                                Book a Time Slot
-                            </a>
-                        </div>
-
-                        <div class="border-t border-gray-100"></div>
-
-                        <!-- Grading Snapshot -->
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <h4 class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Mastery Grading</h4>
-                                <a href="#grading" data-open-target="grading" class="text-xs font-medium text-ocw-blue hover:underline">Details →</a>
-                            </div>
-                            <p class="text-[13px] text-gray-600 leading-relaxed">
-                                Evaluated as <span class="font-semibold text-gray-900">Exemplary</span>, <span class="font-semibold text-gray-900">Success</span>, or <span class="font-semibold text-gray-900">Retry</span>. Start with <span class="font-semibold text-ocw-crimson">5 tokens</span> for 36h extensions or extra retries.
-                            </p>
-                        </div>
-
-                    </div>
-                </div>
-
-            </aside>
-
+          <!-- Week 4 -->
+          <div class="week-row">
+            <div class="week-label">Week 4 <span class="week-meyer">Meyer Ch. 4</span></div>
+            <div>
+              <div class="week-title">Complex Impedance, Bode Plots, Passive Filters &amp; RLC Resonance</div>
+              <div class="week-lab-line">Lab 04: RC, RL, and RLC Circuits — Frequency Domain Response</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP04</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 04 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #4</a>
+                <a href="#" class="res-chip res-code upcoming">Colab L04 (Bode Plot)</a>
+              </div>
+            </div>
+          </div>
         </div>
+      </details>
+
+      <!-- ====================================================================
+           MODULE 2 (Weeks 5–8)
+           ==================================================================== -->
+      <details class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 2: Diodes, Power Supplies &amp; BJT Circuits</span>
+          <span class="module-tag">Meyer Ch. 5 – 7</span>
+        </summary>
+        <div class="card-body">
+
+          <!-- Week 5 -->
+          <div class="week-row">
+            <div class="week-label">Week 5 <span class="week-meyer">Meyer Ch. 5</span></div>
+            <div>
+              <div class="week-title">Semiconductors, Diodes, Rectification &amp; Voltage Regulation</div>
+              <div class="week-lab-line">Lab 05: AC to DC Conversion and Power Supplies</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP05</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 05 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #5</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 6 -->
+          <div class="week-row">
+            <div class="week-label">Week 6 <span class="week-meyer">Meyer Ch. 6</span></div>
+            <div>
+              <div class="week-title">Bipolar Junction Transistors (BJTs), Biasing &amp; Emitter Followers</div>
+              <div class="week-lab-line">Lab 06: Bipolar Junction Transistors — Emitter Followers</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP06</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 06 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #6</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 7 -->
+          <div class="week-row">
+            <div class="week-label">Week 7 <span class="week-meyer">Meyer Ch. 7</span></div>
+            <div>
+              <div class="week-title">BJT Common-Emitter Inverting Amplifiers &amp; Small-Signal Gain</div>
+              <div class="week-lab-line">Lab 07: Bipolar Junction Transistors — Inverting Amplifiers</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP07</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 07 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #7</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 8 -->
+          <div class="week-row">
+            <div class="week-label">Week 8 <span class="week-meyer">Review</span></div>
+            <div>
+              <div class="week-title">Recap, Bench Practical &amp; Midterm Exam</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Midterm Survival Guide</a>
+                <a href="#" class="res-chip res-pdf upcoming">Midterm Key</a>
+              </div>
+              <div class="milestone">MIDTERM EXAM</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           MODULE 3 (Weeks 9–12)
+           ==================================================================== -->
+      <details class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 3: Operational Amplifiers &amp; Analog-to-Digital</span>
+          <span class="module-tag">Meyer Ch. 8 – 11</span>
+        </summary>
+        <div class="card-body">
+
+          <!-- Week 9 -->
+          <div class="week-row">
+            <div class="week-label">Week 9 <span class="week-meyer">Meyer Ch. 8</span></div>
+            <div>
+              <div class="week-title">Introduction to Operational Amplifiers &amp; Negative Feedback</div>
+              <div class="week-lab-line">Lab 08: Introduction to Operational Amplifiers</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP09</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 08 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #8</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 10 -->
+          <div class="week-row">
+            <div class="week-label">Week 10 <span class="week-meyer">Meyer Ch. 9</span></div>
+            <div>
+              <div class="week-title">Op-Amps with Reactive Elements: Active Filters, Integrators &amp; Differentiators</div>
+              <div class="week-lab-line">Lab 09: Operational Amplifiers with Reactive Elements</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP10</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 09 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #9</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 11 -->
+          <div class="week-row">
+            <div class="week-label">Week 11 <span class="week-meyer">Meyer Ch. 10</span></div>
+            <div>
+              <div class="week-title">Comparators, Positive Feedback, Schmitt Triggers &amp; Timers</div>
+              <div class="week-lab-line">Lab 10: The Transition from Analog to Digital Circuits</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP11</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 10 Manual</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #10</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 12 -->
+          <div class="week-row">
+            <div class="week-label">Week 12 <span class="week-meyer">Meyer Ch. 11</span></div>
+            <div>
+              <div class="week-title">Boolean Logic, TTL/CMOS Levels &amp; Combinational Logic Gates</div>
+              <div class="week-lab-line">Lab 11: Digital Circuits and Logic Gates</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP12</a>
+                <a href="#" class="res-chip res-lab upcoming">Lab 11 Manual</a>
+                <a href="#" class="res-chip res-pdf upcoming">Final Project Survival Guide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           MODULE 4 (Weeks 13–16)
+           ==================================================================== -->
+      <details class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 4: Sequential Logic, Digital Filtering &amp; Final Project</span>
+          <span class="module-tag">Meyer Ch. 11 – 12</span>
+        </summary>
+        <div class="card-body">
+
+          <!-- Week 13 -->
+          <div class="week-row">
+            <div class="week-label">Week 13 <span class="week-meyer">Meyer Ch. 11</span></div>
+            <div>
+              <div class="week-title">Flip-Flops, Counters &amp; Sequential Logic</div>
+              <div class="week-lab-line">Lab 11 (Part B): Sequential Logic + Project Proposal</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP13</a>
+                <a href="#" class="res-chip res-hw upcoming">Assignment #11</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 14 -->
+          <div class="week-row">
+            <div class="week-label">Week 14 <span class="week-meyer">Meyer Ch. 12</span></div>
+            <div>
+              <div class="week-title">Sampling &amp; Introduction to Digital Filtering</div>
+              <div class="week-lab-line">Final Project Bench Prototyping</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP14</a>
+                <a href="#" class="res-chip res-code upcoming">Colab L14</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 15 -->
+          <div class="week-row">
+            <div class="week-label">Week 15 <span class="week-meyer">Project</span></div>
+            <div>
+              <div class="week-title">Noise, Grounding &amp; Technical Reporting</div>
+              <div class="week-lab-line">Final Project Testing &amp; Characterization</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Slides EP15</a>
+                <a href="#" class="res-chip res-pdf upcoming">G. Whitesides: Write a Paper</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 16 -->
+          <div class="week-row">
+            <div class="week-label">Week 16 <span class="week-meyer">Wrap-Up</span></div>
+            <div>
+              <div class="week-title">Final Project Demos &amp; Presentations</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Presentation Schedule</a>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="milestone milestone-gold">Final Project Presentation</span>
+                <span class="milestone">Final Exam (Optional, Week 17)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           MODULE 5: JPL Open Source Rover
+           ==================================================================== -->
+      <details id="module-rover" class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 5: JPL Open Source Rover</span>
+          <span class="module-tag">Applied Robotics</span>
+        </summary>
+        <div class="card-body">
+
+          <!-- Rover Part 1 -->
+          <div class="week-row">
+            <div class="week-label">Part 1 <span class="week-meyer">Architecture</span></div>
+            <div>
+              <div class="week-title">Rover System Architecture, Power Distribution &amp; Wiring Harness</div>
+              <div class="week-lab-line">Hardware Integration &amp; Power Bus Checkout</div>
+              <div class="res-links">
+                <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener" class="res-chip res-code">NASA JPL Rover Repo ↗</a>
+                <a href="#" class="res-chip res-pdf upcoming">Overview Slides</a>
+                <a href="#" class="res-chip res-lab upcoming">Wiring &amp; Build Guide</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rover Part 2 -->
+          <div class="week-row">
+            <div class="week-label">Part 2 <span class="week-meyer">Control</span></div>
+            <div>
+              <div class="week-title">Motor Drivers, Encoders, Embedded Control &amp; Bench Testing</div>
+              <div class="week-lab-line">Drive Train &amp; Sensor Subsystem Verification</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Subsystem Notes</a>
+                <a href="#" class="res-chip res-lab upcoming">Testing Checklist</a>
+                <a href="#" class="res-chip res-code upcoming">Control Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           MODULE 6: Altium PCB Design
+           ==================================================================== -->
+      <details id="module-altium" class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Module 6: PCB Design with Altium</span>
+          <span class="module-tag">Altium Designer</span>
+        </summary>
+        <div class="card-body">
+
+          <!-- Altium Part 1 -->
+          <div class="week-row">
+            <div class="week-label">Part 1 <span class="week-meyer">Schematic</span></div>
+            <div>
+              <div class="week-title">Schematic Capture, Component Libraries &amp; Footprint Assignment</div>
+              <div class="week-lab-line">Altium Workshop: First Schematic &amp; ERC Check</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Altium Intro Slides</a>
+                <a href="#" class="res-chip res-lab upcoming">Schematic Guide</a>
+                <a href="#" class="res-chip res-hw upcoming">Practice Exercise</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Altium Part 2 -->
+          <div class="week-row">
+            <div class="week-label">Part 2 <span class="week-meyer">Layout</span></div>
+            <div>
+              <div class="week-title">PCB Layout, Routing, Design Rule Check (DRC) &amp; Gerber Export</div>
+              <div class="week-lab-line">Board Fabrication Package &amp; Assembly Prep</div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-pdf upcoming">Layout &amp; DRC Notes</a>
+                <a href="#" class="res-chip res-lab upcoming">Gerber Export Checklist</a>
+                <a href="#" class="res-chip res-code upcoming">Template Project Files</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           EDIT: Lab Notebook & Safety Guidelines
+           ==================================================================== -->
+      <details id="lab-guidelines" class="ocw-card accent-neutral">
+        <summary>
+          <span class="summary-left">Lab Notebook &amp; Bench Guidelines</span>
+        </summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>Bound Notebook in Ink:</strong> Record schematics, measured component values, oscilloscope sketches, and checkpoint answers directly in ink.</li>
+            <li><strong>Pre-Lab Sign-Off:</strong> Complete preliminary lab questions before energizing circuits at the bench.</li>
+            <li><strong>Power Safety:</strong> Set DC power supply current limits and verify IC supply pins (<code>V+</code>, <code>V−</code>, <code>GND</code>) and electrolytic capacitor polarity before turning power on.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           EDIT: About Me / Instructor Info
+           ==================================================================== -->
+      <details id="instructor" class="ocw-card accent-neutral">
+        <summary>
+          <span class="summary-left">About Me</span>
+        </summary>
+        <div class="card-body">
+          <p><strong>Xiang Li</strong></p>
+          <p><strong>Email:</strong> <a href="mailto:xili@coe.edu">xili@coe.edu</a></p>
+          <p><strong>Office:</strong> Peterson Hall 141</p>
+          <p>
+            <strong>Schedule a Meeting:</strong>
+            <a href="https://calendar.app.google/mMhiNsSqtMrCNw287" target="_blank" rel="noopener" class="btn btn-subtle" style="margin-left: 0.4rem;">Book a Time Slot ↗</a>
+          </p>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           EDIT: AI Policy
+           ==================================================================== -->
+      <details id="ai-policy" class="ocw-card accent-gold">
+        <summary>
+          <span class="summary-left">AI Policy: AI tools as skates, not crutches</span>
+        </summary>
+        <div class="card-body">
+          <p>All AI-generated content (code, text, or graph) must be clearly cited and labeled.</p>
+          <p>All AI-generated artifacts (code, text, or graph) must be reviewed by a human before submission.</p>
+          <p><strong>No</strong> AI-generated content, unless validated, will grant you credit towards your final grade.</p>
+        </div>
+      </details>
+
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-gray-200 bg-white mt-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-            <p>&copy; 2027 Coe College &middot; Department of Engineering Physics &middot; ENR 145</p>
-            <a href="#top" class="inline-flex items-center gap-1.5 text-gray-500 hover:text-ocw-blue transition-colors font-medium">
-                Back to top <i class="fa-solid fa-arrow-up text-[10px]"></i>
-            </a>
+    <!-- ======================== RIGHT SIDEBAR ======================== -->
+    <aside class="sidebar">
+
+      <!-- Card 1: MIT OCW-style Course Image & Quick Info -->
+      <div class="sidebar-card">
+        <div class="sidebar-card-header">Course Info</div>
+        <div class="sidebar-body">
+          <img src="assets/images/course-hero.jpg" alt="Electronics lab workbench with oscilloscope, breadboard, and power supply" class="hero-img">
+
+          <!-- EDIT: Quick Course Metadata -->
+          <div class="info-row">
+            <span class="info-label">Instructor</span>
+            <strong>Xiang Li</strong> • <a href="mailto:xili@coe.edu">xili@coe.edu</a>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Office</span>
+            Peterson Hall 141
+          </div>
+          <div class="info-row">
+            <span class="info-label">Primary Text &amp; Lab Manual</span>
+            Curtis A. Meyer, <em>Basic Electronics</em> &amp; <em>Carnegie Mellon Lab Manual</em>
+          </div>
+
+          <hr class="sidebar-divider">
+          <a href="https://calendar.app.google/mMhiNsSqtMrCNw287" target="_blank" rel="noopener" class="btn btn-outline-primary">Book Office Hours ↗</a>
         </div>
-    </footer>
+      </div>
 
-    <!-- Minimal interaction script: Expand/Collapse all modules & auto-open on quick-jump -->
-    <script>
-        (function () {
-            const toggleBtn = document.getElementById('toggle-modules-btn');
-            const modules = Array.from(document.querySelectorAll('.module-accordion'));
+      <!-- Card 2: Useful Links -->
+      <div id="useful-links" class="sidebar-card">
+        <div class="sidebar-card-header">Useful Links</div>
+        <div class="sidebar-body">
 
-            function syncToggleLabel() {
-                const anyOpen = modules.some((el) => el.open);
-                const icon = toggleBtn.querySelector('i');
-                const label = toggleBtn.querySelector('span');
-                icon.className = anyOpen ? 'fa-solid fa-compress text-[10px]' : 'fa-solid fa-expand text-[10px]';
-                label.textContent = anyOpen ? 'Collapse all' : 'Expand all';
-            }
+          <!-- EDIT: Subject Matter Reference -->
+          <div class="sidebar-group-title">Subject Matter Reference</div>
+          <ul class="link-list">
+            <li><a href="http://www.curtismeyer.com/" target="_blank" rel="noopener">Curtis A. Meyer — Basic Electronics</a></li>
+            <li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/" target="_blank" rel="noopener">MIT OCW 6.002: Circuits &amp; Electronics</a></li>
+            <li><a href="https://www.allaboutcircuits.com/textbook/" target="_blank" rel="noopener">All About Circuits (Open Textbook)</a></li>
+          </ul>
 
-            if (toggleBtn && modules.length) {
-                toggleBtn.addEventListener('click', () => {
-                    const anyOpen = modules.some((el) => el.open);
-                    modules.forEach((el) => { el.open = !anyOpen; });
-                    syncToggleLabel();
-                });
+          <hr class="sidebar-divider">
 
-                modules.forEach((el) => el.addEventListener('toggle', syncToggleLabel));
-                syncToggleLabel();
-            }
+          <!-- EDIT: Digital & Simulation Tools -->
+          <div class="sidebar-group-title">Digital &amp; Circuit Tools</div>
+          <ul class="link-list">
+            <li><a href="https://www.falstad.com/circuit/circuitjs.html" target="_blank" rel="noopener">Falstad Circuit Simulator</a></li>
+            <li><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">LTspice Simulator</a></li>
+            <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab (Python Env)</a></li>
+            <li><a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Desmos Calculator</a></li>
+          </ul>
 
-            document.querySelectorAll('[data-open-target]').forEach((link) => {
-                link.addEventListener('click', () => {
-                    const target = document.getElementById(link.getAttribute('data-open-target'));
-                    if (target && target.tagName === 'DETAILS') {
-                        target.open = true;
-                        syncToggleLabel();
-                    }
-                });
+        </div>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- ========================================================================
+       4. FOOTER
+       ======================================================================== -->
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026–2027 Department of Physics, Coe College. All Rights Reserved.</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+
+  <!-- Tiny 20-line helper for the Quick Filter & Expand/Collapse All buttons -->
+  <script>
+    (function () {
+      const input = document.getElementById("week-filter");
+      const moduleCards = document.querySelectorAll("details.module-card");
+      const allCards = document.querySelectorAll("details.ocw-card");
+
+      if (input) {
+        input.addEventListener("input", function () {
+          const q = input.value.trim().toLowerCase();
+          moduleCards.forEach(function (card) {
+            let visibleCount = 0;
+            card.querySelectorAll(".week-row").forEach(function (row) {
+              const match = !q || row.textContent.toLowerCase().includes(q);
+              row.hidden = !match;
+              if (match) visibleCount++;
             });
-        })();
-    </script>
+            card.hidden = Boolean(q && visibleCount === 0);
+            if (q && visibleCount > 0) card.open = true;
+          });
+        });
+      }
+
+      document.getElementById("expand-all")?.addEventListener("click", function () {
+        allCards.forEach(function (c) { c.open = true; });
+      });
+      document.getElementById("collapse-all")?.addEventListener("click", function () {
+        allCards.forEach(function (c) { c.open = false; });
+      });
+    })();
+  </script>
 </body>
 </html>
