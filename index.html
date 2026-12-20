@@ -222,6 +222,13 @@
       width: 100%;
     }
     .btn-outline-primary:hover { background: var(--coe-crimson); color: var(--coe-white); }
+    .btn-primary {
+      background: var(--coe-crimson);
+      color: var(--coe-white);
+      border-color: var(--coe-crimson);
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--coe-crimson-dark); border-color: var(--coe-crimson-dark); color: var(--coe-white); }
     .btn-subtle {
       background: var(--coe-surface-alt);
       color: var(--coe-text);
@@ -309,6 +316,36 @@
     .card-body p { margin: 0.85rem 0 0; color: #30363d; }
     .card-body ul { margin: 0.85rem 0 0; padding-left: 1.25rem; color: #30363d; }
     .card-body li { margin-bottom: 0.4rem; }
+
+    /* Lab Practice & Active Learning Two-Column Layout */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .practice-box {
+      background: var(--coe-surface-alt);
+      border: 1px solid var(--coe-border);
+      border-top: 3px solid var(--coe-crimson);
+      padding: 0.9rem 1rem;
+    }
+    .practice-box.practice-gold { border-top-color: var(--coe-gold); }
+    .practice-box h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--coe-black);
+    }
+    .practice-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+    }
+    .practice-box li { margin-bottom: 0.5rem; }
+    .practice-box li:last-child { margin-bottom: 0; }
 
     /* Schedule Filter Bar */
     .filter-toolbar {
@@ -457,59 +494,129 @@
     }
 
     /* ======================================================================
-       5. RIGHT SIDEBAR (Course Info & Useful Links)
+       5. RIGHT SIDEBAR (Quick Jump, Course Info & Bench/Course Links)
        ====================================================================== */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1rem;
       position: sticky;
-      top: 1.15rem;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      padding-right: 2px;
     }
     .sidebar-card {
       background: var(--coe-white);
       box-shadow: var(--coe-shadow);
+      flex-shrink: 0;
     }
     .sidebar-card-header {
-      padding: 0.8rem 1.15rem;
+      padding: 0.72rem 1.1rem;
       border-bottom: 2px solid var(--coe-crimson);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--coe-black);
     }
-    .sidebar-body { padding: 1.05rem 1.15rem; }
+    details.sidebar-card > summary.sidebar-card-header {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      border-bottom: 0;
+      border-top: 2px solid var(--coe-crimson);
+    }
+    details.sidebar-card[open] > summary.sidebar-card-header {
+      border-bottom: 1px solid var(--coe-border);
+    }
+    details.sidebar-card > summary.sidebar-card-header::-webkit-details-marker { display: none; }
+    details.sidebar-card > summary.sidebar-card-header:hover { background: #fafafa; }
+    details.sidebar-card > summary.sidebar-card-header::after {
+      content: "▸";
+      color: var(--coe-crimson);
+      font-size: 0.95rem;
+      transition: transform 0.16s ease;
+    }
+    details.sidebar-card[open] > summary.sidebar-card-header::after {
+      transform: rotate(90deg);
+    }
+    .sidebar-body { padding: 0.95rem 1.1rem; }
+    .quick-jump-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+    .quick-jump-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      padding: 0.34rem 0.5rem;
+      font-size: 0.84rem;
+      color: var(--coe-text);
+      border-left: 2px solid transparent;
+      border-radius: 2px;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .quick-jump-list a:hover {
+      background: var(--coe-crimson-soft);
+      border-left-color: var(--coe-crimson);
+      color: var(--coe-crimson-dark);
+      text-decoration: none;
+    }
+    .qj-num {
+      font-weight: 700;
+      color: var(--coe-crimson);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .qj-sublinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+      margin-top: 0.65rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--coe-border);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
     .hero-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       object-fit: cover;
       border: 1px solid var(--coe-border);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
-    .info-row { margin-bottom: 0.7rem; font-size: 0.87rem; }
+    .info-row { margin-bottom: 0.6rem; font-size: 0.85rem; }
     .info-row:last-child { margin-bottom: 0; }
     .info-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--coe-text-muted);
       display: block;
-      margin-bottom: 0.1rem;
+      margin-bottom: 0.08rem;
     }
     .sidebar-group-title {
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--coe-gold-dark);
-      margin: 0 0 0.55rem;
+      margin: 0 0 0.45rem;
     }
     .sidebar-divider {
       border: 0;
       border-top: 1px solid var(--coe-border);
-      margin: 0.95rem 0;
+      margin: 0.8rem 0;
     }
     .link-list {
       list-style: none;
@@ -517,10 +624,15 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      font-size: 0.86rem;
+      gap: 0.42rem;
+      font-size: 0.84rem;
     }
     .link-list a { font-weight: 500; }
+    .link-hint {
+      color: var(--coe-text-muted);
+      font-size: 0.76rem;
+      font-weight: 400;
+    }
 
     /* Footer */
     footer {
@@ -551,7 +663,12 @@
       .page-container {
         grid-template-columns: minmax(0, 1fr);
       }
-      .sidebar { position: static; }
+      .sidebar {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+      }
     }
     @media (max-width: 640px) {
       .top-bar-inner, .banner-inner, .page-container, .footer-inner {
@@ -561,6 +678,7 @@
       .brand-title { font-size: 0.96rem; white-space: normal; line-height: 1.2; }
       .course-banner h1 { font-size: 1.65rem; }
       .week-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+      .practice-grid { grid-template-columns: minmax(0, 1fr); }
       details.ocw-card > summary { padding: 0.9rem 1rem; font-size: 1rem; }
       .card-body { padding: 0 1rem 1rem; }
       .module-tag { display: none; }
@@ -587,7 +705,7 @@
         <a href="#schedule">Schedule</a>
         <a href="#lab-guidelines">Labs</a>
         <a href="#useful-links">Resources</a>
-        <a href="#instructor">Instructor</a>
+        <a href="#course-info">Course Info</a>
         <!-- EDIT: Syllabus PDF link -->
         <a href="syllabus.pdf" class="top-cta">Syllabus PDF</a>
       </nav>
@@ -726,7 +844,7 @@
            MODULE 1 (Weeks 1–4)
            TIP: Remove the "upcoming" class and update href="..." when a file is uploaded!
            ==================================================================== -->
-      <details class="ocw-card module-card" open>
+      <details id="module-1" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 1: DC Foundations, Test Instruments &amp; Passive Filters</span>
           <span class="module-tag">Meyer Ch. 1 – 4</span>
@@ -800,7 +918,7 @@
       <!-- ====================================================================
            MODULE 2 (Weeks 5–8)
            ==================================================================== -->
-      <details class="ocw-card module-card" open>
+      <details id="module-2" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 2: Diodes, Power Supplies &amp; BJT Circuits</span>
           <span class="module-tag">Meyer Ch. 5 – 7</span>
@@ -867,7 +985,7 @@
       <!-- ====================================================================
            MODULE 3 (Weeks 9–12)
            ==================================================================== -->
-      <details class="ocw-card module-card" open>
+      <details id="module-3" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 3: Operational Amplifiers &amp; Analog-to-Digital</span>
           <span class="module-tag">Meyer Ch. 8 – 11</span>
@@ -935,7 +1053,7 @@
       <!-- ====================================================================
            MODULE 4 (Weeks 13–16)
            ==================================================================== -->
-      <details class="ocw-card module-card" open>
+      <details id="module-4" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 4: Sequential Logic, Digital Filtering &amp; Final Project</span>
           <span class="module-tag">Meyer Ch. 11 – 12</span>
@@ -1079,36 +1197,38 @@
       </details>
 
       <!-- ====================================================================
-           EDIT: Lab Notebook & Safety Guidelines
+           EDIT: Good Lab Practice & Active Learning (Digital, Robotics & Sensors)
            ==================================================================== -->
       <details id="lab-guidelines" class="ocw-card accent-neutral">
         <summary>
-          <span class="summary-left">Lab Notebook &amp; Bench Guidelines</span>
+          <span class="summary-left">Good Lab Practice &amp; Active Learning</span>
+          <span class="module-tag">Bench Standards</span>
         </summary>
         <div class="card-body">
-          <ul>
-            <li><strong>Bound Notebook in Ink:</strong> Record schematics, measured component values, oscilloscope sketches, and checkpoint answers directly in ink.</li>
-            <li><strong>Pre-Lab Sign-Off:</strong> Complete preliminary lab questions before energizing circuits at the bench.</li>
-            <li><strong>Power Safety:</strong> Set DC power supply current limits and verify IC supply pins (<code>V+</code>, <code>V−</code>, <code>GND</code>) and electrolytic capacitor polarity before turning power on.</li>
-          </ul>
-        </div>
-      </details>
+          <div class="practice-grid">
+            <div class="practice-box">
+              <h3>Good Lab Practice (GLP)</h3>
+              <ul>
+                <li><strong>Power off first:</strong> Wire and visually inspect circuits completely before energizing; never hot-plug wires or components.</li>
+                <li><strong>Use current limits:</strong> Set benchtop DC supply current limits just above expected draw before connecting power to protect parts.</li>
+                <li><strong>Color-code breadboards:</strong> Use red for <code>V<sub>CC</sub></code>, black or blue for <code>GND</code>, and distinct colors for signals; keep leads flat, short, and clear of IC packages.</li>
+                <li><strong>Measure, don't guess:</strong> Verify supply rails at the pins, check continuity, and measure component values with a DMM before assuming an IC is bad.</li>
+                <li><strong>Respect polarity &amp; ESD:</strong> Double-check LEDs, diodes, electrolytic capacitors, and IC pin-1 orientation; discharge static before handling sensitive chips.</li>
+                <li><strong>Document clearly:</strong> Record labeled schematics, predicted vs. measured values (with units), and troubleshooting fixes directly in your lab notebook.</li>
+              </ul>
+            </div>
 
-      <!-- ====================================================================
-           EDIT: About Me / Instructor Info
-           ==================================================================== -->
-      <details id="instructor" class="ocw-card accent-neutral">
-        <summary>
-          <span class="summary-left">About Me</span>
-        </summary>
-        <div class="card-body">
-          <p><strong>Xiang Li</strong></p>
-          <p><strong>Email:</strong> <a href="mailto:xili@coe.edu">xili@coe.edu</a></p>
-          <p><strong>Office:</strong> Peterson Hall 141</p>
-          <p>
-            <strong>Schedule a Meeting:</strong>
-            <a href="https://calendar.app.google/mMhiNsSqtMrCNw287" target="_blank" rel="noopener" class="btn btn-subtle" style="margin-left: 0.4rem;">Book a Time Slot ↗</a>
-          </p>
+            <div class="practice-box practice-gold">
+              <h3>Active Learning — Digital, Robotics &amp; Sensors</h3>
+              <ul>
+                <li><strong>Predict–Observe–Explain:</strong> Calculate or sketch expected outputs before powering on, then systematically troubleshoot any gap between prediction and measurement.</li>
+                <li><strong>Fault-finding drills:</strong> Practice isolating intentionally planted faults (reversed diode, loose ground, wrong resistor value) using only a multimeter or oscilloscope.</li>
+                <li><strong>Modular thinking:</strong> Design and test each circuit as a clean functional block (input, output, power) — the same architecture used in sensor conditioning and rover motor drivers.</li>
+                <li><strong>Bridge questions:</strong> Close every lab by linking the analog principle forward — e.g., voltage divider → reading a thermistor; BJT switch → driving a motor from a logic pin; <code>RC</code> time constant → hardware switch debouncing.</li>
+                <li><strong>Rotating pair roles:</strong> Split bench work into <em>Builder</em> and <em>Verifier / Instrumentation</em> roles and swap halfway through so both partners build and probe.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </details>
 
@@ -1131,9 +1251,33 @@
     <!-- ======================== RIGHT SIDEBAR ======================== -->
     <aside class="sidebar">
 
-      <!-- Card 1: MIT OCW-style Course Image & Quick Info -->
-      <div class="sidebar-card">
-        <div class="sidebar-card-header">Course Info</div>
+      <!-- Card 1: Quick Jump Navigation -->
+      <nav class="sidebar-card" aria-label="Jump to course module">
+        <div class="sidebar-card-header">On This Page</div>
+        <div class="sidebar-body">
+          <ul class="quick-jump-list">
+            <li><a href="#module-1"><span class="qj-num">Module 1</span> DC &amp; Passive Filters</a></li>
+            <li><a href="#module-2"><span class="qj-num">Module 2</span> Diodes &amp; BJT Circuits</a></li>
+            <li><a href="#module-3"><span class="qj-num">Module 3</span> Op-Amps &amp; Analog–Digital</a></li>
+            <li><a href="#module-4"><span class="qj-num">Module 4</span> Sequential Logic &amp; Project</a></li>
+            <li><a href="#module-rover"><span class="qj-num">Module 5</span> JPL Open Source Rover</a></li>
+            <li><a href="#module-altium"><span class="qj-num">Module 6</span> PCB Design with Altium</a></li>
+          </ul>
+          <div class="qj-sublinks">
+            <a href="#lab-guidelines">Lab Guidelines</a>
+            <a href="#ai-policy">AI Policy</a>
+            <a href="#course-info">Course Info</a>
+          </div>
+          <!-- EDIT: Submission Portal URL -->
+          <div style="margin-top: 0.75rem;">
+            <a href="https://coewinmoodle.coe.edu/" target="_blank" rel="noopener" class="btn btn-primary">Submission Portal ↗</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Card 2: Collapsible Course Info (default folded — add "open" to expand by default) -->
+      <details id="course-info" class="sidebar-card">
+        <summary class="sidebar-card-header">Course Info &amp; Instructor</summary>
         <div class="sidebar-body">
           <img src="assets/images/course-hero.jpg" alt="Electronics lab workbench with oscilloscope, breadboard, and power supply" class="hero-img">
 
@@ -1154,30 +1298,52 @@
           <hr class="sidebar-divider">
           <a href="https://calendar.app.google/mMhiNsSqtMrCNw287" target="_blank" rel="noopener" class="btn btn-outline-primary">Book Office Hours ↗</a>
         </div>
-      </div>
+      </details>
 
-      <!-- Card 2: Useful Links -->
+      <!-- Card 3: Bench & Course Tools (Always-Available Student Links) -->
       <div id="useful-links" class="sidebar-card">
-        <div class="sidebar-card-header">Useful Links</div>
+        <div class="sidebar-card-header">Bench &amp; Course Tools</div>
         <div class="sidebar-body">
 
-          <!-- EDIT: Subject Matter Reference -->
-          <div class="sidebar-group-title">Subject Matter Reference</div>
+          <!-- EDIT: Bench Calculators & Component Lookup -->
+          <div class="sidebar-group-title">Bench &amp; Component Lookup</div>
           <ul class="link-list">
-            <li><a href="http://www.curtismeyer.com/" target="_blank" rel="noopener">Curtis A. Meyer — Basic Electronics</a></li>
-            <li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/" target="_blank" rel="noopener">MIT OCW 6.002: Circuits &amp; Electronics</a></li>
-            <li><a href="https://www.allaboutcircuits.com/textbook/" target="_blank" rel="noopener">All About Circuits (Open Textbook)</a></li>
+            <li><a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-resistor-color-code" target="_blank" rel="noopener">Resistor Color Code Calculator</a> <span class="link-hint">(DigiKey)</span></li>
+            <li><a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-low-pass-and-high-pass-filter" target="_blank" rel="noopener">RC Filter Cutoff Calculator</a> <span class="link-hint">(DigiKey)</span></li>
+            <li><a href="https://octopart.com/" target="_blank" rel="noopener">Octopart Datasheet Search</a> <span class="link-hint">(Any IC/Part)</span></li>
           </ul>
 
           <hr class="sidebar-divider">
 
-          <!-- EDIT: Digital & Simulation Tools -->
-          <div class="sidebar-group-title">Digital &amp; Circuit Tools</div>
+          <!-- EDIT: Simulation & Analysis -->
+          <div class="sidebar-group-title">Simulation &amp; Analysis</div>
           <ul class="link-list">
-            <li><a href="https://www.falstad.com/circuit/circuitjs.html" target="_blank" rel="noopener">Falstad Circuit Simulator</a></li>
-            <li><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">LTspice Simulator</a></li>
-            <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab (Python Env)</a></li>
+            <li><a href="https://www.falstad.com/circuit/circuitjs.html" target="_blank" rel="noopener">Falstad Circuit Simulator</a> <span class="link-hint">(Browser)</span></li>
+            <li><a href="https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html" target="_blank" rel="noopener">LTspice Simulator</a> <span class="link-hint">(SPICE)</span></li>
+            <li><a href="https://colab.research.google.com/" target="_blank" rel="noopener">Google Colab</a> <span class="link-hint">(Python / Plots)</span></li>
             <li><a href="https://www.desmos.com/calculator" target="_blank" rel="noopener">Desmos Calculator</a></li>
+          </ul>
+
+          <hr class="sidebar-divider">
+
+          <!-- EDIT: Rover & Altium (Modules 5 & 6) -->
+          <div class="sidebar-group-title">Rover &amp; Altium (Modules 5–6)</div>
+          <ul class="link-list">
+            <li><a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener">NASA JPL Open Source Rover</a> <span class="link-hint">(GitHub)</span></li>
+            <li><a href="https://www.altium.com/education/students" target="_blank" rel="noopener">Altium Student License</a></li>
+            <li><a href="https://www.altium.com/documentation/altium-designer" target="_blank" rel="noopener">Altium Designer Docs</a></li>
+            <li><a href="https://www.snapeda.com/" target="_blank" rel="noopener">SnapMagic Footprints</a> <span class="link-hint">(Altium Symbols)</span></li>
+            <li><a href="https://jlcpcb.com/capabilities/pcb-capabilities" target="_blank" rel="noopener">JLCPCB Design Rules</a> <span class="link-hint">(DRC Specs)</span></li>
+          </ul>
+
+          <hr class="sidebar-divider">
+
+          <!-- EDIT: Course References -->
+          <div class="sidebar-group-title">Course References</div>
+          <ul class="link-list">
+            <li><a href="http://www.curtismeyer.com/" target="_blank" rel="noopener">Curtis A. Meyer — Basic Electronics</a></li>
+            <li><a href="https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/" target="_blank" rel="noopener">MIT OCW 6.002: Circuits &amp; Electronics</a></li>
+            <li><a href="https://www.allaboutcircuits.com/textbook/" target="_blank" rel="noopener">All About Circuits</a> <span class="link-hint">(Open Textbook)</span></li>
           </ul>
 
         </div>
@@ -1225,6 +1391,19 @@
       });
       document.getElementById("collapse-all")?.addEventListener("click", function () {
         allCards.forEach(function (c) { c.open = false; });
+      });
+
+      // Auto-open target <details> card when clicking anchor links or opening a #hash URL
+      function openHashTarget(hash) {
+        const id = (hash || "").replace(/^#/, "");
+        const target = id && document.getElementById(id);
+        if (target && target.tagName === "DETAILS") target.open = true;
+      }
+      openHashTarget(window.location.hash);
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function () {
+          openHashTarget(link.getAttribute("href"));
+        });
       });
     })();
   </script>
