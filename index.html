@@ -16,30 +16,38 @@
   <!-- EDIT: Browser tab title -->
   <title>Basic Electronics &amp; Laboratory | Coe College</title>
 
+  <!-- Fonts: Lexend for the page, Cormorant SC for the top bar title (delete these two lines to use system fonts instead) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@600&family=Lexend:wght@400;500;600&display=swap">
+
   <style>
     /* ======================================================================
-       COE COLLEGE CRIMSON & GOLD — MIT OCW-INSPIRED THEME (Zero Build Step)
-       Official Coe College palette: Crimson (#93282C) & Gold (#CBA052).
+       WORKSHOP PANEL THEME (Zero Build Step)
+       Flat panels, solid header bars, one line weight, outlined pill controls.
+       Recolor the whole site by editing the values in :root.
        ====================================================================== */
     :root {
-      --coe-black: #000000;
-      --coe-white: #ffffff;
-      --coe-crimson: #93282C;       /* Official Coe Crimson (PMS 7622 C) */
-      --coe-crimson-dark: #6E1C1F;
-      --coe-crimson-soft: #FAF1F1;
-      --coe-gold: #CBA052;          /* Official Coe Gold (PMS 7407 C) */
-      --coe-gold-dark: #855F1D;     /* High-contrast bronze-gold for text */
-      --coe-gold-soft: #FBF7EE;
-      --coe-code-navy: #1E4E79;
-      --coe-bg: #f5f5f5;
-      --coe-surface-alt: #f8f9fa;
-      --coe-border: #e5e5e5;
-      --coe-border-strong: #d4d8dd;
-      --coe-text: #1f2328;
-      --coe-text-muted: #596068;
-      --coe-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-      --font-sans: "Helvetica Neue", Helvetica, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      /* Official Coe College palette: Crimson #93282C (PMS 7622 C) & Gold #CBA052 (PMS 7407 C) */
+      --line: #93282c;                /* Outlines, header bars, control text */
+      --line-dark: #6e1c1f;           /* Hover on header bars and links */
+      --bar: #000000;                 /* Top bar and footer */
+      --select: #cba052;              /* Filled 'selected' controls */
+      --on-select: #1a1206;           /* Text on filled controls */
+      --hover: #fbf7ee;               /* Hover fill */
+      --panel: #ffffff;               /* Panel interior */
+      --backdrop: #f0eeeb;            /* Page background */
+      --grid: rgba(147, 40, 44, 0.07);/* Background grid lines */
+      --rule: #e3dad3;                /* Thin inner dividers */
+      --accent: #cba052;              /* LAB tags, project milestone */
+      --accent-text: #7d5819;         /* Lab titles */
+      --text: #1f2328;                /* Body text */
+      --muted: #596068;               /* Secondary text */
+      --off: #c9c5c0;                 /* Outline of unreleased items */
+      --white: #ffffff;
+      --stroke: 2.5px;              /* One line weight for every control */
+      --radius-panel: 10px;
+      --radius-pill: 999px;
+      --font-sans: "Lexend Variable", "Lexend", "Avenir Next", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -47,373 +55,227 @@
     body {
       margin: 0;
       font-family: var(--font-sans);
-      color: var(--coe-text);
-      background-color: var(--coe-bg);
-      line-height: 1.6;
+      font-weight: 400;
+      color: var(--text);
+      background-color: var(--backdrop);
+      background-image:
+        linear-gradient(to right, var(--grid) 2px, transparent 2px),
+        linear-gradient(to bottom, var(--grid) 2px, transparent 2px);
+      background-size: 44px 44px;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: clip;
     }
-    a { color: var(--coe-crimson); text-decoration: none; }
-    a:hover { color: var(--coe-crimson-dark); text-decoration: underline; }
+    a { color: var(--line); text-decoration: none; }
+    a:hover { color: var(--line-dark); text-decoration: underline; }
     img { max-width: 100%; display: block; }
+    strong { font-weight: 600; }
+    :focus-visible { outline: 3px solid var(--select); outline-offset: 2px; }
 
     /* ======================================================================
-       1. TOP BLACK UTILITY BAR
+       1. TOP BAR
        ====================================================================== */
-    .top-bar {
-      background: var(--coe-black);
-      color: var(--coe-white);
-      border-bottom: 1px solid #1f1f1f;
-    }
+    .top-bar { background: var(--bar); color: var(--white); }
     .top-bar-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0.7rem 1.75rem;
+      padding: 0.65rem 1.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
-    .brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      color: var(--coe-white);
-      text-decoration: none;
-    }
-    .brand-lockup:hover { color: var(--coe-white); text-decoration: none; opacity: 0.92; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 0.8rem; color: var(--white); }
+    .brand-lockup:hover { color: var(--white); text-decoration: none; }
     .brand-logo-box {
-      width: 46px;
-      height: 46px;
-      background: var(--coe-white);
-      padding: 3px;
-      border-radius: 3px;
+      width: 42px;
+      height: 42px;
+      background: var(--white);
+      padding: 4px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .brand-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .brand-title {
-      font-size: 1.24rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--coe-white);
-      white-space: nowrap;
-    }
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 1.15rem;
-    }
+    .brand-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    /* Cormorant SC: closest free match to the lettering in the Coe College logo */
+    .brand-title { font-family: "Cormorant SC", Garamond, Georgia, serif; font-variant-caps: small-caps; font-size: 2.1rem; font-weight: 600; line-height: 1.1; letter-spacing: 0.01em; white-space: nowrap; }
+    .top-nav { display: flex; align-items: center; gap: 0.25rem; }
     .top-nav a {
-      color: #e6eaee;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      color: var(--white);
+      font-size: 0.86rem;
       white-space: nowrap;
-      padding: 0.25rem 0;
-      border-bottom: 2px solid transparent;
+      padding: 0.32rem 0.8rem;
+      border: var(--stroke) solid transparent;
+      border-radius: var(--radius-pill);
     }
-    .top-nav a:hover {
-      color: var(--coe-white);
-      text-decoration: none;
-      border-bottom-color: var(--coe-gold);
-    }
-    .top-nav a.top-cta {
-      background: var(--coe-gold);
-      color: #141414;
-      padding: 0.45rem 0.85rem;
-      border-radius: 2px;
-      border-bottom: 0;
-      font-weight: 700;
-    }
-    .top-nav a.top-cta:hover { background: #d9b269; color: #000000; }
+    .top-nav a:hover { border-color: var(--white); text-decoration: none; }
+    .top-nav a.top-cta { background: var(--select); color: var(--on-select); border-color: var(--white); margin-left: 0.5rem; }
+    .top-nav a.top-cta:hover { background: var(--white); color: var(--line-dark); }
 
     /* ======================================================================
-       2. COE CRIMSON COURSE BANNER (with Coe Gold Accent Rule)
+       2. PANELS (course banner, modules and sidebar share this look)
        ====================================================================== */
-    .course-banner {
-      background: linear-gradient(120deg, #842125 0%, var(--coe-crimson) 52%, #761C20 100%);
-      color: var(--coe-white);
-      border-bottom: 4px solid var(--coe-gold);
-      position: relative;
+    .course-banner, .ocw-card, .sidebar-card, .filter-toolbar {
+      background: var(--panel);
+      border: 3px solid var(--line);
+      border-radius: var(--radius-panel);
       overflow: hidden;
     }
-    .banner-watermark {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-    .banner-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 1.6rem 1.75rem 1.75rem;
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.1rem;
-    }
-    .course-meta-line {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 0.45rem;
-    }
-    .course-meta-line span { color: var(--coe-gold); opacity: 0.9; margin: 0 0.45rem; }
-    .course-banner h1 {
-      margin: 0;
-      font-size: 2.05rem;
-      font-weight: 400;
-      line-height: 1.18;
-      color: var(--coe-white);
-    }
-    .course-banner-sub {
-      margin-top: 0.35rem;
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.88);
-    }
+    .course-banner { width: calc(100% - 3.5rem); max-width: calc(1280px - 3.5rem); margin: 1.4rem auto 0; }
+    .banner-head { background: var(--line); color: var(--white); padding: 0.75rem 1.35rem 0.85rem; }
+    .banner-head h1 { margin: 0; font-size: 1.75rem; font-weight: 500; line-height: 1.25; }
+    .banner-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .banner-fields { display: flex; flex-wrap: wrap; gap: 0.8rem 2.4rem; padding: 1.05rem 1.35rem 1.15rem; margin: 0; }
+    .banner-fields dt { font-size: 0.8rem; color: var(--line); }
+    .banner-fields dd { margin: 0.1rem 0 0; font-size: 1rem; font-weight: 500; }
     .banner-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.65rem;
+      padding: 1.05rem 1.35rem;
+      border-left: 3px solid var(--line);
     }
+
+    .course-banner, .ocw-card, .sidebar-card { background: var(--line); border: 0; padding: 3px; }
+    .banner-inner, .card-body, .sidebar-body { background: var(--panel); border-radius: 0 0 7px 7px; overflow: hidden; }
+
+    /* Pill buttons: white = available, filled = selected / main action */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
-      padding: 0.55rem 1rem;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border-radius: 3px;
-      border: 1px solid transparent;
+      min-height: 2.35rem;
+      padding: 0.35rem 1.2rem;
+      font: 400 0.88rem/1.3 var(--font-sans);
+      color: var(--line);
+      background: var(--white);
+      border: var(--stroke) solid var(--line);
+      border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.12s ease;
     }
-    .btn:hover { text-decoration: none; }
-    .btn-banner-primary {
-      background: var(--coe-white);
-      color: var(--coe-crimson-dark);
-      border-color: var(--coe-white);
-    }
-    .btn-banner-primary:hover { background: var(--coe-gold-soft); color: var(--coe-crimson-dark); }
-    .btn-banner-outline {
-      background: rgba(0, 0, 0, 0.18);
-      color: var(--coe-white);
-      border-color: rgba(255, 255, 255, 0.65);
-    }
-    .btn-banner-outline:hover { background: rgba(0, 0, 0, 0.34); border-color: var(--coe-gold); color: var(--coe-white); }
-    .btn-outline-primary {
-      background: var(--coe-white);
-      color: var(--coe-crimson);
-      border-color: var(--coe-crimson);
-      width: 100%;
-    }
-    .btn-outline-primary:hover { background: var(--coe-crimson); color: var(--coe-white); }
-    .btn-primary {
-      background: var(--coe-crimson);
-      color: var(--coe-white);
-      border-color: var(--coe-crimson);
-      width: 100%;
-    }
-    .btn-primary:hover { background: var(--coe-crimson-dark); border-color: var(--coe-crimson-dark); color: var(--coe-white); }
-    .btn-subtle {
-      background: var(--coe-surface-alt);
-      color: var(--coe-text);
-      border-color: var(--coe-border-strong);
-      padding: 0.38rem 0.75rem;
-      font-size: 0.82rem;
-    }
-    .btn-subtle:hover { background: #e9ecef; color: var(--coe-black); }
+    .btn:hover { background: var(--hover); color: var(--line-dark); text-decoration: none; }
+    .btn:active, .btn-banner-primary, .btn-primary { background: var(--select); color: var(--on-select); }
+    .btn-primary, .btn-outline-primary { width: 100%; }
 
     /* ======================================================================
-       3. MAIN 2-COLUMN CARD LAYOUT
+       3. MAIN 2-COLUMN LAYOUT
        ====================================================================== */
     .page-container {
       flex: 1;
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 1.5rem 1.75rem 3rem;
+      padding: 1.25rem 1.75rem 3rem;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 1.25rem;
       align-items: start;
     }
-    .main-column {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
+    .main-column { display: flex; flex-direction: column; gap: 1.1rem; }
+    .ocw-card, .filter-toolbar { scroll-margin-top: 1rem; }
 
-    /* Collapsible OCW Card (<details>) */
-    .ocw-card {
-      background: var(--coe-white);
-      box-shadow: var(--coe-shadow);
-      border-top: 3px solid var(--coe-crimson);
+    /* Solid header bars */
+    details > summary, .sidebar-card-header {
+      background: var(--line);
+      color: var(--white);
+      font-weight: 500;
     }
-    .ocw-card.accent-gold { border-top-color: var(--coe-gold); }
-    .ocw-card.accent-neutral { border-top-color: #3f444a; }
-
-    details.ocw-card > summary {
+    details > summary {
       list-style: none;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1.05rem 1.35rem;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--coe-black);
       user-select: none;
-    }
-    details.ocw-card > summary::-webkit-details-marker { display: none; }
-    details.ocw-card > summary:hover { background: #fafafa; }
-    .summary-left {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.9rem;
     }
-    .summary-left::before {
-      content: "▸";
-      color: var(--coe-crimson);
-      font-size: 1rem;
-      display: inline-block;
-      transition: transform 0.16s ease;
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary:hover { background: var(--line-dark); }
+    details > summary:focus-visible { outline-offset: -4px; }
+    /* Round + / − toggle */
+    details > summary::after {
+      content: "";
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-left: auto;
+      border-radius: 50%;
+      background:
+        linear-gradient(var(--line), var(--line)) center / 12px 3px no-repeat,
+        linear-gradient(var(--line), var(--line)) center / 3px 12px no-repeat,
+        var(--white);
     }
-    details.ocw-card[open] > summary .summary-left::before {
-      transform: rotate(90deg);
+    details[open] > summary::after {
+      background: linear-gradient(var(--line), var(--line)) center / 12px 3px no-repeat, var(--white);
     }
-    .module-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.2rem 0.55rem;
-      background: var(--coe-gold-soft);
-      color: var(--coe-gold-dark);
-      border: 1px solid #e7d4ae;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-    .card-body {
-      padding: 0 1.35rem 1.25rem;
-      border-top: 1px solid var(--coe-border);
-    }
-    .card-body p { margin: 0.85rem 0 0; color: #30363d; }
-    .card-body ul { margin: 0.85rem 0 0; padding-left: 1.25rem; color: #30363d; }
+    .ocw-card > summary { padding: 0.7rem 0.9rem 0.7rem 1.25rem; font-size: 1.03rem; }
+    .module-tag { margin-left: auto; font-size: 0.82rem; font-weight: 400; white-space: nowrap; }
+    .module-tag + *, .ocw-card > summary:has(.module-tag)::after { margin-left: 0; }
+
+    .card-body { padding: 0 1.25rem 1.2rem; }
+    .card-body p { margin: 0.95rem 0 0; }
+    .card-body ul { margin: 0.85rem 0 0; padding-left: 1.2rem; }
     .card-body li { margin-bottom: 0.4rem; }
+    .module-card .card-body { padding: 0; }
 
-    /* Lab Practice & Active Learning Two-Column Layout */
-    .practice-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .practice-box {
-      background: var(--coe-surface-alt);
-      border: 1px solid var(--coe-border);
-      border-top: 3px solid var(--coe-crimson);
-      padding: 0.9rem 1rem;
-    }
-    .practice-box.practice-gold { border-top-color: var(--coe-gold); }
-    .practice-box h3 {
-      margin: 0 0 0.55rem;
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--coe-black);
-    }
-    .practice-box ul {
-      margin: 0;
-      padding-left: 1.15rem;
-      font-size: 0.86rem;
-    }
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 -1.25rem -1.2rem; }
+    .practice-box { padding: 1rem 1.25rem 1.2rem; }
+    .practice-box + .practice-box { border-left: 3px solid var(--line); }
+    .practice-box h3 { margin: 0 0 0.6rem; font-size: 0.95rem; font-weight: 500; color: var(--line); }
+    .practice-box ul { margin: 0; font-size: 0.86rem; }
     .practice-box li { margin-bottom: 0.5rem; }
-    .practice-box li:last-child { margin-bottom: 0; }
 
-    /* Schedule Filter Bar */
-    .filter-toolbar {
-      background: var(--coe-white);
-      box-shadow: var(--coe-shadow);
-      padding: 0.75rem 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-    }
+    /* Schedule filter bar */
+    .filter-toolbar { padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
     .filter-input {
       flex: 1 1 220px;
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--coe-border-strong);
-      border-radius: 2px;
-      font-size: 0.88rem;
-      font-family: inherit;
+      min-width: 0;
+      min-height: 2.35rem;
+      padding: 0.35rem 1.1rem;
+      font: 400 0.88rem/1.3 var(--font-sans);
+      color: var(--text);
+      background: var(--white);
+      border: var(--stroke) solid var(--line);
+      border-radius: var(--radius-pill);
     }
-    .filter-input:focus { outline: none; border-color: var(--coe-crimson); }
-    .filter-buttons { display: flex; gap: 0.45rem; }
-    .colab-note {
-      font-size: 0.83rem;
-      color: #4f3d16;
-      padding: 0.6rem 0.9rem;
-      background: var(--coe-gold-soft);
-      border-left: 3px solid var(--coe-gold);
-      margin-top: 0.9rem;
-    }
+    .filter-input::placeholder { color: var(--muted); opacity: 1; }
+    .filter-input:focus { outline: 3px solid var(--select); outline-offset: 0; }
+    .filter-buttons { display: flex; gap: 0.6rem; }
+    .colab-note { margin: 1rem 1.25rem; padding: 0.6rem 1rem; font-size: 0.84rem; background: var(--white); border: var(--stroke) solid var(--line); border-radius: var(--radius-panel); }
 
-    /* Weekly Schedule Rows inside Module Cards */
-    .week-row {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 0.9rem;
-      padding: 0.95rem 0;
-      border-bottom: 1px solid var(--coe-border);
-    }
-    .week-row:last-child { border-bottom: 0; padding-bottom: 0.15rem; }
+    /* Weekly rows: label pane | content pane */
+    .week-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); }
+    .week-row + .week-row { border-top: 1.5px solid var(--rule); }
     .week-row[hidden] { display: none; }
-    .week-label {
-      font-weight: 700;
-      color: var(--coe-black);
-      font-size: 0.93rem;
-      padding-top: 0.08rem;
-    }
-    .week-meyer {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--coe-text-muted);
-      margin-top: 0.18rem;
-    }
-    .week-title {
-      font-weight: 700;
-      color: var(--coe-black);
-      font-size: 0.97rem;
-    }
-    .week-lab-line {
-      font-size: 0.85rem;
-      color: var(--coe-gold-dark);
-      margin-top: 0.2rem;
-      font-weight: 600;
-    }
+    .week-row > * { padding: 0.95rem 1.25rem 1.05rem; }
+    .week-label { font-weight: 500; color: var(--line); border-right: 1.5px solid var(--rule); padding-right: 0.5rem; }
+    .week-meyer { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); margin-top: 0.1rem; }
+    .week-title { font-weight: 500; font-size: 0.98rem; line-height: 1.4; }
+    .week-lab-line { display: inline-block; font-size: 0.86rem; color: var(--accent-text); margin-top: 0.2rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    /* Lab Sessions card */
+    .lab-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+    .lab-item > div:first-child { flex: 1 1 320px; }
+    .lab-item .res-links { margin-top: 0; }
+    .lab-topic { font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; }
+    .card-body p.lab-note { margin: 0; padding: 0.75rem 1.25rem; font-size: 0.86rem; border-bottom: 1.5px solid var(--rule); }
+    .lab-note a { text-decoration: underline; text-underline-offset: 3px; }
+    .week-row { scroll-margin-top: 1rem; }
+
+    /* Brief gold highlight on whatever a link jumped to */
+    .flash { animation: flash 1.6s ease-out; }
+    .week-row.flash { animation-name: flash-row; }
+    @keyframes flash { 0%, 60% { box-shadow: 0 0 0 5px var(--select); } 100% { box-shadow: 0 0 0 5px transparent; } }
+    @keyframes flash-row { 0%, 60% { background: color-mix(in srgb, var(--select) 40%, white); } 100% { background: transparent; } }
 
     /* ======================================================================
-       4. RESOURCE LINK CHIPS (Automatic Colored File Tags)
+       4. RESOURCE LINKS (split pills: file type | name)
        Usage in HTML:
          <a href="slides/file.pdf" class="res-chip res-pdf">Slides EP01</a>
          <a href="labs/file.pdf" class="res-chip res-lab">Lab 01 Manual</a>
@@ -422,230 +284,105 @@
        Add "upcoming" class for unreleased placeholders:
          <a href="#" class="res-chip res-pdf upcoming">Slides EP06</a>
        ====================================================================== */
-    .res-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.55rem;
-    }
+    .res-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem; }
     .res-chip {
       display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.24rem 0.58rem 0.24rem 0.28rem;
+      align-items: stretch;
       font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--coe-crimson);
-      background: #fdf8f8;
-      border: 1px solid #e4cecf;
-      border-radius: 2px;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
-    .res-chip:hover {
-      background: var(--coe-crimson-soft);
-      border-color: var(--coe-crimson);
-      color: var(--coe-crimson-dark);
-      text-decoration: none;
+      line-height: 1.35;
+      color: var(--line);
+      background: var(--white);
+      border: var(--stroke) solid var(--line);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      padding-right: 0.9rem;
+      gap: 0.65rem;
+      transition: background-color 0.12s ease;
     }
     .res-chip::before {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--coe-white);
-      padding: 0.12rem 0.34rem;
-      border-radius: 2px;
-      background: #52606d;
       content: "FILE";
-    }
-    .res-chip.res-pdf::before  { content: "PDF";  background: var(--coe-crimson); }
-    .res-chip.res-lab::before  { content: "LAB";  background: var(--coe-gold-dark); }
-    .res-chip.res-hw::before   { content: "HW";   background: #33383e; }
-    .res-chip.res-code::before { content: "CODE"; background: var(--coe-code-navy); }
-    .res-chip.res-quiz::before { content: "QUIZ"; background: #61181b; }
-
-    .res-chip.upcoming {
-      color: #8c959f;
-      background: #f8f9fa;
-      border-style: dashed;
-      border-color: #d4d8dd;
-      pointer-events: none;
-      cursor: default;
-    }
-    .res-chip.upcoming::before { background: #adb5bd; }
-
-    /* Milestone Callout Pill (Midterm / Project / Final) */
-    .milestone {
-      display: inline-block;
-      margin-top: 0.55rem;
-      padding: 0.24rem 0.6rem;
-      font-size: 0.78rem;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 500;
       letter-spacing: 0.03em;
-      border-radius: 2px;
-      background: var(--coe-crimson-soft);
-      color: var(--coe-crimson);
-      border-left: 3px solid var(--coe-crimson);
+      padding: 0 0.5rem 0 0.7rem;
+      color: var(--on-select);
+      background: var(--select);
+      border-right: var(--stroke) solid var(--line);
     }
-    .milestone.milestone-gold {
-      background: var(--coe-gold-soft);
-      color: var(--coe-gold-dark);
-      border-left-color: var(--coe-gold);
-    }
+    .res-chip { padding-top: 0; padding-bottom: 0; min-height: 1.95rem; align-items: center; }
+    .res-chip::before { align-self: stretch; }
+    .res-chip:hover { background: var(--hover); color: var(--line-dark); text-decoration: none; }
+    .res-chip.res-pdf::before  { content: "PDF"; }
+    .res-chip.res-lab::before  { content: "LAB"; background: var(--accent); }
+    .res-chip.res-hw::before   { content: "HW"; }
+    .res-chip.res-code::before { content: "CODE"; }
+    .res-chip.res-quiz::before { content: "QUIZ"; }
+    /* Not released yet: greyed out */
+    .res-chip.upcoming { color: var(--muted); background: transparent; border-color: var(--off); pointer-events: none; cursor: default; }
+    .res-chip.upcoming::before { color: var(--muted); background: transparent; border-right-color: var(--off); }
+
+    /* Milestones (Midterm / Project / Final) */
+    .milestone { display: inline-block; margin-top: 0.65rem; padding: 0.3rem 0.8rem; font-size: 0.82rem; font-weight: 500; border-radius: 6px; background: var(--line); color: var(--white); }
+    .milestone.milestone-gold { background: var(--accent); color: var(--on-select); }
 
     /* ======================================================================
-       5. RIGHT SIDEBAR (Quick Jump, Course Info & Bench/Course Links)
+       5. RIGHT SIDEBAR
        ====================================================================== */
     .sidebar {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.1rem;
       position: sticky;
       top: 1rem;
       max-height: calc(100vh - 2rem);
       overflow-y: auto;
       scrollbar-width: thin;
-      padding-right: 2px;
+      border-radius: var(--radius-panel);
     }
-    .sidebar-card {
-      background: var(--coe-white);
-      box-shadow: var(--coe-shadow);
-      flex-shrink: 0;
-    }
-    .sidebar-card-header {
-      padding: 0.72rem 1.1rem;
-      border-bottom: 2px solid var(--coe-crimson);
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--coe-black);
-    }
-    details.sidebar-card > summary.sidebar-card-header {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      user-select: none;
-      border-bottom: 0;
-      border-top: 2px solid var(--coe-crimson);
-    }
-    details.sidebar-card[open] > summary.sidebar-card-header {
-      border-bottom: 1px solid var(--coe-border);
-    }
-    details.sidebar-card > summary.sidebar-card-header::-webkit-details-marker { display: none; }
-    details.sidebar-card > summary.sidebar-card-header:hover { background: #fafafa; }
-    details.sidebar-card > summary.sidebar-card-header::after {
-      content: "▸";
-      color: var(--coe-crimson);
-      font-size: 0.95rem;
-      transition: transform 0.16s ease;
-    }
-    details.sidebar-card[open] > summary.sidebar-card-header::after {
-      transform: rotate(90deg);
-    }
-    .sidebar-body { padding: 0.95rem 1.1rem; }
-    .quick-jump-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.12rem;
-    }
+    .sidebar-card { flex-shrink: 0; scroll-margin-top: 1rem; }
+    .sidebar-card-header { padding: 0.6rem 0.9rem 0.6rem 1.1rem; font-size: 0.96rem; }
+    .sidebar-body { padding: 0.95rem 1rem 1.05rem; }
+    .quick-jump-list, .link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
     .quick-jump-list a {
       display: flex;
-      align-items: baseline;
-      gap: 0.45rem;
-      padding: 0.34rem 0.5rem;
-      font-size: 0.84rem;
-      color: var(--coe-text);
-      border-left: 2px solid transparent;
-      border-radius: 2px;
-      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      align-items: center;
+      min-height: 2.1rem;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.83rem;
+      line-height: 1.3;
+      color: var(--line);
+      background: var(--white);
+      border: var(--stroke) solid var(--line);
+      border-radius: var(--radius-pill);
     }
-    .quick-jump-list a:hover {
-      background: var(--coe-crimson-soft);
-      border-left-color: var(--coe-crimson);
-      color: var(--coe-crimson-dark);
-      text-decoration: none;
-    }
-    .qj-num {
-      font-weight: 700;
-      color: var(--coe-crimson);
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-    .qj-sublinks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 0.85rem;
-      margin-top: 0.65rem;
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--coe-border);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-    .hero-img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border: 1px solid var(--coe-border);
-      margin-bottom: 0.7rem;
-    }
-    .info-row { margin-bottom: 0.6rem; font-size: 0.85rem; }
-    .info-row:last-child { margin-bottom: 0; }
-    .info-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--coe-text-muted);
-      display: block;
-      margin-bottom: 0.08rem;
-    }
-    .sidebar-group-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--coe-gold-dark);
-      margin: 0 0 0.45rem;
-    }
-    .sidebar-divider {
-      border: 0;
-      border-top: 1px solid var(--coe-border);
-      margin: 0.8rem 0;
-    }
-    .link-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.42rem;
-      font-size: 0.84rem;
-    }
-    .link-list a { font-weight: 500; }
-    .link-hint {
-      color: var(--coe-text-muted);
-      font-size: 0.76rem;
-      font-weight: 400;
-    }
+    .quick-jump-list a:hover { background: var(--hover); text-decoration: none; }
+    .quick-jump-list a[aria-current] { background: var(--select); color: var(--on-select); }
+    .qj-num { font-weight: 500; white-space: nowrap; width: 1.35rem; flex-shrink: 0; }
+    .qj-sublinks { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.85rem; font-size: 0.82rem; }
+    .qj-sublinks a, .info-row a { text-decoration: underline; text-underline-offset: 3px; }
+    .hero-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: var(--stroke) solid var(--line); border-radius: 8px; margin-bottom: 0.8rem; }
+    .info-row { margin-bottom: 0.7rem; font-size: 0.87rem; }
+    .info-label { display: block; font-size: 0.8rem; color: var(--line); }
+    .sidebar-group-title { font-size: 0.86rem; color: var(--line); margin: 0 0 0.45rem; }
+    .sidebar-divider { border: 0; margin: 1rem 0 0; }
+    .link-list { gap: 0; font-size: 0.83rem; background: var(--white); border: var(--stroke) solid var(--line); border-radius: 16px; overflow: hidden; }
+    .link-list li { position: relative; padding: 0.4rem 0.9rem; line-height: 1.4; }
+    .link-list li + li { border-top: 1.5px solid var(--rule); }
+    .link-list li:hover { background: var(--hover); }
+    .link-list a:hover { text-decoration: none; }
+    .link-list a::after { content: ""; position: absolute; inset: 0; }
+    .link-list a:focus-visible { outline-offset: -1px; }
+    .link-hint { color: var(--muted); font-size: 0.76rem; }
 
     /* Footer */
-    footer {
-      background: var(--coe-white);
-      border-top: 1px solid var(--coe-border-strong);
-      color: var(--coe-text-muted);
-      font-size: 0.83rem;
-      margin-top: auto;
-    }
+    footer { background: var(--bar); color: var(--white); font-size: 0.83rem; margin-top: auto; }
+    footer a, footer a:hover { color: var(--white); }
     .footer-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 1.25rem 1.75rem;
+      padding: 1.1rem 1.75rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -654,34 +391,31 @@
     }
 
     /* ======================================================================
-       6. RESPONSIVE MOBILE LAYOUT
+       6. RESPONSIVE LAYOUT
        ====================================================================== */
     @media (max-width: 1120px) {
       .top-nav a:not(.top-cta) { display: none; }
     }
     @media (max-width: 960px) {
-      .page-container {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .sidebar {
-        position: static;
-        max-height: none;
-        overflow-y: visible;
-        padding-right: 0;
-      }
+      .page-container { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { position: static; max-height: none; overflow-y: visible; }
+      .banner-inner { grid-template-columns: minmax(0, 1fr); }
+      .banner-actions { border-left: 0; border-top: 3px solid var(--line); }
     }
     @media (max-width: 640px) {
-      .top-bar-inner, .banner-inner, .page-container, .footer-inner {
-        padding-left: 1rem;
-        padding-right: 1rem;
-      }
-      .brand-title { font-size: 0.96rem; white-space: normal; line-height: 1.2; }
-      .course-banner h1 { font-size: 1.65rem; }
-      .week-row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+      .top-bar-inner, .page-container, .footer-inner { padding-left: 1rem; padding-right: 1rem; }
+      .course-banner { width: calc(100% - 2rem); }
+      .brand-title { font-size: 1.45rem; white-space: normal; line-height: 1.05; }
+      .banner-head h1 { font-size: 1.4rem; }
+      .btn { padding-left: 1rem; padding-right: 1rem; }
+      .week-row { grid-template-columns: minmax(0, 1fr); }
+      .week-row > * { padding: 0 1rem 1rem; }
+      .week-label { border-right: 0; padding: 0.85rem 1rem 0.2rem; }
+      .week-meyer { display: inline; margin-left: 0.5rem; }
       .practice-grid { grid-template-columns: minmax(0, 1fr); }
-      details.ocw-card > summary { padding: 0.9rem 1rem; font-size: 1rem; }
-      .card-body { padding: 0 1rem 1rem; }
+      .practice-box + .practice-box { border-left: 0; border-top: 3px solid var(--line); }
       .module-tag { display: none; }
+      .ocw-card > summary:has(.module-tag)::after { margin-left: auto; }
     }
   </style>
 </head>
@@ -697,15 +431,13 @@
           <img src="assets/images/BW_COE.jpeg" alt="Coe College Logo">
         </span>
         <!-- EDIT: Top title bar text -->
-        <span class="brand-title">COE COLLEGE ENGINEERING PHYSICS</span>
+        <span class="brand-title">Coe College Engineering Physics</span>
       </a>
 
       <nav class="top-nav" aria-label="Quick section links">
-        <a href="#description">Overview</a>
-        <a href="#schedule">Schedule</a>
-        <a href="#lab-guidelines">Labs</a>
-        <a href="#useful-links">Resources</a>
         <a href="#course-info">Course Info</a>
+        <a href="#labs">Labs</a>
+        <a href="#useful-links">Resources</a>
         <!-- EDIT: Syllabus PDF link -->
         <a href="syllabus.pdf" class="top-cta">Syllabus PDF</a>
       </nav>
@@ -713,93 +445,23 @@
   </header>
 
   <!-- ========================================================================
-       2. COURSE BANNER (Coe Crimson & Gold)
+       2. COURSE BANNER PANEL
        ======================================================================== -->
   <section class="course-banner">
-    <svg class="banner-watermark" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="geoFade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
-          <stop offset="38%" stop-color="#ffffff" stop-opacity="0.45"/>
-          <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
-        </linearGradient>
-        <mask id="bannerGeoMask">
-          <rect width="1440" height="220" fill="url(#geoFade)"/>
-        </mask>
-      </defs>
-
-      <g mask="url(#bannerGeoMask)">
-        <!-- Translucent irregular faceted polygons -->
-        <polygon points="0,0 165,0 92,118 0,76" fill="#ffffff" fill-opacity="0.04"/>
-        <polygon points="165,0 310,48 92,118" fill="#CBA052" fill-opacity="0.05"/>
-        <polygon points="92,118 310,48 242,220 35,220" fill="#000000" fill-opacity="0.07"/>
-        <polygon points="310,48 525,0 448,142" fill="#ffffff" fill-opacity="0.035"/>
-        <polygon points="448,142 665,34 612,220" fill="#CBA052" fill-opacity="0.06"/>
-        <polygon points="525,0 740,0 665,34" fill="#ffffff" fill-opacity="0.05"/>
-        <polygon points="665,34 865,126 612,220" fill="#000000" fill-opacity="0.08"/>
-        <polygon points="740,0 975,18 865,126 665,34" fill="#ffffff" fill-opacity="0.045"/>
-        <polygon points="865,126 1095,62 1030,220 790,220" fill="#CBA052" fill-opacity="0.08"/>
-        <polygon points="975,18 1190,0 1095,62" fill="#ffffff" fill-opacity="0.06"/>
-        <polygon points="1095,62 1315,24 1230,175 1030,220" fill="#ffffff" fill-opacity="0.05"/>
-        <polygon points="1190,0 1440,0 1315,24" fill="#CBA052" fill-opacity="0.09"/>
-        <polygon points="1315,24 1440,95 1440,220 1230,175" fill="#000000" fill-opacity="0.1"/>
-        <polygon points="1030,220 1230,175 1370,220" fill="#CBA052" fill-opacity="0.07"/>
-
-        <!-- Crisp architectural wireframe mesh & irregular diagonals -->
-        <g stroke="#ffffff" stroke-opacity="0.13" stroke-width="1">
-          <polyline points="0,76 92,118 165,0 310,48 448,142 665,34 865,126 1095,62 1230,175 1440,95"/>
-          <polyline points="35,220 92,118 242,220 448,142 612,220 865,126 1030,220 1230,175 1315,24 1440,0"/>
-          <line x1="310" y1="48" x2="525" y2="0"/>
-          <line x1="665" y1="34" x2="975" y2="18"/>
-          <line x1="975" y1="18" x2="865" y2="126"/>
-          <line x1="975" y1="18" x2="1095" y2="62"/>
-          <line x1="1095" y1="62" x2="1315" y2="24"/>
-        </g>
-
-        <!-- Accent Coe Gold geometric shapes (hexagons, rotated squares, rings, vertices) -->
-        <g stroke="#CBA052" stroke-opacity="0.34" stroke-width="1.25">
-          <polygon points="865,92 894,109 894,143 865,160 836,143 836,109" fill="#CBA052" fill-opacity="0.06"/>
-          <rect x="1128" y="88" width="44" height="44" transform="rotate(28 1150 110)" fill="none"/>
-          <circle cx="1315" cy="24" r="34" stroke-dasharray="4 5" stroke-opacity="0.3"/>
-          <circle cx="665" cy="34" r="22" stroke-opacity="0.24"/>
-          <polygon points="554,146 572,118 590,146" fill="#CBA052" fill-opacity="0.1"/>
-          <rect x="954" y="138" width="22" height="22" transform="rotate(45 965 149)" fill="#ffffff" fill-opacity="0.06"/>
-        </g>
-
-        <!-- Small crisp geometric vertex dots -->
-        <g fill="#CBA052" fill-opacity="0.5">
-          <circle cx="310" cy="48" r="2.4"/>
-          <circle cx="448" cy="142" r="2.2"/>
-          <circle cx="665" cy="34" r="3"/>
-          <circle cx="865" cy="126" r="3.2"/>
-          <circle cx="975" cy="18" r="2.4"/>
-          <circle cx="1095" cy="62" r="3"/>
-          <circle cx="1230" cy="175" r="2.8"/>
-          <circle cx="1315" cy="24" r="2.6"/>
-        </g>
-        <g fill="#ffffff" fill-opacity="0.38">
-          <circle cx="92" cy="118" r="2"/>
-          <circle cx="612" cy="220" r="2.5"/>
-          <circle cx="1030" cy="220" r="2.5"/>
-          <circle cx="1408" cy="138" r="2.2"/>
-        </g>
-      </g>
-    </svg>
-
+    <div class="banner-head">
+      <!-- EDIT: Course title -->
+      <h1>Basic Electronics &amp; Laboratory</h1>
+    </div>
     <div class="banner-inner">
-      <div>
-        <!-- EDIT: Course code, term, level -->
-        <div class="course-meta-line">
-          PHY 245 &amp; 245L <span>|</span> Spring 2027 <span>|</span> Undergraduate
-        </div>
-        <!-- EDIT: Course title & department -->
-        <h1>Basic Electronics &amp; Laboratory</h1>
-        <div class="course-banner-sub">Department of Physics, Coe College</div>
-      </div>
-
+      <!-- EDIT: Course code, term, level, department -->
+      <dl class="banner-fields">
+        <div><dt>Course</dt><dd>PHY 245 &amp; 245L</dd></div>
+        <div><dt>Term</dt><dd>Spring 2027</dd></div>
+        <div><dt>Level</dt><dd>Undergraduate</dd></div>
+        <div><dt>Department</dt><dd>Physics, Coe College</dd></div>
+      </dl>
       <div class="banner-actions">
-        <!-- EDIT: Update syllabus PDF filename and Moodle URL below -->
-        <a href="syllabus.pdf" class="btn btn-banner-primary">Download Syllabus</a>
+        <!-- EDIT: Moodle URL -->
         <a href="https://coewinmoodle.coe.edu/" target="_blank" rel="noopener" class="btn btn-banner-outline">Assignment Submission Portal ↗</a>
       </div>
     </div>
@@ -861,10 +523,9 @@
             <div class="week-label">Week 1 <span class="week-meyer">Meyer Ch. 1</span></div>
             <div>
               <div class="week-title">DC Circuits, Ohm's &amp; Kirchhoff's Laws, Thévenin Equivalents</div>
-              <div class="week-lab-line">Lab 01: DC Elements and Measurements</div>
+              <a class="week-lab-line" href="#lab-01">Lab 01: DC Elements and Measurements</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP01</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 01 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #1</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L01</a>
               </div>
@@ -876,10 +537,9 @@
             <div class="week-label">Week 2 <span class="week-meyer">Meyer Ch. 2</span></div>
             <div>
               <div class="week-title">AC Signals, Oscilloscope &amp; Function Generator Operation</div>
-              <div class="week-lab-line">Lab 02: Oscilloscope and Signal Generator Operation</div>
+              <a class="week-lab-line" href="#lab-02">Lab 02: Oscilloscope and Signal Generator Operation</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP02</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 02 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #2</a>
               </div>
             </div>
@@ -890,10 +550,9 @@
             <div class="week-label">Week 3 <span class="week-meyer">Meyer Ch. 3</span></div>
             <div>
               <div class="week-title">Capacitors, Inductors &amp; RC/RL Time Domain Response</div>
-              <div class="week-lab-line">Lab 03: RC and RL Circuits — Time Domain Response</div>
+              <a class="week-lab-line" href="#lab-03">Lab 03: RC and RL Circuits: Time Domain Response</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP03</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 03 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #3</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L03</a>
               </div>
@@ -905,10 +564,9 @@
             <div class="week-label">Week 4 <span class="week-meyer">Meyer Ch. 4</span></div>
             <div>
               <div class="week-title">Complex Impedance, Bode Plots, Passive Filters &amp; RLC Resonance</div>
-              <div class="week-lab-line">Lab 04: RC, RL, and RLC Circuits — Frequency Domain Response</div>
+              <a class="week-lab-line" href="#lab-04">Lab 04: RC, RL, and RLC Circuits: Frequency Domain Response</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP04</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 04 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #4</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L04 (Bode Plot)</a>
               </div>
@@ -932,10 +590,9 @@
             <div class="week-label">Week 5 <span class="week-meyer">Meyer Ch. 5</span></div>
             <div>
               <div class="week-title">Semiconductors, Diodes, Rectification &amp; Voltage Regulation</div>
-              <div class="week-lab-line">Lab 05: AC to DC Conversion and Power Supplies</div>
+              <a class="week-lab-line" href="#lab-05">Lab 05: AC-to-DC Conversion and Power Supplies</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP05</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 05 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #5</a>
               </div>
             </div>
@@ -946,10 +603,9 @@
             <div class="week-label">Week 6 <span class="week-meyer">Meyer Ch. 6</span></div>
             <div>
               <div class="week-title">Bipolar Junction Transistors (BJTs), Biasing &amp; Emitter Followers</div>
-              <div class="week-lab-line">Lab 06: Bipolar Junction Transistors — Emitter Followers</div>
+              <a class="week-lab-line" href="#lab-07">Lab 07: Bipolar Junction Transistors: Emitter Followers</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP06</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 06 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #6</a>
               </div>
             </div>
@@ -960,10 +616,9 @@
             <div class="week-label">Week 7 <span class="week-meyer">Meyer Ch. 7</span></div>
             <div>
               <div class="week-title">BJT Common-Emitter Inverting Amplifiers &amp; Small-Signal Gain</div>
-              <div class="week-lab-line">Lab 07: Bipolar Junction Transistors — Inverting Amplifiers</div>
+              <a class="week-lab-line" href="#lab-08">Lab 08: Bipolar Junction Transistors: Inverting Amplifiers</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP07</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 07 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #7</a>
               </div>
             </div>
@@ -999,10 +654,9 @@
             <div class="week-label">Week 9 <span class="week-meyer">Meyer Ch. 8</span></div>
             <div>
               <div class="week-title">Introduction to Operational Amplifiers &amp; Negative Feedback</div>
-              <div class="week-lab-line">Lab 08: Introduction to Operational Amplifiers</div>
+              <a class="week-lab-line" href="#lab-09">Lab 09: Introduction to Operational Amplifiers</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP09</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 08 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #8</a>
               </div>
             </div>
@@ -1013,10 +667,9 @@
             <div class="week-label">Week 10 <span class="week-meyer">Meyer Ch. 9</span></div>
             <div>
               <div class="week-title">Op-Amps with Reactive Elements: Active Filters, Integrators &amp; Differentiators</div>
-              <div class="week-lab-line">Lab 09: Operational Amplifiers with Reactive Elements</div>
+              <a class="week-lab-line" href="#lab-10">Lab 10: Operational Amplifiers with Reactive Elements</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP10</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 09 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #9</a>
               </div>
             </div>
@@ -1027,10 +680,9 @@
             <div class="week-label">Week 11 <span class="week-meyer">Meyer Ch. 10</span></div>
             <div>
               <div class="week-title">Comparators, Positive Feedback, Schmitt Triggers &amp; Timers</div>
-              <div class="week-lab-line">Lab 10: The Transition from Analog to Digital Circuits</div>
+              <a class="week-lab-line" href="#lab-11">Lab 11: The Transition from Analog to Digital Circuits</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP11</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 10 Manual</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #10</a>
               </div>
             </div>
@@ -1041,10 +693,9 @@
             <div class="week-label">Week 12 <span class="week-meyer">Meyer Ch. 11</span></div>
             <div>
               <div class="week-title">Boolean Logic, TTL/CMOS Levels &amp; Combinational Logic Gates</div>
-              <div class="week-lab-line">Lab 11: Digital Circuits and Logic Gates</div>
+              <a class="week-lab-line" href="#lab-12a">Lab 12A: Digital Circuits and Logic Gates</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP12</a>
-                <a href="#" class="res-chip res-lab upcoming">Lab 11 Manual</a>
                 <a href="#" class="res-chip res-pdf upcoming">Final Project Survival Guide</a>
               </div>
             </div>
@@ -1067,7 +718,7 @@
             <div class="week-label">Week 13 <span class="week-meyer">Meyer Ch. 11</span></div>
             <div>
               <div class="week-title">Flip-Flops, Counters &amp; Sequential Logic</div>
-              <div class="week-lab-line">Lab 11 (Part B): Sequential Logic + Project Proposal</div>
+              <a class="week-lab-line" href="#lab-12b">Lab 12B: Sequential Logic + Project Proposal</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP13</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #11</a>
@@ -1080,7 +731,7 @@
             <div class="week-label">Week 14 <span class="week-meyer">Meyer Ch. 12</span></div>
             <div>
               <div class="week-title">Sampling &amp; Introduction to Digital Filtering</div>
-              <div class="week-lab-line">Final Project Bench Prototyping</div>
+              <a class="week-lab-line" href="#lab-project-1">Final Project Bench Prototyping</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP14</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L14</a>
@@ -1093,7 +744,7 @@
             <div class="week-label">Week 15 <span class="week-meyer">Project</span></div>
             <div>
               <div class="week-title">Noise, Grounding &amp; Technical Reporting</div>
-              <div class="week-lab-line">Final Project Testing &amp; Characterization</div>
+              <a class="week-lab-line" href="#lab-project-2">Final Project Testing &amp; Characterization</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP15</a>
                 <a href="#" class="res-chip res-pdf upcoming">G. Whitesides: Write a Paper</a>
@@ -1133,11 +784,10 @@
             <div class="week-label">Part 1 <span class="week-meyer">Architecture</span></div>
             <div>
               <div class="week-title">Rover System Architecture, Power Distribution &amp; Wiring Harness</div>
-              <div class="week-lab-line">Hardware Integration &amp; Power Bus Checkout</div>
+              <a class="week-lab-line" href="#lab-rover-1">Hardware Integration &amp; Power Bus Checkout</a>
               <div class="res-links">
                 <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener" class="res-chip res-code">NASA JPL Rover Repo ↗</a>
                 <a href="#" class="res-chip res-pdf upcoming">Overview Slides</a>
-                <a href="#" class="res-chip res-lab upcoming">Wiring &amp; Build Guide</a>
               </div>
             </div>
           </div>
@@ -1147,10 +797,9 @@
             <div class="week-label">Part 2 <span class="week-meyer">Control</span></div>
             <div>
               <div class="week-title">Motor Drivers, Encoders, Embedded Control &amp; Bench Testing</div>
-              <div class="week-lab-line">Drive Train &amp; Sensor Subsystem Verification</div>
+              <a class="week-lab-line" href="#lab-rover-2">Drive Train &amp; Sensor Subsystem Verification</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Subsystem Notes</a>
-                <a href="#" class="res-chip res-lab upcoming">Testing Checklist</a>
                 <a href="#" class="res-chip res-code upcoming">Control Code</a>
               </div>
             </div>
@@ -1173,10 +822,9 @@
             <div class="week-label">Part 1 <span class="week-meyer">Schematic</span></div>
             <div>
               <div class="week-title">Schematic Capture, Component Libraries &amp; Footprint Assignment</div>
-              <div class="week-lab-line">Altium Workshop: First Schematic &amp; ERC Check</div>
+              <a class="week-lab-line" href="#lab-pcb-1">Altium Workshop: First Schematic &amp; ERC Check</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Altium Intro Slides</a>
-                <a href="#" class="res-chip res-lab upcoming">Schematic Guide</a>
                 <a href="#" class="res-chip res-hw upcoming">Practice Exercise</a>
               </div>
             </div>
@@ -1187,11 +835,308 @@
             <div class="week-label">Part 2 <span class="week-meyer">Layout</span></div>
             <div>
               <div class="week-title">PCB Layout, Routing, Design Rule Check (DRC) &amp; Gerber Export</div>
-              <div class="week-lab-line">Board Fabrication Package &amp; Assembly Prep</div>
+              <a class="week-lab-line" href="#lab-pcb-2">Board Fabrication Package &amp; Assembly Prep</a>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Layout &amp; DRC Notes</a>
-                <a href="#" class="res-chip res-lab upcoming">Gerber Export Checklist</a>
                 <a href="#" class="res-chip res-code upcoming">Template Project Files</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ====================================================================
+           LAB SESSIONS: all lab handouts live here. Each week above links to its lab.
+           Links open lab_manual_opt.pdf (keep it in the same folder as this file) at the right page.
+           If the manual lives elsewhere, find and replace "lab_manual_opt.pdf" with its new address.
+           ==================================================================== -->
+      <details id="labs" class="ocw-card module-card" open>
+        <summary>
+          <span class="summary-left">Lab Sessions</span>
+          <span class="module-tag">All labs in order</span>
+        </summary>
+        <div class="card-body">
+          <p class="lab-note">Labs 01–12 follow the <em>Basic Electronics: Carnegie Mellon Lab Manual</em>, edited by Curtis A. Meyer. Before your first session, read <a href="#lab-guidelines">Good Lab Practice</a>. Answer the pre-lab questions before each lab.</p>
+
+          <div class="week-row" id="lab-01">
+            <div class="week-label">Lab 01 <span class="week-meyer">Week 1</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">DC Elements and Measurements</div>
+                <div class="lab-topic">Measure I–V curves for resistors, LEDs, a Zener diode, a light bulb and a battery, then analyze an R–2R ladder.</div>
+                <div class="lab-topic">Read first: textbook sections 1.3–1.6</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=9" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=12" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-02">
+            <div class="week-label">Lab 02 <span class="week-meyer">Week 2</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Oscilloscope and Signal Generator Operation</div>
+                <div class="lab-topic">Measure waveforms, compare AC and DC coupling, and take the frequency response of the R–2R ladder.</div>
+                <div class="lab-topic">Read first: textbook sections 2.1–2.5</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=25" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=31" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-03">
+            <div class="week-label">Lab 03 <span class="week-meyer">Week 3</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">RC and RL Circuits: Time Domain Response</div>
+                <div class="lab-topic">Record step responses of RC and RL circuits and find their time constants.</div>
+                <div class="lab-topic">Read first: textbook sections 2.6–2.8</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=43" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=48" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-04">
+            <div class="week-label">Lab 04 <span class="week-meyer">Week 4</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">RC, RL, and RLC Circuits: Frequency Domain Response</div>
+                <div class="lab-topic">Make Bode and phase plots for RC, RL and RLC circuits, then design an RC band-pass filter.</div>
+                <div class="lab-topic">Read first: textbook sections 3.1–3.7</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=57" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=62" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-05">
+            <div class="week-label">Lab 05 <span class="week-meyer">Week 5</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">AC-to-DC Conversion and Power Supplies</div>
+                <div class="lab-topic">Build half-wave and full-wave rectifiers, add filtering, and test an LM7805 regulator.</div>
+                <div class="lab-topic">Read first: textbook sections 4.5–4.6</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=73" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=78" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-06">
+            <div class="week-label">Lab 06 <span class="week-meyer">Optional</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Voltage Multipliers</div>
+                <div class="lab-topic">Fit a diode I–V curve, then build a voltage clamper, a doubler and a multi-stage multiplier.</div>
+                <div class="lab-topic">Read first: textbook section 4.6</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=85" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=92" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-07">
+            <div class="week-label">Lab 07 <span class="week-meyer">Week 6</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Bipolar Junction Transistors: Emitter Followers</div>
+                <div class="lab-topic">Bias a 2N2222 transistor and test DC and AC emitter followers.</div>
+                <div class="lab-topic">Read first: textbook sections 5.1–5.3.1</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=103" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=106" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-08">
+            <div class="week-label">Lab 08 <span class="week-meyer">Week 7</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Bipolar Junction Transistors: Inverting Amplifiers</div>
+                <div class="lab-topic">Build a common-emitter amplifier, then raise its gain with a bypass capacitor.</div>
+                <div class="lab-topic">Read first: textbook sections 5.3.2–5.3.3</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=117" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=120" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-09">
+            <div class="week-label">Lab 09 <span class="week-meyer">Week 9</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Introduction to Operational Amplifiers</div>
+                <div class="lab-topic">Compare the 741 and 411 op-amps using a voltage follower and inverting amplifiers. Measure slew rate and gain limits.</div>
+                <div class="lab-topic">Read first: textbook sections 6.1–6.4</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=129" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=134" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-10">
+            <div class="week-label">Lab 10 <span class="week-meyer">Week 10</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Operational Amplifiers with Reactive Elements</div>
+                <div class="lab-topic">Design and test an integrator, a differentiator and a logarithmic amplifier.</div>
+                <div class="lab-topic">Read first: textbook sections 6.5–6.6</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=145" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=151" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-11">
+            <div class="week-label">Lab 11 <span class="week-meyer">Week 11</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">The Transition from Analog to Digital Circuits</div>
+                <div class="lab-topic">Build a summing amplifier, a 4-bit DAC, a transistor switch, a comparator and a Schmitt trigger.</div>
+                <div class="lab-topic">Read first: textbook sections 6.3.5, 6.8 and 7.1–7.3</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=159" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=165" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-12a">
+            <div class="week-label">Lab 12A <span class="week-meyer">Week 12</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Digital Circuits and Logic Gates</div>
+                <div class="lab-topic">Verify truth tables for NAND (7400) and NOR (7402) gates using LEDs.</div>
+                <div class="lab-topic">Read first: textbook sections 7.4–7.8</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=175" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
+                <a href="lab_manual_opt.pdf#page=184" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-12b">
+            <div class="week-label">Lab 12B <span class="week-meyer">Week 13</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Sequential Logic + Project Proposal</div>
+                <div class="lab-topic">Build an RS flip-flop, switch debouncer, 555 clock, binary counter and shift register.</div>
+                <div class="lab-topic">Read first: textbook sections 7.4–7.8</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=187" target="_blank" rel="noopener" class="res-chip res-lab">Lab 12, Part B</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-project-1">
+            <div class="week-label">Project <span class="week-meyer">Week 14</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Final Project Bench Prototyping</div>
+                <div class="lab-topic">Sampling &amp; Introduction to Digital Filtering</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-project-2">
+            <div class="week-label">Project <span class="week-meyer">Week 15</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Final Project Testing &amp; Characterization</div>
+                <div class="lab-topic">Noise, Grounding &amp; Technical Reporting</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-rover-1">
+            <div class="week-label">Rover 1 <span class="week-meyer">Module 5, Part 1</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Hardware Integration &amp; Power Bus Checkout</div>
+                <div class="lab-topic">Rover System Architecture, Power Distribution &amp; Wiring Harness</div>
+              </div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-lab upcoming">Wiring &amp; Build Guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-rover-2">
+            <div class="week-label">Rover 2 <span class="week-meyer">Module 5, Part 2</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Drive Train &amp; Sensor Subsystem Verification</div>
+                <div class="lab-topic">Motor Drivers, Encoders, Embedded Control &amp; Bench Testing</div>
+              </div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-lab upcoming">Testing Checklist</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-pcb-1">
+            <div class="week-label">PCB 1 <span class="week-meyer">Module 6, Part 1</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Altium Workshop: First Schematic &amp; ERC Check</div>
+                <div class="lab-topic">Schematic Capture, Component Libraries &amp; Footprint Assignment</div>
+              </div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-lab upcoming">Schematic Guide</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-pcb-2">
+            <div class="week-label">PCB 2 <span class="week-meyer">Module 6, Part 2</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Board Fabrication Package &amp; Assembly Prep</div>
+                <div class="lab-topic">PCB Layout, Routing, Design Rule Check (DRC) &amp; Gerber Export</div>
+              </div>
+              <div class="res-links">
+                <a href="#" class="res-chip res-lab upcoming">Gerber Export Checklist</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-reference">
+            <div class="week-label">Reference <span class="week-meyer">Appendices</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Wiring, Components, Curve Fitting and Lab Reports</div>
+                <div class="lab-topic">Read Appendix A before the first lab.</div>
+              </div>
+              <div class="res-links">
+                <a href="lab_manual_opt.pdf#page=195" target="_blank" rel="noopener" class="res-chip res-pdf">A: Proto-Board</a>
+                <a href="lab_manual_opt.pdf#page=199" target="_blank" rel="noopener" class="res-chip res-pdf">B: Component Labels</a>
+                <a href="lab_manual_opt.pdf#page=213" target="_blank" rel="noopener" class="res-chip res-pdf">C: Curve Fitting in Excel</a>
+                <a href="lab_manual_opt.pdf#page=223" target="_blank" rel="noopener" class="res-chip res-pdf">D: Lab Reports &amp; Rubrics</a>
+                <a href="lab_manual_opt.pdf#page=229" target="_blank" rel="noopener" class="res-chip res-pdf">E: Sample Report</a>
               </div>
             </div>
           </div>
@@ -1258,12 +1203,13 @@
         <div class="sidebar-card-header">On This Page</div>
         <div class="sidebar-body">
           <ul class="quick-jump-list">
-            <li><a href="#module-1"><span class="qj-num">Module 1</span> DC &amp; Passive Filters</a></li>
-            <li><a href="#module-2"><span class="qj-num">Module 2</span> Diodes &amp; BJT Circuits</a></li>
-            <li><a href="#module-3"><span class="qj-num">Module 3</span> Op-Amps &amp; Analog–Digital</a></li>
-            <li><a href="#module-4"><span class="qj-num">Module 4</span> Sequential Logic &amp; Project</a></li>
-            <li><a href="#module-rover"><span class="qj-num">Module 5</span> JPL Open Source Rover</a></li>
-            <li><a href="#module-altium"><span class="qj-num">Module 6</span> PCB Design with Altium</a></li>
+            <li><a href="#module-1"><span class="qj-num" aria-label="Module 1">1</span> DC &amp; Passive Filters</a></li>
+            <li><a href="#module-2"><span class="qj-num" aria-label="Module 2">2</span> Diodes &amp; BJT Circuits</a></li>
+            <li><a href="#module-3"><span class="qj-num" aria-label="Module 3">3</span> Op-Amps &amp; Analog–Digital</a></li>
+            <li><a href="#module-4"><span class="qj-num" aria-label="Module 4">4</span> Sequential Logic &amp; Project</a></li>
+            <li><a href="#module-rover"><span class="qj-num" aria-label="Module 5">5</span> JPL Open Source Rover</a></li>
+            <li><a href="#module-altium"><span class="qj-num" aria-label="Module 6">6</span> PCB Design with Altium</a></li>
+            <li><a href="#labs"><span class="qj-num" aria-hidden="true">L</span> All Lab Sessions</a></li>
           </ul>
           <div class="qj-sublinks">
             <a href="#lab-guidelines">Lab Guidelines</a>
@@ -1302,9 +1248,9 @@
         </div>
       </details>
 
-      <!-- Card 3: Bench & Course Tools (Always-Available Student Links) -->
-      <div id="useful-links" class="sidebar-card">
-        <div class="sidebar-card-header">Bench &amp; Course Tools</div>
+      <!-- Card 3: Collapsible Bench & Course Tools (remove "open" to start folded) -->
+      <details id="useful-links" class="sidebar-card" open>
+        <summary class="sidebar-card-header">Bench &amp; Course Tools</summary>
         <div class="sidebar-body">
 
           <!-- EDIT: Bench Calculators & Component Lookup -->
@@ -1349,7 +1295,7 @@
           </ul>
 
         </div>
-      </div>
+      </details>
 
     </aside>
 
@@ -1365,7 +1311,7 @@
     </div>
   </footer>
 
-  <!-- Tiny 20-line helper for the Quick Filter & Expand/Collapse All buttons -->
+  <!-- Small helper: Quick Filter, Expand/Collapse All, and current-module highlight -->
   <script>
     (function () {
       const input = document.getElementById("week-filter");
@@ -1395,18 +1341,64 @@
         allCards.forEach(function (c) { c.open = false; });
       });
 
-      // Auto-open target <details> card when clicking anchor links or opening a #hash URL
-      function openHashTarget(hash) {
-        const id = (hash || "").replace(/^#/, "");
+      // Links inside the page: open the target card, scroll to it, highlight it
+      function openTarget(id) {
         const target = id && document.getElementById(id);
-        if (target && target.tagName === "DETAILS") target.open = true;
+        if (!target) return null;
+        const card = target.closest("details");
+        if (card) card.open = true;
+        // Course Info also opens the Course Description card beside it
+        if (id === "course-info") document.getElementById("description").open = true;
+        // If the filter is hiding the target, clear the filter
+        if (target.closest("[hidden]")) {
+          input.value = "";
+          input.dispatchEvent(new Event("input"));
+        }
+        return target;
       }
-      openHashTarget(window.location.hash);
+      function jumpTo(id) {
+        const target = openTarget(id);
+        if (!target) return false;
+        target.scrollIntoView();
+        if (target !== document.body) {
+          target.classList.remove("flash");
+          void target.offsetWidth;   // restart the animation
+          target.classList.add("flash");
+        }
+        return true;
+      }
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-        link.addEventListener("click", function () {
-          openHashTarget(link.getAttribute("href"));
+        link.addEventListener("click", function (e) {
+          const hash = link.getAttribute("href");
+          if (!jumpTo(hash.slice(1))) return;
+          e.preventDefault();
+          try { history.pushState(null, "", hash); } catch (err) { /* some previews block this */ }
         });
       });
+      if (location.hash) jumpTo(location.hash.slice(1));
+
+      // Fill in the sidebar pill for the module currently on screen
+      const pills = [...document.querySelectorAll(".quick-jump-list a")];
+      function setCurrent(pill) {
+        pills.forEach(function (p) {
+          if (p === pill) p.setAttribute("aria-current", "true");
+          else p.removeAttribute("aria-current");
+        });
+      }
+      function updateCurrent() {
+        const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+        // Near the bottom of a long page, look lower so the last cards can be picked
+        const isLong = document.documentElement.scrollHeight > innerHeight * 2;
+        const line = 160 + (isLong ? Math.max(0, innerHeight * 0.7 - left) : 0);
+        let current = pills[0];
+        pills.forEach(function (p) {
+          const card = document.querySelector(p.getAttribute("href"));
+          if (card && !card.hidden && card.getBoundingClientRect().top <= line) current = p;
+        });
+        setCurrent(current);
+      }
+      addEventListener("scroll", updateCurrent, { passive: true });
+      updateCurrent();
     })();
   </script>
 </body>
