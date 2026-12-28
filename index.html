@@ -360,6 +360,8 @@
     .quick-jump-list a:hover { background: var(--hover); text-decoration: none; }
     .quick-jump-list a[aria-current] { background: var(--select); color: var(--on-select); }
     .qj-num { font-weight: 500; white-space: nowrap; width: 1.35rem; flex-shrink: 0; }
+    /* Star drawn as a shape so it lines up with the numbers above it */
+    .qj-star { display: block; width: 14px; height: 14px; margin: -2px 0 0 -3px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
     .qj-sublinks { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.85rem; font-size: 0.82rem; }
     .qj-sublinks a, .info-row a { text-decoration: underline; text-underline-offset: 3px; }
     .hero-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: var(--stroke) solid var(--line); border-radius: 8px; margin-bottom: 0.8rem; }
@@ -1209,7 +1211,7 @@
             <li><a href="#module-4"><span class="qj-num" aria-label="Module 4">4</span> Sequential Logic &amp; Project</a></li>
             <li><a href="#module-rover"><span class="qj-num" aria-label="Module 5">5</span> JPL Open Source Rover</a></li>
             <li><a href="#module-altium"><span class="qj-num" aria-label="Module 6">6</span> PCB Design with Altium</a></li>
-            <li><a href="#labs"><span class="qj-num" aria-hidden="true">&#10023;</span> Lab Sessions</a></li>
+            <li><a href="#labs"><span class="qj-num" aria-hidden="true"><svg class="qj-star" viewBox="0 0 24 24"><path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z"/></svg></span> Lab Sessions</a></li>
           </ul>
           <div class="qj-sublinks">
             <a href="#lab-guidelines">Lab Guidelines</a>
