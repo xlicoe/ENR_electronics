@@ -259,6 +259,12 @@
     .week-title { font-weight: 500; font-size: 0.98rem; line-height: 1.4; }
     .week-lab-line { display: inline-block; font-size: 0.86rem; color: var(--accent-text); margin-top: 0.2rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
+    /* What each lecture covers, under the week title (also used for project due dates) */
+    .week-plan { margin: 0.55rem 0 0; font-size: 0.84rem; line-height: 1.45; }
+    .week-plan > div { display: grid; grid-template-columns: 8.2rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.12rem 0; }
+    .week-plan dt { color: var(--muted); }
+    .week-plan dd { margin: 0; }
+
     /* Lab Sessions card */
     .lab-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
     .lab-item > div:first-child { flex: 1 1 320px; }
@@ -325,6 +331,7 @@
 
     /* Milestones (Midterm / Project / Final) */
     .milestone { display: inline-block; margin-top: 0.65rem; padding: 0.3rem 0.8rem; font-size: 0.82rem; font-weight: 500; border-radius: 6px; background: var(--line); color: var(--white); }
+    .milestone-row { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
     .milestone.milestone-gold { background: var(--accent); color: var(--on-select); }
 
     /* ======================================================================
@@ -414,6 +421,8 @@
       .week-row > * { padding: 0 1rem 1rem; }
       .week-label { border-right: 0; padding: 0.85rem 1rem 0.2rem; }
       .week-meyer { display: inline; margin-left: 0.5rem; }
+      .week-plan > div { grid-template-columns: minmax(0, 1fr); padding: 0.2rem 0; }
+      .week-plan.week-dues > div { grid-template-columns: 4.5rem minmax(0, 1fr); }
       .practice-grid { grid-template-columns: minmax(0, 1fr); }
       .practice-box + .practice-box { border-left: 0; border-top: 3px solid var(--line); }
       .module-tag { display: none; }
@@ -490,7 +499,8 @@
           </p>
           <p>
             The schedule and weekly lab progression roughly follow Curtis A. Meyer's <em>Basic Electronics</em> textbook and
-            laboratory manual. This course site is a work in progress, please check this page regularly for updates.
+            laboratory manual. Students also design two circuit boards in Altium, and work in two teams to build control
+            boards for the NASA JPL Open Source Rover. This course site is a work in progress, please check this page regularly for updates.
           </p>
         </div>
       </details>
@@ -511,7 +521,7 @@
       <details id="module-1" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 1: DC Foundations, Test Instruments &amp; Passive Filters</span>
-          <span class="module-tag">Meyer Ch. 1 – 4</span>
+          <span class="module-tag">Meyer Ch. 1 – 3</span>
         </summary>
         <div class="card-body">
           <!-- Optional Colab Tip (uncomment if needed)
@@ -521,11 +531,17 @@
           -->
 
           <!-- Week 1 -->
-          <div class="week-row">
-            <div class="week-label">Week 1 <span class="week-meyer">Meyer Ch. 1</span></div>
+          <div class="week-row" id="week-1">
+            <div class="week-label">Week 1 <span class="week-meyer">Meyer 1.2 – 1.7</span></div>
             <div>
-              <div class="week-title">DC Circuits, Ohm's &amp; Kirchhoff's Laws, Thévenin Equivalents</div>
+              <div class="week-title">DC Circuits: Lumped Circuit Abstraction, Ohm's &amp; Kirchhoff's Laws, Thévenin Equivalents</div>
               <a class="week-lab-line" href="#lab-01">Lab 01: DC Elements and Measurements</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Lumped circuit abstraction; charge, current and voltage; Ohm’s and Kirchhoff’s laws; power</dd></div>
+                <div><dt>Lecture 2</dt><dd>Thévenin and Norton equivalents; voltage dividers; output sag</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Reading the schematic; the power LEDs and R6–R10</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>What a board is made of: copper, solder mask, silkscreen. Get a license</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP01</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #1</a>
@@ -535,11 +551,17 @@
           </div>
 
           <!-- Week 2 -->
-          <div class="week-row">
-            <div class="week-label">Week 2 <span class="week-meyer">Meyer Ch. 2</span></div>
+          <div class="week-row" id="week-2">
+            <div class="week-label">Week 2 <span class="week-meyer">Meyer 2.1 – 2.5</span></div>
             <div>
               <div class="week-title">AC Signals, Oscilloscope &amp; Function Generator Operation</div>
               <a class="week-lab-line" href="#lab-02">Lab 02: Oscilloscope and Signal Generator Operation</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Complex notation; amplitude, RMS and AC power</dd></div>
+                <div><dt>Lecture 2</dt><dd>Gain, decibels and Bode plots</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Test pins J20 and the serial signal</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Tour of Altium: projects, layers, units, grid</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP02</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #2</a>
@@ -548,29 +570,47 @@
           </div>
 
           <!-- Week 3 -->
-          <div class="week-row">
-            <div class="week-label">Week 3 <span class="week-meyer">Meyer Ch. 3</span></div>
+          <div class="week-row" id="week-3">
+            <div class="week-label">Week 3 <span class="week-meyer">Meyer 2.6 – 2.8</span></div>
             <div>
               <div class="week-title">Capacitors, Inductors &amp; RC/RL Time Domain Response</div>
               <a class="week-lab-line" href="#lab-03">Lab 03: RC and RL Circuits: Time Domain Response</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Capacitors and inductors; impedance</dd></div>
+                <div><dt>Lecture 2</dt><dd>RC and RL step response; time constants; Fourier ideas</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>The data LED: D8, C33, R16 and Q2</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Coaster project starts: square outline with rounded corners</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP03</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #3</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L03</a>
               </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster: outline due</span>
+              </div>
             </div>
           </div>
 
           <!-- Week 4 -->
-          <div class="week-row">
-            <div class="week-label">Week 4 <span class="week-meyer">Meyer Ch. 4</span></div>
+          <div class="week-row" id="week-4">
+            <div class="week-label">Week 4 <span class="week-meyer">Meyer 3.1 – 3.7</span></div>
             <div>
               <div class="week-title">Complex Impedance, Bode Plots, Passive Filters &amp; RLC Resonance</div>
               <a class="week-lab-line" href="#lab-04">Lab 04: RC, RL, and RLC Circuits: Frequency Domain Response</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Impedance matching; low-pass and high-pass filters</dd></div>
+                <div><dt>Lecture 2</dt><dd>Integrating and differentiating circuits; RLC resonance; driving loads</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Encoder noise filters, such as C2 and C4</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Importing artwork; copper and mask openings</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP04</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #4</a>
                 <a href="#" class="res-chip res-code upcoming">Colab L04 (Bode Plot)</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster: first artwork due</span>
               </div>
             </div>
           </div>
@@ -583,59 +623,95 @@
       <details id="module-2" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 2: Diodes, Power Supplies &amp; BJT Circuits</span>
-          <span class="module-tag">Meyer Ch. 5 – 7</span>
+          <span class="module-tag">Meyer Ch. 4 – 5</span>
         </summary>
         <div class="card-body">
 
           <!-- Week 5 -->
-          <div class="week-row">
-            <div class="week-label">Week 5 <span class="week-meyer">Meyer Ch. 5</span></div>
+          <div class="week-row" id="week-5">
+            <div class="week-label">Week 5 <span class="week-meyer">Meyer 4.1 – 4.6</span></div>
             <div>
               <div class="week-title">Semiconductors, Diodes, Rectification &amp; Voltage Regulation</div>
               <a class="week-lab-line" href="#lab-05">Lab 05: AC-to-DC Conversion and Power Supplies</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Semiconductors; the pn junction; diode curves and Zener diodes</dd></div>
+                <div><dt>Lecture 2</dt><dd>Rectifiers, filter capacitors, ripple and voltage regulators</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>From battery to 12, 5 and 3.3 V: F1, D1, U3, U4 and U7</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Using layers as colors; board finishes</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP05</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #5</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster: 3D screenshot due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 6 -->
-          <div class="week-row">
-            <div class="week-label">Week 6 <span class="week-meyer">Meyer Ch. 6</span></div>
+          <div class="week-row" id="week-6">
+            <div class="week-label">Week 6 <span class="week-meyer">Meyer 5.1 – 5.3.1</span></div>
             <div>
               <div class="week-title">Bipolar Junction Transistors (BJTs), Biasing &amp; Emitter Followers</div>
               <a class="week-lab-line" href="#lab-07">Lab 07: Bipolar Junction Transistors: Emitter Followers</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>How a bipolar transistor works; current gain; operating regions</dd></div>
+                <div><dt>Lecture 2</dt><dd>Biasing; the emitter follower; input and output resistance</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>The alert light: Q1 as a switch</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Design rule check; fabrication files</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP06</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #6</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster: complete draft due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 7 -->
-          <div class="week-row">
-            <div class="week-label">Week 7 <span class="week-meyer">Meyer Ch. 7</span></div>
+          <div class="week-row" id="week-7">
+            <div class="week-label">Week 7 <span class="week-meyer">Meyer 5.3.2 – 5.3.3</span></div>
             <div>
               <div class="week-title">BJT Common-Emitter Inverting Amplifiers &amp; Small-Signal Gain</div>
               <a class="week-lab-line" href="#lab-08">Lab 08: Bipolar Junction Transistors: Inverting Amplifiers</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>The common-emitter amplifier: bias and gain</dd></div>
+                <div><dt>Lecture 2</dt><dd>Small-signal gain; bypass capacitors; high-gain amplifiers</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Amplifier or switch: heat in Q1</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Coaster peer review</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP07</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #7</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster: two peer review forms due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 8 -->
-          <div class="week-row">
+          <div class="week-row" id="week-8">
             <div class="week-label">Week 8 <span class="week-meyer">Review</span></div>
             <div>
-              <div class="week-title">Recap, Bench Practical &amp; Midterm Exam</div>
+              <div class="week-title">Recap, Midterm Exam &amp; PCB Studio</div>
+              <a class="week-lab-line" href="#lab-pcb-studio">PCB Studio: Submit and Solder</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Review of weeks 1–7</dd></div>
+                <div><dt>Lecture 2</dt><dd>Midterm exam</dd></div>
+                <div><dt>PCB</dt><dd>Coaster critique and final fixes</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Midterm Survival Guide</a>
                 <a href="#" class="res-chip res-pdf upcoming">Midterm Key</a>
               </div>
-              <div class="milestone">MIDTERM EXAM</div>
+              <div class="milestone-row">
+                <span class="milestone">MIDTERM EXAM</span>
+                <span class="milestone milestone-gold">Coaster: final files due</span>
+              </div>
             </div>
           </div>
         </div>
@@ -646,59 +722,95 @@
            ==================================================================== -->
       <details id="module-3" class="ocw-card module-card" open>
         <summary>
-          <span class="summary-left">Module 3: Operational Amplifiers &amp; Analog-to-Digital</span>
-          <span class="module-tag">Meyer Ch. 8 – 11</span>
+          <span class="summary-left">Module 3: Operational Amplifiers, MOSFETs &amp; Motor Drive</span>
+          <span class="module-tag">Meyer Ch. 5 – 7</span>
         </summary>
         <div class="card-body">
 
           <!-- Week 9 -->
-          <div class="week-row">
-            <div class="week-label">Week 9 <span class="week-meyer">Meyer Ch. 8</span></div>
+          <div class="week-row" id="week-9">
+            <div class="week-label">Week 9 <span class="week-meyer">Meyer 6.1 – 6.4</span></div>
             <div>
               <div class="week-title">Introduction to Operational Amplifiers &amp; Negative Feedback</div>
               <a class="week-lab-line" href="#lab-09">Lab 09: Introduction to Operational Amplifiers</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Negative feedback; op-amp rules; follower and inverting amplifier</dd></div>
+                <div><dt>Lecture 2</dt><dd>Non-inverting and differential amplifiers; gain–bandwidth, slew rate and offset</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>The current sensor U1 and its 2 mΩ resistor</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Carrier board project starts: drawing a schematic</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP09</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #8</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Carrier board: LED block due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 10 -->
-          <div class="week-row">
-            <div class="week-label">Week 10 <span class="week-meyer">Meyer Ch. 9</span></div>
+          <div class="week-row" id="week-10">
+            <div class="week-label">Week 10 <span class="week-meyer">Meyer 6.5 – 6.6</span></div>
             <div>
               <div class="week-title">Op-Amps with Reactive Elements: Active Filters, Integrators &amp; Differentiators</div>
               <a class="week-lab-line" href="#lab-10">Lab 10: Operational Amplifiers with Reactive Elements</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Op-amp integrators and differentiators</dd></div>
+                <div><dt>Lecture 2</dt><dd>Active filters; logarithmic amplifiers</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>How the motor controllers hold a speed</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Choosing parts and footprints</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP10</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #9</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Carrier board: all blocks and footprints due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 11 -->
-          <div class="week-row">
-            <div class="week-label">Week 11 <span class="week-meyer">Meyer Ch. 10</span></div>
+          <div class="week-row" id="week-11">
+            <div class="week-label">Week 11 <span class="week-meyer">Meyer 6.8, 6.3.5, 7.3, 7.5, 7.11.2</span></div>
             <div>
-              <div class="week-title">Comparators, Positive Feedback, Schmitt Triggers &amp; Timers</div>
+              <div class="week-title">Comparators, Positive Feedback, Schmitt Triggers &amp; Digital-to-Analog Conversion</div>
               <a class="week-lab-line" href="#lab-11">Lab 11: The Transition from Analog to Digital Circuits</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Comparators; positive feedback; Schmitt triggers</dd></div>
+                <div><dt>Lecture 2</dt><dd>The adder circuit; transistor as a switch; digital-to-analog conversion</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Logic gates and the emergency-stop lines</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Homework only: electrical rule check</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP11</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #10</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Carrier board: schematic due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 12 -->
-          <div class="week-row">
-            <div class="week-label">Week 12 <span class="week-meyer">Meyer Ch. 11</span></div>
+          <div class="week-row" id="week-12">
+            <div class="week-label">Week 12 <span class="week-meyer">Meyer 5.5.2, 4.6.9</span></div>
             <div>
-              <div class="week-title">Boolean Logic, TTL/CMOS Levels &amp; Combinational Logic Gates</div>
-              <a class="week-lab-line" href="#lab-12a">Lab 12A: Digital Circuits and Logic Gates</a>
+              <div class="week-title">MOSFET Switches, Inductive Kick, PWM &amp; H-Bridges</div>
+              <a class="week-lab-line" href="#lab-06b">Lab 06B: MOSFET Switches and Motor Drive</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>MOSFETs as switches; on-resistance and gate drive</dd></div>
+                <div><dt>Lecture 2</dt><dd>Inductive kick and flyback diodes; PWM; H-bridges</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Motor controllers RC1–RC3; current returning through D1</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Placement; trace width for motor current</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP12</a>
-                <a href="#" class="res-chip res-pdf upcoming">Final Project Survival Guide</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Coaster awards</span>
+                <span class="milestone milestone-gold">Carrier board: parts placement due</span>
               </div>
             </div>
           </div>
@@ -706,21 +818,28 @@
       </details>
 
       <!-- ====================================================================
-           MODULE 4 (Weeks 13–16)
+           MODULE 4 (Weeks 13–15)
            ==================================================================== -->
       <details id="module-4" class="ocw-card module-card" open>
         <summary>
-          <span class="summary-left">Module 4: Sequential Logic, Digital Filtering &amp; Final Project</span>
-          <span class="module-tag">Meyer Ch. 11 – 12</span>
+          <span class="summary-left">Module 4: Circuit Boards &amp; Rover Assembly</span>
+          <span class="module-tag">Two teams, two rover boards</span>
         </summary>
         <div class="card-body">
 
           <!-- Week 13 -->
-          <div class="week-row">
-            <div class="week-label">Week 13 <span class="week-meyer">Meyer Ch. 11</span></div>
+          <div class="week-row" id="week-13">
+            <div class="week-label">Week 13 <span class="week-meyer">Meyer 6.9</span></div>
             <div>
-              <div class="week-title">Flip-Flops, Counters &amp; Sequential Logic</div>
-              <a class="week-lab-line" href="#lab-12b">Lab 12B: Sequential Logic + Project Proposal</a>
+              <div class="week-title">Data Sheets, How Boards Are Made, Noise &amp; Safe Power-Up</div>
+              <a class="week-lab-line" href="#lab-13">Before lab, with your team: Lab 13, Parts 1, 2 and 5</a><br>
+              <a class="week-lab-line" href="#lab-rover-1">Rover Assembly 1: Power Section</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Data sheets and parts lists; how boards are made: layers and design rules</dd></div>
+                <div><dt>Lecture 2</dt><dd>Noise and grounding; soldering, inspection and safe power-up</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>The motor and brain boards; assembly order; first power-up</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Routing and ground copper</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP13</a>
                 <a href="#" class="res-chip res-hw upcoming">Assignment #11</a>
@@ -729,42 +848,45 @@
           </div>
 
           <!-- Week 14 -->
-          <div class="week-row">
-            <div class="week-label">Week 14 <span class="week-meyer">Meyer Ch. 12</span></div>
+          <div class="week-row" id="week-14">
+            <div class="week-label">Week 14 <span class="week-meyer">Assembly</span></div>
             <div>
-              <div class="week-title">Sampling &amp; Introduction to Digital Filtering</div>
-              <a class="week-lab-line" href="#lab-project-1">Final Project Bench Prototyping</a>
+              <div class="week-title">Fault Finding, Connectors &amp; Wiring</div>
+              <a class="week-lab-line" href="#lab-rover-2">Rover Assembly 2: Signals and Brain Board</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Fault finding: from symptom to cause</dd></div>
+                <div><dt>Lecture 2</dt><dd>Connectors, wiring and strain relief</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Servo supply and driver U2; the finished signal path</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Layout review; design rule check; fabrication files</dd></div>
+              </dl>
               <div class="res-links">
                 <a href="#" class="res-chip res-pdf upcoming">Slides EP14</a>
-                <a href="#" class="res-chip res-code upcoming">Colab L14</a>
+                <a href="#" class="res-chip res-pdf upcoming">G. Whitesides: Write a Paper</a>
+              </div>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Carrier board: layout draft, partner review and rule check report due</span>
               </div>
             </div>
           </div>
 
           <!-- Week 15 -->
-          <div class="week-row">
-            <div class="week-label">Week 15 <span class="week-meyer">Project</span></div>
+          <div class="week-row" id="week-15">
+            <div class="week-label">Week 15 <span class="week-meyer">Wrap-Up</span></div>
             <div>
-              <div class="week-title">Noise, Grounding &amp; Technical Reporting</div>
-              <a class="week-lab-line" href="#lab-project-2">Final Project Testing &amp; Characterization</a>
+              <div class="week-title">Rover Bring-Up, Course Review &amp; Carrier Board Design Reviews</div>
+              <a class="week-lab-line" href="#lab-rover-3">Rover Assembly 3: Bring-Up</a>
+              <dl class="week-plan">
+                <div><dt>Lecture 1</dt><dd>Whole-rover walk-through: power, signals and stops</dd></div>
+                <div><dt>Lecture 2</dt><dd>Course review</dd></div>
+                <div><dt>Lecture 3: Rover</dt><dd>Follow one command from the computer to a wheel</dd></div>
+                <div><dt>Lecture 3: PCB</dt><dd>Carrier board design reviews</dd></div>
+              </dl>
               <div class="res-links">
-                <a href="#" class="res-chip res-pdf upcoming">Slides EP15</a>
-                <a href="#" class="res-chip res-pdf upcoming">G. Whitesides: Write a Paper</a>
+                <a href="#" class="res-chip res-pdf upcoming">Design Review Schedule</a>
               </div>
-            </div>
-          </div>
-
-          <!-- Week 16 -->
-          <div class="week-row">
-            <div class="week-label">Week 16 <span class="week-meyer">Wrap-Up</span></div>
-            <div>
-              <div class="week-title">Final Project Demos &amp; Presentations</div>
-              <div class="res-links">
-                <a href="#" class="res-chip res-pdf upcoming">Presentation Schedule</a>
-              </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                <span class="milestone milestone-gold">Final Project Presentation</span>
-                <span class="milestone">Final Exam (Optional, Week 17)</span>
+              <div class="milestone-row">
+                <span class="milestone milestone-gold">Carrier board: final board due</span>
+                <span class="milestone">Final Exam (Optional, May 3–6)</span>
               </div>
             </div>
           </div>
@@ -777,32 +899,55 @@
       <details id="module-rover" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 5: JPL Open Source Rover</span>
-          <span class="module-tag">Applied Robotics</span>
+          <span class="module-tag">All semester</span>
         </summary>
         <div class="card-body">
+          <p class="lab-note">Each week you study one circuit from the rover’s control boards, in lecture and in lab. In weeks 13–15 the class works as two teams, and each team builds a complete set of rover boards from bare boards and parts.</p>
 
-          <!-- Rover Part 1 -->
           <div class="week-row">
-            <div class="week-label">Part 1 <span class="week-meyer">Architecture</span></div>
+            <div class="week-label">Weeks 1–12 <span class="week-meyer">One circuit a week</span></div>
             <div>
-              <div class="week-title">Rover System Architecture, Power Distribution &amp; Wiring Harness</div>
-              <a class="week-lab-line" href="#lab-rover-1">Hardware Integration &amp; Power Bus Checkout</a>
+              <div class="week-title">From the Schematic to the Real Board</div>
+              <div class="lab-topic">Lecture 3 covers one rover circuit each week, and the rover section in each weekly lab handout is required. Before the week 13 lab, your team sorts its parts for assembly.</div>
               <div class="res-links">
                 <a href="https://github.com/nasa-jpl/open-source-rover" target="_blank" rel="noopener" class="res-chip res-code">NASA JPL Rover Repo ↗</a>
-                <a href="#" class="res-chip res-pdf upcoming">Overview Slides</a>
+                <a href="https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/pcb/control_board/documentation/schematics.pdf" target="_blank" rel="noopener" class="res-chip res-pdf">Rover Board Schematic ↗</a>
               </div>
             </div>
           </div>
 
-          <!-- Rover Part 2 -->
           <div class="week-row">
-            <div class="week-label">Part 2 <span class="week-meyer">Control</span></div>
+            <div class="week-label">Week 13 <span class="week-meyer">Assembly 1</span></div>
             <div>
-              <div class="week-title">Motor Drivers, Encoders, Embedded Control &amp; Bench Testing</div>
-              <a class="week-lab-line" href="#lab-rover-2">Drive Train &amp; Sensor Subsystem Verification</a>
+              <div class="week-title">Power Section</div>
+              <a class="week-lab-line" href="#lab-rover-1">Rover Assembly 1</a>
+              <div class="lab-topic">Build the battery input, regulators and alert light. Test each supply before you build the next stage.</div>
               <div class="res-links">
-                <a href="#" class="res-chip res-pdf upcoming">Subsystem Notes</a>
-                <a href="#" class="res-chip res-code upcoming">Control Code</a>
+                <a href="labs/rover-assembly-1.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 1 Handout</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-label">Week 14 <span class="week-meyer">Assembly 2</span></div>
+            <div>
+              <div class="week-title">Signals and Brain Board</div>
+              <a class="week-lab-line" href="#lab-rover-2">Rover Assembly 2</a>
+              <div class="lab-topic">Finish the motor board and build the brain board. Inspect, check for shorts, then test with power.</div>
+              <div class="res-links">
+                <a href="labs/rover-assembly-2.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 2 Handout</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row">
+            <div class="week-label">Week 15 <span class="week-meyer">Assembly 3</span></div>
+            <div>
+              <div class="week-title">Bring-Up</div>
+              <a class="week-lab-line" href="#lab-rover-3">Rover Assembly 3</a>
+              <div class="lab-topic">Join the boards, test an emergency-stop line, turn one motor and find a hidden fault.</div>
+              <div class="res-links">
+                <a href="labs/rover-assembly-3.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 3 Handout</a>
               </div>
             </div>
           </div>
@@ -815,32 +960,59 @@
       <details id="module-altium" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Module 6: PCB Design with Altium</span>
-          <span class="module-tag">Altium Designer</span>
+          <span class="module-tag">Two design projects</span>
         </summary>
         <div class="card-body">
 
-          <!-- Altium Part 1 -->
           <div class="week-row">
-            <div class="week-label">Part 1 <span class="week-meyer">Schematic</span></div>
+            <div class="week-label">Weeks 1–2 <span class="week-meyer">Setup</span></div>
             <div>
-              <div class="week-title">Schematic Capture, Component Libraries &amp; Footprint Assignment</div>
-              <a class="week-lab-line" href="#lab-pcb-1">Altium Workshop: First Schematic &amp; ERC Check</a>
+              <div class="week-title">Get Altium Running</div>
+              <div class="lab-topic">Get a student license, then learn projects, layers, units and the grid.</div>
               <div class="res-links">
-                <a href="#" class="res-chip res-pdf upcoming">Altium Intro Slides</a>
-                <a href="#" class="res-chip res-hw upcoming">Practice Exercise</a>
+                <a href="https://www.altium.com/education/students" target="_blank" rel="noopener" class="res-chip res-code">Altium Student License ↗</a>
               </div>
             </div>
           </div>
 
-          <!-- Altium Part 2 -->
-          <div class="week-row">
-            <div class="week-label">Part 2 <span class="week-meyer">Layout</span></div>
+          <div class="week-row" id="project-coaster">
+            <div class="week-label">Weeks 3–8 <span class="week-meyer">Project 1 · 20 points</span></div>
             <div>
-              <div class="week-title">PCB Layout, Routing, Design Rule Check (DRC) &amp; Gerber Export</div>
-              <a class="week-lab-line" href="#lab-pcb-2">Board Fabrication Package &amp; Assembly Prep</a>
+              <div class="week-title">Design a Coaster</div>
+              <a class="week-lab-line" href="#lab-pcb-studio">PCB Studio, Week 8</a>
+              <div class="lab-topic">Design a 95 mm square board with rounded corners, using copper, solder mask and silkscreen as your colors. The designs are fabricated, and the best ones win prizes.</div>
+              <dl class="week-plan week-dues">
+                <div><dt>Week 3</dt><dd>Outline</dd></div>
+                <div><dt>Week 4</dt><dd>First artwork</dd></div>
+                <div><dt>Week 5</dt><dd>Screenshot of the 3D view, with all looks used</dd></div>
+                <div><dt>Week 6</dt><dd>Complete draft</dd></div>
+                <div><dt>Week 7</dt><dd>Two peer review forms</dd></div>
+                <div><dt>Week 8</dt><dd>Final files</dd></div>
+                <div><dt>Week 12</dt><dd>Awards</dd></div>
+              </dl>
               <div class="res-links">
-                <a href="#" class="res-chip res-pdf upcoming">Layout &amp; DRC Notes</a>
-                <a href="#" class="res-chip res-code upcoming">Template Project Files</a>
+                <a href="labs/coaster-brief.pdf" target="_blank" rel="noopener" class="res-chip res-hw">Coaster Brief</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="project-carrier">
+            <div class="week-label">Weeks 9–15 <span class="week-meyer">Project 2 · 30 points</span></div>
+            <div>
+              <div class="week-title">Design a Carrier Board for the Raspberry Pi Pico 2</div>
+              <div class="lab-topic">Design a working board that connects a Pico 2 to lights, buttons, a motor and sensors. You solder your own board next semester and use it in most of the digital labs.</div>
+              <dl class="week-plan week-dues">
+                <div><dt>Week 9</dt><dd>LED block drawn</dd></div>
+                <div><dt>Week 10</dt><dd>All blocks drawn, with footprints</dd></div>
+                <div><dt>Week 11</dt><dd>Schematic</dd></div>
+                <div><dt>Week 12</dt><dd>Parts placed</dd></div>
+                <div><dt>Week 13</dt><dd>Board routed (nothing to hand in; bring your questions)</dd></div>
+                <div><dt>Week 14</dt><dd>Layout draft, one review form for a partner, rule check report and a first set of Gerber files</dd></div>
+                <div><dt>Week 15</dt><dd>Final board and a short talk</dd></div>
+              </dl>
+              <div class="res-links">
+                <a href="labs/carrier-board-brief.pdf" target="_blank" rel="noopener" class="res-chip res-hw">Carrier Board Brief</a>
+                <a href="#" class="res-chip res-code upcoming">Altium Starter Files</a>
               </div>
             </div>
           </div>
@@ -849,28 +1021,28 @@
 
       <!-- ====================================================================
            LAB SESSIONS: all lab handouts live here. Each week above links to its lab.
-           Links open lab_manual_opt.pdf (keep it in the same folder as this file) at the right page.
-           If the manual lives elsewhere, find and replace "lab_manual_opt.pdf" with its new address.
+           Handouts are in the "labs" folder. To replace one, keep its file name (for example labs/lab-01.pdf).
+           The Module 5 and 6 cards above also link to the assembly handouts and project briefs in that folder.
+           The Reference row at the bottom still opens lab_manual_opt.pdf in this folder.
            ==================================================================== -->
       <details id="labs" class="ocw-card module-card" open>
         <summary>
           <span class="summary-left">Lab Sessions</span>
-          <span class="module-tag">All labs in order</span>
+          <span class="module-tag">All labs, week by week</span>
         </summary>
         <div class="card-body">
-          <p class="lab-note">Labs 01–12 follow the <em>Basic Electronics: Carnegie Mellon Lab Manual</em>, edited by Curtis A. Meyer. Before your first session, read <a href="#lab-guidelines">Good Lab Practice</a>. Answer the pre-lab questions before each lab.</p>
+          <p class="lab-note">Each handout includes pre-lab questions to answer before you come to lab. Before your first session, read <a href="#lab-guidelines">Good Lab Practice</a>. The rover section in each weekly handout is required. It uses the <a href="https://github.com/nasa-jpl/open-source-rover/blob/master/electrical/pcb/control_board/documentation/schematics.pdf" target="_blank" rel="noopener">rover board schematic</a>.</p>
 
           <div class="week-row" id="lab-01">
             <div class="week-label">Lab 01 <span class="week-meyer">Week 1</span></div>
             <div class="lab-item">
               <div>
                 <div class="week-title">DC Elements and Measurements</div>
-                <div class="lab-topic">Measure I–V curves for resistors, LEDs, a Zener diode, a light bulb and a battery, then analyze an R–2R ladder.</div>
+                <div class="lab-topic">Measure I–V curves for a resistor, a Zener diode and an LED, find the Thévenin equivalent of a divider, connect LEDs in series and parallel, and build an R–2R ladder.</div>
                 <div class="lab-topic">Read first: textbook sections 1.3–1.6</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=9" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=12" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-01.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 01 Handout</a>
               </div>
             </div>
           </div>
@@ -880,12 +1052,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">Oscilloscope and Signal Generator Operation</div>
-                <div class="lab-topic">Measure waveforms, compare AC and DC coupling, and take the frequency response of the R–2R ladder.</div>
+                <div class="lab-topic">Measure waveforms, compare AC and DC coupling, blink an LED, and learn to trigger the oscilloscope.</div>
                 <div class="lab-topic">Read first: textbook sections 2.1–2.5</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=25" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=31" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-02.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 02 Handout</a>
               </div>
             </div>
           </div>
@@ -895,12 +1066,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">RC and RL Circuits: Time Domain Response</div>
-                <div class="lab-topic">Record step responses of RC and RL circuits and find their time constants.</div>
+                <div class="lab-topic">Record step responses of RC and RL circuits, find their time constants, and see how a probe loads a circuit.</div>
                 <div class="lab-topic">Read first: textbook sections 2.6–2.8</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=43" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=48" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-03.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 03 Handout</a>
               </div>
             </div>
           </div>
@@ -910,12 +1080,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">RC, RL, and RLC Circuits: Frequency Domain Response</div>
-                <div class="lab-topic">Make Bode and phase plots for RC, RL and RLC circuits, then design an RC band-pass filter.</div>
+                <div class="lab-topic">Make Bode and phase plots for RC low-pass and high-pass filters, then measure RLC resonance.</div>
                 <div class="lab-topic">Read first: textbook sections 3.1–3.7</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=57" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=62" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-04.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 04 Handout</a>
               </div>
             </div>
           </div>
@@ -925,12 +1094,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">AC-to-DC Conversion and Power Supplies</div>
-                <div class="lab-topic">Build half-wave and full-wave rectifiers, add filtering, and test an LM7805 regulator.</div>
+                <div class="lab-topic">Build half-wave and full-wave rectifiers, use two LEDs to show the current’s direction, add filtering, and test an LM7805 regulator.</div>
                 <div class="lab-topic">Read first: textbook sections 4.5–4.6</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=73" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=78" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-05.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 05 Handout</a>
               </div>
             </div>
           </div>
@@ -940,12 +1108,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">Voltage Multipliers</div>
-                <div class="lab-topic">Fit a diode I–V curve, then build a voltage clamper, a doubler and a multi-stage multiplier.</div>
+                <div class="lab-topic">Fit a diode I–V curve, then build a voltage clamper and a voltage doubler.</div>
                 <div class="lab-topic">Read first: textbook section 4.6</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=85" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=92" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-06.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 06 Handout</a>
               </div>
             </div>
           </div>
@@ -955,12 +1122,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">Bipolar Junction Transistors: Emitter Followers</div>
-                <div class="lab-topic">Bias a 2N2222 transistor and test DC and AC emitter followers.</div>
+                <div class="lab-topic">Bias a 2N2222 transistor, test DC and AC emitter followers, and build the rover’s LED switch.</div>
                 <div class="lab-topic">Read first: textbook sections 5.1–5.3.1</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=103" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=106" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-07.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 07 Handout</a>
               </div>
             </div>
           </div>
@@ -974,8 +1140,22 @@
                 <div class="lab-topic">Read first: textbook sections 5.3.2–5.3.3</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=117" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=120" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-08.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 08 Handout</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="week-row" id="lab-pcb-studio">
+            <div class="week-label">PCB Studio <span class="week-meyer">Week 8</span></div>
+            <div class="lab-item">
+              <div>
+                <div class="week-title">Submit and Solder</div>
+                <div class="lab-topic">Check and submit your coaster files, then make and test ten practice solder joints.</div>
+                <div class="lab-topic">Read first: the coaster brief</div>
+              </div>
+              <div class="res-links">
+                <a href="labs/pcb-studio.pdf" target="_blank" rel="noopener" class="res-chip res-lab">PCB Studio Handout</a>
+                <a href="labs/coaster-brief.pdf" target="_blank" rel="noopener" class="res-chip res-hw">Coaster Brief</a>
               </div>
             </div>
           </div>
@@ -985,12 +1165,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">Introduction to Operational Amplifiers</div>
-                <div class="lab-topic">Compare the 741 and 411 op-amps using a voltage follower and inverting amplifiers. Measure slew rate and gain limits.</div>
+                <div class="lab-topic">Measure the slew rate of the 741 and 411 op-amps, then the gain and bandwidth of inverting amplifiers.</div>
                 <div class="lab-topic">Read first: textbook sections 6.1–6.4</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=129" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=134" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-09.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 09 Handout</a>
               </div>
             </div>
           </div>
@@ -1000,12 +1179,11 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">Operational Amplifiers with Reactive Elements</div>
-                <div class="lab-topic">Design and test an integrator, a differentiator and a logarithmic amplifier.</div>
+                <div class="lab-topic">Build and test an integrator, a differentiator and a logarithmic amplifier.</div>
                 <div class="lab-topic">Read first: textbook sections 6.5–6.6</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=145" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=151" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-10.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 10 Handout</a>
               </div>
             </div>
           </div>
@@ -1015,113 +1193,81 @@
             <div class="lab-item">
               <div>
                 <div class="week-title">The Transition from Analog to Digital Circuits</div>
-                <div class="lab-topic">Build a summing amplifier, a 4-bit DAC, a transistor switch, a comparator and a Schmitt trigger.</div>
-                <div class="lab-topic">Read first: textbook sections 6.3.5, 6.8 and 7.1–7.3</div>
+                <div class="lab-topic">Build a summing amplifier, a 4-bit DAC, a comparator with an LED indicator, and a Schmitt trigger.</div>
+                <div class="lab-topic">Read first: textbook sections 6.3.5, 6.8, 7.3 and 7.11.2</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=159" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=165" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-11.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 11 Handout</a>
               </div>
             </div>
           </div>
 
-          <div class="week-row" id="lab-12a">
-            <div class="week-label">Lab 12A <span class="week-meyer">Week 12</span></div>
+          <div class="week-row" id="lab-06b">
+            <div class="week-label">Lab 06B <span class="week-meyer">Week 12</span></div>
             <div class="lab-item">
               <div>
-                <div class="week-title">Digital Circuits and Logic Gates</div>
-                <div class="lab-topic">Verify truth tables for NAND (7400) and NOR (7402) gates using LEDs.</div>
-                <div class="lab-topic">Read first: textbook sections 7.4–7.8</div>
+                <div class="week-title">MOSFET Switches and Motor Drive</div>
+                <div class="lab-topic">Measure a MOSFET as a switch, protect it from a motor’s inductive kick, then control the motor’s speed with PWM and its direction with an H-bridge.</div>
+                <div class="lab-topic">Read first: textbook sections 4.6.9 and 5.5.2, then the key ideas in the handout</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=175" target="_blank" rel="noopener" class="res-chip res-lab">Lab Manual</a>
-                <a href="lab_manual_opt.pdf#page=184" target="_blank" rel="noopener" class="res-chip res-hw">Pre-Lab Questions</a>
+                <a href="labs/lab-06b.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 06B Handout</a>
               </div>
             </div>
           </div>
 
-          <div class="week-row" id="lab-12b">
-            <div class="week-label">Lab 12B <span class="week-meyer">Week 13</span></div>
+          <div class="week-row" id="lab-13">
+            <div class="week-label">Lab 13 <span class="week-meyer">Before lab, week 13</span></div>
             <div class="lab-item">
               <div>
-                <div class="week-title">Sequential Logic + Project Proposal</div>
-                <div class="lab-topic">Build an RS flip-flop, switch debouncer, 555 clock, binary counter and shift register.</div>
-                <div class="lab-topic">Read first: textbook sections 7.4–7.8</div>
+                <div class="week-title">Reading a BOM and a Circuit Board</div>
+                <div class="lab-topic">With your team, match the rover’s parts list to its motor board, then sort your parts for assembly (Parts 1, 2 and 5). Tracing copper and reading a four-layer board are optional.</div>
+                <div class="lab-topic">Read first: the key ideas in the handout</div>
               </div>
               <div class="res-links">
-                <a href="lab_manual_opt.pdf#page=187" target="_blank" rel="noopener" class="res-chip res-lab">Lab 12, Part B</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="week-row" id="lab-project-1">
-            <div class="week-label">Project <span class="week-meyer">Week 14</span></div>
-            <div class="lab-item">
-              <div>
-                <div class="week-title">Final Project Bench Prototyping</div>
-                <div class="lab-topic">Sampling &amp; Introduction to Digital Filtering</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="week-row" id="lab-project-2">
-            <div class="week-label">Project <span class="week-meyer">Week 15</span></div>
-            <div class="lab-item">
-              <div>
-                <div class="week-title">Final Project Testing &amp; Characterization</div>
-                <div class="lab-topic">Noise, Grounding &amp; Technical Reporting</div>
+                <a href="labs/lab-13.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Lab 13 Handout</a>
               </div>
             </div>
           </div>
 
           <div class="week-row" id="lab-rover-1">
-            <div class="week-label">Rover 1 <span class="week-meyer">Module 5, Part 1</span></div>
+            <div class="week-label">Rover 1 <span class="week-meyer">Week 13</span></div>
             <div class="lab-item">
               <div>
-                <div class="week-title">Hardware Integration &amp; Power Bus Checkout</div>
-                <div class="lab-topic">Rover System Architecture, Power Distribution &amp; Wiring Harness</div>
+                <div class="week-title">Rover Assembly 1: Power Section</div>
+                <div class="lab-topic">Build the battery input, regulators and alert light, and test each supply before building the next stage.</div>
+                <div class="lab-topic">Read first: <a href="https://github.com/nasa-jpl/open-source-rover/tree/master/electrical/pcb" target="_blank" rel="noopener">rover assembly guide</a>, steps 3.1 to 3.10</div>
               </div>
               <div class="res-links">
-                <a href="#" class="res-chip res-lab upcoming">Wiring &amp; Build Guide</a>
+                <a href="labs/rover-assembly-1.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 1 Handout</a>
               </div>
             </div>
           </div>
 
           <div class="week-row" id="lab-rover-2">
-            <div class="week-label">Rover 2 <span class="week-meyer">Module 5, Part 2</span></div>
+            <div class="week-label">Rover 2 <span class="week-meyer">Week 14</span></div>
             <div class="lab-item">
               <div>
-                <div class="week-title">Drive Train &amp; Sensor Subsystem Verification</div>
-                <div class="lab-topic">Motor Drivers, Encoders, Embedded Control &amp; Bench Testing</div>
+                <div class="week-title">Rover Assembly 2: Signals and Brain Board</div>
+                <div class="lab-topic">Finish the motor board, build the brain board, then check for shorts before testing with power.</div>
+                <div class="lab-topic">Read first: <a href="https://github.com/nasa-jpl/open-source-rover/tree/master/electrical/pcb" target="_blank" rel="noopener">rover assembly guide</a>, steps 3.11 to 3.22 and section 4</div>
               </div>
               <div class="res-links">
-                <a href="#" class="res-chip res-lab upcoming">Testing Checklist</a>
+                <a href="labs/rover-assembly-2.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 2 Handout</a>
               </div>
             </div>
           </div>
 
-          <div class="week-row" id="lab-pcb-1">
-            <div class="week-label">PCB 1 <span class="week-meyer">Module 6, Part 1</span></div>
+          <div class="week-row" id="lab-rover-3">
+            <div class="week-label">Rover 3 <span class="week-meyer">Week 15</span></div>
             <div class="lab-item">
               <div>
-                <div class="week-title">Altium Workshop: First Schematic &amp; ERC Check</div>
-                <div class="lab-topic">Schematic Capture, Component Libraries &amp; Footprint Assignment</div>
+                <div class="week-title">Rover Assembly 3: Bring-Up</div>
+                <div class="lab-topic">Join the boards, test an emergency-stop line, turn one motor and read its encoder, then find a hidden fault.</div>
+                <div class="lab-topic">Read first: <a href="https://github.com/nasa-jpl/open-source-rover/tree/master/electrical/pcb" target="_blank" rel="noopener">rover assembly guide</a>, sections 5 and 6</div>
               </div>
               <div class="res-links">
-                <a href="#" class="res-chip res-lab upcoming">Schematic Guide</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="week-row" id="lab-pcb-2">
-            <div class="week-label">PCB 2 <span class="week-meyer">Module 6, Part 2</span></div>
-            <div class="lab-item">
-              <div>
-                <div class="week-title">Board Fabrication Package &amp; Assembly Prep</div>
-                <div class="lab-topic">PCB Layout, Routing, Design Rule Check (DRC) &amp; Gerber Export</div>
-              </div>
-              <div class="res-links">
-                <a href="#" class="res-chip res-lab upcoming">Gerber Export Checklist</a>
+                <a href="labs/rover-assembly-3.pdf" target="_blank" rel="noopener" class="res-chip res-lab">Assembly 3 Handout</a>
               </div>
             </div>
           </div>
@@ -1207,8 +1353,8 @@
           <ul class="quick-jump-list">
             <li><a href="#module-1"><span class="qj-num" aria-label="Module 1">1</span> DC &amp; Passive Filters</a></li>
             <li><a href="#module-2"><span class="qj-num" aria-label="Module 2">2</span> Diodes &amp; BJT Circuits</a></li>
-            <li><a href="#module-3"><span class="qj-num" aria-label="Module 3">3</span> Op-Amps &amp; Analog–Digital</a></li>
-            <li><a href="#module-4"><span class="qj-num" aria-label="Module 4">4</span> Sequential Logic &amp; Project</a></li>
+            <li><a href="#module-3"><span class="qj-num" aria-label="Module 3">3</span> Op-Amps, MOSFETs &amp; Motors</a></li>
+            <li><a href="#module-4"><span class="qj-num" aria-label="Module 4">4</span> Boards &amp; Rover Assembly</a></li>
             <li><a href="#module-rover"><span class="qj-num" aria-label="Module 5">5</span> JPL Open Source Rover</a></li>
             <li><a href="#module-altium"><span class="qj-num" aria-label="Module 6">6</span> PCB Design with Altium</a></li>
             <li><a href="#labs"><span class="qj-num" aria-hidden="true"><svg class="qj-star" viewBox="0 0 24 24"><path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z"/></svg></span> Lab Sessions</a></li>
